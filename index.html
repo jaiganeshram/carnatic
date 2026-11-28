@@ -7795,6 +7795,12 @@
             const card = document.getElementById('sthayiSongAnalysisCard');
             if (!lesson || !card) return;
 
+        // Handle Combobox 3 Song Repertoire Select
+        function onSthayiRepertoireSelect(lessonKey) {
+            const lesson = allLessons[lessonKey];
+            const card = document.getElementById('sthayiSongAnalysisCard');
+            if (!lesson || !card) return;
+
             const baseMidi = 60 + currentKattai;
             const noteLabel = (tok) => parseCarnaticSwaraToken(remapPracticeSwaraToken(tok, lesson), baseMidi).westNote;
             const effectiveRaga = getEffectiveLessonRaga(lesson);
