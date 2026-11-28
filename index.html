@@ -7795,4 +7795,1080 @@
         }
 
         // Handle Combobox 3 Song Repertoire Select
-... [truncated for diff preview]
+        function onSthayiRepertoireSelect(lessonKey) {
+            const lesson = allLessons[lessonKey];
+            const card = document.getElementById('sthayiSongAnalysisCard');
+            if (!lesson || !card) return;
+
+            const baseMidi = 60 + currentKattai;
+            const noteLabel = (tok) => parseCarnaticSwaraToken(remapPracticeSwaraToken(tok, lesson), baseMidi).westNote;
+            const effectiveRaga = getEffectiveLessonRaga(lesson);
+            const effectiveDesc = getEffectiveLessonDesc(lesson);
+
+            let sthayiSummary = 'மத்யம ஸ்தாயி மட்டுமே';
+            if (lessonKey === 'd6') sthayiSummary = `மத்யம ஸ்தாயியிலிருந்து தார ஸ்தாயி ரிஷபம் (Ṙ - ${noteLabel('R1_tara')}) வரை ஏறும் சஞ்சாரம்.`;
+            else if (lessonKey === 'd7') sthayiSummary = `தார ஸ்தாயி காந்தாரம் (Ġ - ${noteLabel('G3_tara')}) வரை விரல்களை நீட்டும் உயர்ந்த சஞ்சாரம்.`;
+            else if (lessonKey === 'd8') sthayiSummary = `தார ஸ்தாயி மத்யமம் (Ṁ - ${noteLabel('M1_tara')}) தொடும் தீவிர சஞ்சாரம்.`;
+            else if (lessonKey === 'd9') sthayiSummary = `உச்ச தார பஞ்சமம் (Ṗ - ${noteLabel('P_tara')}) வரை எட்டும் விசைப்பலகை உச்ச சாதனைப் பயிற்சி.`;
+            else if (lessonKey === 'd10') sthayiSummary = `கீழ் மந்திர ஸ்தாயி பஞ்சமம் (.P - ${noteLabel('P_low')}) வரை இறங்கி ஏறும் ஆழ்ந்த மார்புக் குரல் பயிற்சி.`;
+            else if (lessonKey === 'v1') sthayiSummary = 'மந்திர தைவதம் (.D - A3) முதல் தார காந்தாரம் (Ġ - E5) வரையிலான 1.5 ஸ்தாயி கச்சேரி சஞ்சாரம்!';
+            else if (lessonKey === 'g1') sthayiSummary = 'மலஹரி ராகத்தில் மத்யம ஸ்தாயிக்குள் அடங்கும் இனிமையான தொடக்க கால கீதம்.';
+
+            card.style.display = 'block';
+            card.innerHTML = `
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; margin-bottom: 10px;">
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--gold-bright); font-weight: bold; text-transform: uppercase;">🎵 பாடல் ஸ்தாயி பகுப்பாய்வு (Repertoire Analysis):</span>
+                        <h3 style="color: var(--gold-bright); font-family: var(--font-ta); font-size: 1.25rem; margin-top: 2px;">
+                            ${lesson.title}
+                        </h3>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-ta);">${effectiveDesc}</p>
+                    </div>
+                    <button class="btn-ctrl btn-primary" onclick="loadLessonIntoStudio('${lessonKey}')" style="padding: 7px 16px; font-size: 0.82rem;">
+                        🚀 இந்தப் பாடத்தை ஸ்டுடியோவில் வாசிக்க (Open in Studio)
+                    </button>
+                </div>
+
+                <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(212,175,55,0.25); border-radius: 10px; padding: 12px; margin-top: 10px;">
+                    <div style="font-weight: bold; color: #fde047; font-size: 0.88rem; margin-bottom: 6px; font-family: var(--font-ta);">
+                        🎯 ஸ்தாயி சஞ்சார வரம்பு: <span style="font-weight: normal; color: #f8fafc;">${sthayiSummary}</span>
+                    </div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-ta);">
+                        ராகம்: <strong style="color: #fff;">${effectiveRaga}</strong> &nbsp;•&nbsp; தாளம்: <strong style="color: #fff;">${lesson.tala}</strong> &nbsp;•&nbsp; மொத்த வரிகள்: <strong style="color: #fff;">${lesson.lines.length}</strong>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Load Lesson Directly into Studio
+        function loadLessonIntoStudio(lessonKey) {
+            onLessonSelect(lessonKey);
+            switchView('studio');
+            setTimeout(() => {
+                const ribbon = document.querySelector('.notation-ribbon-card');
+                if (ribbon) ribbon.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+
+        // ================= STHAYI / OCTAVE SHIFT FUNCTIONS =================
+        function changeBaseSthayi(val) {
+            currentBaseSthayi = parseInt(val);
+            const sel = document.getElementById('sthayiSelector');
+            if (sel) sel.value = currentBaseSthayi;
+
+            updateSthayiButtons();
+            render61KeyPiano();
+            buildFlatSequence();
+            renderTimelineRibbon();
+            updateStepDisplay(false);
+            updateRagaKeyHighlights();
+        }
+
+        function shiftSthayi(delta) {
+            const nextVal = Math.max(-1, Math.min(1, currentBaseSthayi + delta));
+            changeBaseSthayi(nextVal);
+        }
+
+        function resetSthayi() {
+            changeBaseSthayi(0);
+        }
+
+        function updateSthayiButtons() {
+            const btnMandra = document.getElementById('btnSthayiMandra');
+            const btnMadhya = document.getElementById('btnSthayiMadhya');
+            const btnTara = document.getElementById('btnSthayiTara');
+            if (btnMandra) btnMandra.classList.toggle('active', currentBaseSthayi === -1);
+            if (btnMadhya) btnMadhya.classList.toggle('active', currentBaseSthayi === 0);
+            if (btnTara) btnTara.classList.toggle('active', currentBaseSthayi === 1);
+        }
+
+        function changeKattai(val) {
+            currentKattai = parseInt(val);
+            render61KeyPiano();
+            buildFlatSequence();
+            renderTimelineRibbon();
+            updateStepDisplay(false);
+            updateRagaKeyHighlights();
+            if (isTanpuraOn) {
+                startTanpuraDrone();
+            }
+        }
+
+        // Render 72 Melakarta Explorer
+        function renderMelakartaExplorer(filterText = '', filterType = 'all') {
+            const container = document.getElementById('chakrasContainer');
+            container.innerHTML = '';
+
+            melakartaChakras.forEach(chakra => {
+                const matchedRagas = chakra.ragas.filter(r => {
+                    const matchText = (r.name.toLowerCase().includes(filterText.toLowerCase()) || r.id.toString() === filterText.trim());
+                    const matchType = (filterType === 'all') || (filterType === 'shuddha' && r.id <= 36) || (filterType === 'prati' && r.id > 36);
+                    return matchText && matchType;
+                });
+
+                if (matchedRagas.length === 0) return;
+
+                const card = document.createElement('div');
+                card.className = 'chakra-card';
+
+                const title = document.createElement('div');
+                title.className = 'chakra-title';
+                title.textContent = chakra.name;
+
+                const desc = document.createElement('div');
+                desc.className = 'chakra-desc';
+                desc.textContent = chakra.desc;
+
+                const list = document.createElement('div');
+                list.className = 'raga-list';
+
+                matchedRagas.forEach(r => {
+                    const rEl = document.createElement('div');
+                    rEl.className = 'raga-item';
+
+                    const nameCol = document.createElement('div');
+                    nameCol.className = 'raga-name-col';
+
+                    const rName = document.createElement('div');
+                    rName.className = 'raga-name-ta';
+                    rName.textContent = `${r.id}. ${r.name}`;
+
+                    const rNotes = document.createElement('div');
+                    rNotes.className = 'raga-swara-notes';
+                    rNotes.textContent = r.aroh;
+
+                    nameCol.appendChild(rName);
+                    nameCol.appendChild(rNotes);
+
+                    const actions = document.createElement('div');
+                    actions.className = 'raga-actions';
+
+                    const btnPlay = document.createElement('button');
+                    btnPlay.className = 'btn-ctrl';
+                    btnPlay.style.padding = '4px 10px';
+                    btnPlay.style.fontSize = '0.72rem';
+                    btnPlay.textContent = '▶️ கேட்க';
+                    btnPlay.onclick = () => playMelakartaScale(r, btnPlay);
+
+                    actions.appendChild(btnPlay);
+
+                    rEl.appendChild(nameCol);
+                    rEl.appendChild(actions);
+                    list.appendChild(rEl);
+                });
+
+                card.appendChild(title);
+                card.appendChild(desc);
+                card.appendChild(list);
+                container.appendChild(card);
+            });
+        }
+
+        function filterMelakarta(query) {
+            renderMelakartaExplorer(query);
+        }
+
+        function filterMelaType(type) {
+            renderMelakartaExplorer('', type);
+        }
+
+        // Render 30 Popular Janya Ragas
+        function renderJanyaRagas(filterText = '') {
+            const container = document.getElementById('janyaCardsContainer');
+            container.innerHTML = '';
+
+            janyaRagas30.forEach((r, idx) => {
+                if (filterText && !r.name.toLowerCase().includes(filterText.toLowerCase()) && !r.janaka.toLowerCase().includes(filterText.toLowerCase())) {
+                    return;
+                }
+
+                const card = document.createElement('div');
+                card.className = 'chakra-card';
+
+                card.innerHTML = `
+                    <div class="chakra-title">
+                        <span>${r.name}</span>
+                        <span style="font-size: 0.75rem; color: var(--cyan-accent); font-weight: normal;">${r.type}</span>
+                    </div>
+                    <div style="font-size: 0.78rem; color: var(--gold-bright); font-family: var(--font-ta);">ஜனகம் (Parent): ${r.janaka}</div>
+                    <div style="font-family: var(--font-mono); font-size: 0.75rem; color: #a5b4fc; background: rgba(0,0,0,0.3); padding: 6px; border-radius: 6px;">
+                        <div><b>ஆரோகணம்:</b> ${r.aroh}</div>
+                        <div><b>அவரோகணம்:</b> ${r.avar}</div>
+                    </div>
+                    <div class="chakra-desc">${r.desc}</div>
+                    <div style="display: flex; gap: 8px; margin-top: 6px;">
+                        <button class="btn-ctrl btn-audition" style="padding: 4px 12px; font-size: 0.74rem;" onclick="playJanyaByIndex(${idx}, this)">▶️ கேட்க (Audition)</button>
+                    </div>
+                `;
+                const btnAud = card.querySelector('.btn-audition');
+                if (btnAud) {
+                    btnAud.onclick = () => playJanyaByIndex(idx, btnAud);
+                }
+                container.appendChild(card);
+            });
+        }
+
+        function filterJanyaRagas(q) {
+            renderJanyaRagas(q);
+        }
+
+        let janyaAuditionTimer = null;
+        let currentAuditionBtn = null;
+        let currentAuditionOriginalText = '';
+
+        function resetAuditionButtonState() {
+            if (currentAuditionBtn) {
+                currentAuditionBtn.innerHTML = currentAuditionOriginalText || '▶️ கேட்க (Audition)';
+                currentAuditionBtn = null;
+                currentAuditionOriginalText = '';
+            }
+        }
+
+        function playJanyaByIndex(idx, btnEl) {
+            const r = janyaRagas30[idx];
+            if (r) {
+                playJanyaScale(r.aroh, r.avar, btnEl);
+            }
+        }
+
+        function playJanyaScale(aroh, avar, btnEl) {
+            initAudio();
+            if (janyaAuditionTimer) {
+                clearInterval(janyaAuditionTimer);
+                janyaAuditionTimer = null;
+                document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+            }
+            resetAuditionButtonState();
+
+            if (btnEl) {
+                currentAuditionBtn = btnEl;
+                currentAuditionOriginalText = btnEl.innerHTML;
+                btnEl.innerHTML = '🔊 வாசிக்கிறது...';
+            }
+
+            const arohTokens = (aroh || '').trim().split(/\s+/).filter(Boolean);
+            const avarTokens = (avar || '').trim().split(/\s+/).filter(Boolean);
+            const avarSlice = (avarTokens.length > 0 && arohTokens.length > 0 && avarTokens[0] === arohTokens[arohTokens.length - 1])
+                ? avarTokens.slice(1)
+                : avarTokens;
+            const tokens = arohTokens.concat(avarSlice);
+            const baseMidi = 60 + currentKattai;
+
+            let step = 0;
+            janyaAuditionTimer = setInterval(() => {
+                if (step >= tokens.length) {
+                    clearInterval(janyaAuditionTimer);
+                    janyaAuditionTimer = null;
+                    resetAuditionButtonState();
+                    document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+                    return;
+                }
+                const tok = tokens[step];
+                const parsed = parseCarnaticSwaraToken(tok, baseMidi);
+                if (parsed && parsed.midi) {
+                    playMidiNote(parsed.midi, 0.4, tok);
+                    document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+                    highlightKeyVisual(parsed.midi, true);
+                }
+                step++;
+            }, 380);
+        }
+
+        function playMelakartaScale(raga, btnEl) {
+            playJanyaScale(raga.aroh, raga.avar, btnEl);
+        }
+
+        // ================= VOICE CULTURE & SWEETENING AUDIO ENGINE =================
+        let voiceTrainingTimer = null;
+        let breathingInterval = null;
+        let breathingActive = false;
+
+        function playVoiceHummingTone(btnEl) {
+            initAudio();
+            stopVoiceWarmupAudio();
+            const baseMidi = 60 + currentKattai;
+            playMidiNote(baseMidi, 8.0, 'S');
+            playMidiNote(baseMidi + 7, 8.0, 'P');
+            highlightKeyVisual(baseMidi, true);
+            highlightKeyVisual(baseMidi + 7, true);
+            if (btnEl) btnEl.textContent = '🔊 ஒலிக்கிறது... (Mmm)';
+            voiceTrainingTimer = setTimeout(() => {
+                document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+                if (btnEl) btnEl.textContent = '▶️ ஹம்மிங் சுருதி ஒலி (Play Sa-Pa Tone)';
+                voiceTrainingTimer = null;
+            }, 8000);
+        }
+
+        function playVoiceLipTrillScale(btnEl) {
+            initAudio();
+            stopVoiceWarmupAudio();
+            const baseMidi = 60 + currentKattai;
+            const semitones = [0, 2, 4, 5, 7, 5, 4, 2, 0];
+            let i = 0;
+            if (btnEl) btnEl.textContent = '🔊 அலைவு ஒலிக்கிறது...';
+            voiceTrainingTimer = setInterval(() => {
+                if (i >= semitones.length) {
+                    clearInterval(voiceTrainingTimer);
+                    voiceTrainingTimer = null;
+                    document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+                    if (btnEl) btnEl.textContent = '▶️ 5-ஸ்வர அலைவு பயிற்சி (Play 5-Note Run)';
+                    return;
+                }
+                const midi = baseMidi + semitones[i];
+                playMidiNote(midi, 0.45);
+                document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+                highlightKeyVisual(midi, true);
+                i++;
+            }, 450);
+        }
+
+        function playVoiceSirenGlide(btnEl) {
+            initAudio();
+            stopVoiceWarmupAudio();
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const baseFreq = midiToFreq(48 + currentKattai);
+            const topFreq = midiToFreq(72 + currentKattai);
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(baseFreq, now);
+            osc.frequency.exponentialRampToValueAtTime(topFreq, now + 2.4);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq, now + 4.8);
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(masterVolume * 0.45, now + 0.3);
+            gain.gain.setValueAtTime(masterVolume * 0.45, now + 4.5);
+            gain.gain.linearRampToValueAtTime(0.0001, now + 5.0);
+            osc.connect(gain);
+            gain.connect(masterGainNode);
+            osc.start(now);
+            osc.stop(now + 5.0);
+            if (btnEl) btnEl.textContent = '🔊 சைரன் ஒலிக்கிறது...';
+            voiceTrainingTimer = setTimeout(() => {
+                if (btnEl) btnEl.textContent = '▶️ சைரன் வழிகாட்டி ஒலி (Play Siren Glide)';
+                voiceTrainingTimer = null;
+            }, 5100);
+        }
+
+        function play5VowelsExercise(btnEl) {
+            initAudio();
+            stopVoiceWarmupAudio();
+            const baseMidi = 60 + currentKattai;
+            const swaras = [0, 2, 4, 5, 7];
+            const vowels = ['மீ (Mee)', 'மே (May)', 'மா (Mah)', 'மோ (Moh)', 'மூ (Moo)'];
+            let step = 0;
+            const vEl = document.getElementById('vowelActiveDisplay');
+            if (btnEl) btnEl.textContent = '🔊 உயிர் எழுத்துகள் ஒலிக்கிறது...';
+            voiceTrainingTimer = setInterval(() => {
+                if (step >= swaras.length) {
+                    clearInterval(voiceTrainingTimer);
+                    voiceTrainingTimer = null;
+                    if (vEl) vEl.textContent = 'முடிந்தது! மீண்டும் பயிற்சி செய்யுங்கள்.';
+                    if (btnEl) btnEl.textContent = '▶️ 5 உயிர் எழுத்துகள் பயிற்சி (Start 5 Vowels)';
+                    document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+                    return;
+                }
+                const midi = baseMidi + swaras[step];
+                playMidiNote(midi, 2.0);
+                if (vEl) vEl.innerHTML = `இப்போது பாடுங்கள்: <span style="color:#38bdf8; font-size:1.05rem;">${vowels[step]}</span>`;
+                document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+                highlightKeyVisual(midi, true);
+                step++;
+            }, 2300);
+        }
+
+        function stopVoiceWarmupAudio() {
+            if (voiceTrainingTimer) {
+                clearInterval(voiceTrainingTimer);
+                clearTimeout(voiceTrainingTimer);
+                voiceTrainingTimer = null;
+            }
+            document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+        }
+
+        function toggleBreathingGuide() {
+            const btn = document.getElementById('btnBreathToggle');
+            const statusText = document.getElementById('breathStatusText');
+            const timerCircle = document.getElementById('breathTimerCircle');
+            const countText = document.getElementById('breathCountText');
+
+            if (breathingActive) {
+                clearInterval(breathingInterval);
+                breathingInterval = null;
+                breathingActive = false;
+                if (btn) btn.innerHTML = '▶️ மூச்சுப் பயிற்சியைத் தொடங்கு (Start)';
+                if (statusText) statusText.textContent = 'தயார் நிலையில் உள்ளது';
+                if (countText) countText.textContent = '4-4-8';
+                if (timerCircle) timerCircle.style.borderColor = 'var(--cyan-accent)';
+                return;
+            }
+
+            breathingActive = true;
+            if (btn) btn.innerHTML = '⏹️ நிறுத்து (Stop)';
+
+            let phase = 0; // 0 = Inhale 4s, 1 = Hold 4s, 2 = Exhale 8s
+            let secondsLeft = 4;
+
+            function tick() {
+                if (!breathingActive) return;
+                if (secondsLeft <= 0) {
+                    phase = (phase + 1) % 3;
+                    secondsLeft = (phase === 2) ? 8 : 4;
+                }
+
+                if (countText) countText.textContent = secondsLeft + 's';
+
+                if (phase === 0) {
+                    if (statusText) statusText.innerHTML = '<span style="color:#10b981; font-weight:800;">🟢 மூச்சை உள்ளிழுங்கள் (Inhale)</span>';
+                    if (timerCircle) timerCircle.style.borderColor = '#10b981';
+                } else if (phase === 1) {
+                    if (statusText) statusText.innerHTML = '<span style="color:#f59e0b; font-weight:800;">🟡 மூச்சை அடக்கி வையுங்கள் (Hold)</span>';
+                    if (timerCircle) timerCircle.style.borderColor = '#f59e0b';
+                } else {
+                    if (statusText) statusText.innerHTML = '<span style="color:#38bdf8; font-weight:800;">🔵 மெதுவாக "ஸ்ஸ்ஸ்" என வெளியேற்றுங்கள் (Exhale)</span>';
+                    if (timerCircle) timerCircle.style.borderColor = '#38bdf8';
+                }
+                secondsLeft--;
+            }
+
+            tick();
+            breathingInterval = setInterval(tick, 1000);
+        }
+
+        // Swara Ear Training Quiz Game Engine
+        function startNewQuizRound() {
+            initAudio();
+            const swaraPool = ['S', 'R1', 'R2', 'G2', 'G3', 'M1', 'M2', 'P', 'D1', 'D2', 'N2', 'N3'];
+            quizSecretSwara = swaraPool[Math.floor(Math.random() * swaraPool.length)];
+
+            document.getElementById('quizFeedbackText').textContent = '';
+
+            // Setup 8 choices
+            const choices = [quizSecretSwara];
+            while (choices.length < 8) {
+                const rand = swaraPool[Math.floor(Math.random() * swaraPool.length)];
+                if (!choices.includes(rand)) choices.push(rand);
+            }
+            choices.sort(() => Math.random() - 0.5);
+
+            const grid = document.getElementById('quizChoicesContainer');
+            grid.innerHTML = '';
+
+            const taMap = {
+                'S': 'ஸ', 'R1': 'ரி₁', 'R2': 'ரி₂', 'G1': 'க₁', 'G2': 'க₂', 'R3': 'ரி₃', 'G3': 'க₃',
+                'M1': 'ம₁', 'M2': 'ம₂', 'P': 'ப', 'D1': 'த₁', 'D2': 'த₂', 'N1': 'நி₁', 'N2': 'நி₂', 'D3': 'த₃', 'N3': 'நி₃'
+            };
+
+            choices.forEach(sw => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-swara-choice';
+                btn.id = `quiz_btn_${sw}`;
+                btn.textContent = `${taMap[sw]} (${sw})`;
+                btn.onclick = () => checkQuizAnswer(sw);
+                grid.appendChild(btn);
+            });
+
+            playQuizMysteryNote();
+        }
+
+        function playQuizMysteryNote() {
+            if (!quizSecretSwara) return;
+            initAudio();
+            const baseMidi = 60 + currentKattai + (currentBaseSthayi * 12);
+            const parsed = parseCarnaticSwaraToken(quizSecretSwara, baseMidi);
+            playMidiNote(parsed.midi, 0.9);
+        }
+
+        function checkQuizAnswer(chosenSwara) {
+            quizTotal++;
+            document.getElementById('quizTotalText').textContent = quizTotal;
+
+            const feedback = document.getElementById('quizFeedbackText');
+
+            if (chosenSwara === quizSecretSwara) {
+                quizScore++;
+                quizStreak++;
+                document.getElementById('quizScoreText').textContent = quizScore;
+                document.getElementById('quizStreakText').textContent = `🔥 ${quizStreak}`;
+                feedback.textContent = '🎉 மிகச் சரி! (Correct Answer!)';
+                feedback.style.color = '#34d399';
+
+                const correctBtn = document.getElementById(`quiz_btn_${chosenSwara}`);
+                if (correctBtn) correctBtn.classList.add('correct');
+
+                setTimeout(startNewQuizRound, 1200);
+            } else {
+                quizStreak = 0;
+                document.getElementById('quizStreakText').textContent = '🔥 0';
+                feedback.textContent = `❌ தவறான விடை. சரியான ஸ்வரம்: ${quizSecretSwara}`;
+                feedback.style.color = '#f87171';
+
+                const wrongBtn = document.getElementById(`quiz_btn_${chosenSwara}`);
+                if (wrongBtn) wrongBtn.classList.add('wrong');
+                const correctBtn = document.getElementById(`quiz_btn_${quizSecretSwara}`);
+                if (correctBtn) correctBtn.classList.add('correct');
+
+                setTimeout(startNewQuizRound, 2000);
+            }
+        }
+
+        function checkQuizAnswerWithMidi(midi) {
+            const rootMidi = 60 + currentKattai;
+            const relSemi = ((midi - rootMidi) % 12 + 12) % 12;
+            const semiMap = {
+                0: 'S', 1: 'R1', 2: 'R2', 3: 'G2', 4: 'G3', 5: 'M1', 6: 'M2', 7: 'P', 8: 'D1', 9: 'D2', 10: 'N2', 11: 'N3'
+            };
+            const sw = semiMap[relSemi] || 'S';
+            checkQuizAnswer(sw);
+        }
+
+        // Full Lyrics Modal
+        function openLyricsModal() {
+            const lesson = allLessons[currentLessonKey];
+            if (!lesson) return;
+
+            document.getElementById('modalSongTitle').textContent = lesson.title;
+            document.getElementById('modalRagaTala').textContent = `${getEffectiveLessonRaga(lesson)} • ${lesson.tala}`;
+
+            let lyricsText = `📜 [பாடலின் முழு சாகித்தியப் பாடல் வரிகள்]
+
+`;
+            lesson.lines.forEach((l, i) => {
+                lyricsText += `பாகம் ${i + 1}: ${l.title}
+`;
+                if (l.sahityam) {
+                    l.measures.forEach((m, mi) => {
+                        const sWords = l.sahityam[mi] || [];
+                        const remapped = m.map(t => remapPracticeSwaraToken(t, lesson));
+                        lyricsText += `  ஸ்வரம்:    ${remapped.join('  ')}
+`;
+                        lyricsText += `  ஸாஹித்யம்: ${sWords.join('  ')}
+`;
+                    });
+                } else {
+                    l.measures.forEach(m => {
+                        const remapped = m.map(t => remapPracticeSwaraToken(t, lesson));
+                        lyricsText += `[ ${remapped.join('  ')} ]   `;
+                    });
+                    lyricsText += `
+`;
+                }
+                lyricsText += `
+`;
+            });
+
+            lyricsText += `
+✨ ஆன்மீக & கலை விளக்கம்:
+${getEffectiveLessonDesc(lesson) || 'கர்நாடக இசை பாரம்பரியத்தின் உன்னதமான பயிற்சிப் பாடல்.'}`;
+
+            document.getElementById('modalLyricsContent').textContent = lyricsText;
+            document.getElementById('lyricsModal').classList.add('active');
+        }
+
+        function closeLyricsModal(e) {
+            document.getElementById('lyricsModal').classList.remove('active');
+        }
+
+        // Render 16 Swarasthanas Table
+        function renderSwarasTable() {
+            const tbody = document.getElementById('swarasTableBody');
+            tbody.innerHTML = '';
+
+            swarasthanas16.forEach(s => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><strong style="color: ${s.col}; font-size: 1.05rem;">${s.swara}</strong></td>
+                    <td><strong>${s.name}</strong></td>
+                    <td>${s.name.split(' ')[0]}</td>
+                    <td><span style="font-family: var(--font-mono); color: var(--gold-bright);">${s.western}</span></td>
+                    <td>${s.semi} செமிடோன்</td>
+                    <td>${s.name.includes('விவாதி') ? '⚠️ விவாதி ஸ்வரம்' : 'சுத்த ஸ்வரம்'}</td>
+                    <td><button class="btn-ctrl" style="padding: 4px 10px; font-size: 0.75rem;" onclick="playSwarasthanaNote(${s.semi})">🔊 கேட்க</button></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function playSwarasthanaNote(semi) {
+            initAudio();
+            const midi = 60 + currentKattai + semi;
+            playMidiNote(midi, 0.6);
+            highlightKeyVisual(midi, true);
+            setTimeout(() => highlightKeyVisual(midi, false), 600);
+        }
+
+        // Render Gamakas Cards
+        function renderGamakaCards() {
+            const container = document.getElementById('gamakaCardsContainer');
+            container.innerHTML = '';
+
+            gamakas10.forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'gamaka-card';
+
+                const name = document.createElement('div');
+                name.className = 'gamaka-name';
+                name.textContent = g.name;
+
+                const desc = document.createElement('div');
+                desc.className = 'gamaka-desc';
+                desc.textContent = g.desc;
+
+                const btn = document.createElement('button');
+                btn.className = 'btn-ctrl';
+                btn.style.alignSelf = 'flex-start';
+                btn.style.fontSize = '0.78rem';
+                btn.textContent = '🔊 கேட்க (Audition Gamaka)';
+                btn.onclick = () => playGamakaDemo(g);
+
+                card.appendChild(name);
+                card.appendChild(desc);
+                card.appendChild(btn);
+                container.appendChild(card);
+            });
+        }
+
+        function playGamakaDemo(gamaka) {
+            initAudio();
+            const baseMidi = 60 + currentKattai + (currentBaseSthayi * 12);
+            let i = 0;
+            const timer = setInterval(() => {
+                if (i >= gamaka.demo.length) {
+                    clearInterval(timer);
+                    document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+                    return;
+                }
+                const parsed = parseCarnaticSwaraToken(gamaka.demo[i], baseMidi);
+                playMidiNote(parsed.midi, 0.35);
+                document.querySelectorAll('.key-white, .key-black').forEach(k => k.classList.remove('active'));
+                highlightKeyVisual(parsed.midi, true);
+                i++;
+            }, 320);
+        }
+
+        // Web MIDI API: Listen to physical Yamaha PSR-I510
+        function setupWebMidi() {
+            if (navigator.requestMIDIAccess) {
+                navigator.requestMIDIAccess().then(onMidiSuccess, onMidiFailure);
+            }
+        }
+
+        function onMidiSuccess(midiAccess) {
+            const inputs = midiAccess.inputs.values();
+            for (let input of inputs) {
+                input.onmidimessage = handleMidiMessage;
+            }
+        }
+
+        function onMidiFailure() {
+            console.log('Web MIDI access not available or denied.');
+        }
+
+        function handleMidiMessage(event) {
+            const [status, note, velocity] = event.data;
+            const command = status >> 4;
+
+            if (command === 9 && velocity > 0) {
+                playMidiNote(note);
+                highlightKeyVisual(note, true);
+                handleGuidedPracticeInput(note);
+
+            } else if (command === 8 || (command === 9 && velocity === 0)) {
+                highlightKeyVisual(note, false);
+            }
+        }
+
+        // Shortcuts Guide Modal Controls
+        function openShortcutsModal() {
+            const modal = document.getElementById('shortcutsModal');
+            if (modal) {
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+            }
+        }
+
+        function closeShortcutsModal(e) {
+            if (e && e.target && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
+            const modal = document.getElementById('shortcutsModal');
+            if (modal) {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+        }
+
+        // ================= LESSON STEPPER NAVIGATION =================
+        function getLessonKeysList() {
+            const cat = document.getElementById('catSelector')?.value || 'all';
+            const keys = [];
+            for (let k in allLessons) {
+                if (cat === 'all' || allLessons[k].cat === cat) {
+                    keys.push(k);
+                }
+            }
+            return keys;
+        }
+
+        function goToNextLesson() {
+            const wasPlaying = isPlaying;
+            const keys = getLessonKeysList();
+            if (keys.length === 0) return;
+            const curIdx = keys.indexOf(currentLessonKey);
+            const nextIdx = (curIdx + 1) < keys.length ? (curIdx + 1) : 0;
+            onLessonSelect(keys[nextIdx]);
+            if (wasPlaying) {
+                setTimeout(startPlayback, 60);
+            }
+        }
+
+        function goToPrevLesson() {
+            const wasPlaying = isPlaying;
+            const keys = getLessonKeysList();
+            if (keys.length === 0) return;
+            const curIdx = keys.indexOf(currentLessonKey);
+            const prevIdx = (curIdx - 1) >= 0 ? (curIdx - 1) : (keys.length - 1);
+            onLessonSelect(keys[prevIdx]);
+            if (wasPlaying) {
+                setTimeout(startPlayback, 60);
+            }
+        }
+
+        // ================= FULLSCREEN LIGHTBOX SUITE =================
+        function openKeyboardLightbox() {
+            const modal = document.getElementById('keyboardLightbox');
+            const content = document.getElementById('keyboardLightboxContent');
+            const chassis = document.getElementById('keyboardChassis');
+            if (!modal || !content || !chassis) return;
+
+            content.appendChild(chassis);
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            setTimeout(() => centerMiddleC(false), 80);
+        }
+
+        function closeKeyboardLightbox(e) {
+            if (e && e.target && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn') && !e.target.classList.contains('keyboard-lightbox-close')) return;
+            const modal = document.getElementById('keyboardLightbox');
+            const card = document.querySelector('.keyboard-dock-card');
+            const chassis = document.getElementById('keyboardChassis');
+            if (card && chassis) {
+                card.appendChild(chassis);
+            }
+            if (modal) {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+            setTimeout(() => centerMiddleC(false), 80);
+        }
+
+        function openNotationLightbox() {
+            const modal = document.getElementById('notationLightbox');
+            const content = document.getElementById('notationLightboxContent');
+            const ribbon = document.getElementById('swaraRibbon');
+            const footer = document.getElementById('notationLightboxFooter');
+            const playbackStrip = document.querySelector('.playback-strip');
+            if (!modal || !content || !ribbon) return;
+
+            content.appendChild(ribbon);
+            if (footer && playbackStrip) {
+                footer.appendChild(playbackStrip);
+            }
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+
+            // Sync lightbox Play button state
+            const lbBtn = document.getElementById('lightboxBtnPlay');
+            const lbIcon = document.getElementById('lightboxPlayIcon');
+            const lbTxt = document.getElementById('lightboxPlayText');
+            if (lbBtn) {
+                lbBtn.classList.toggle('playing', isPlaying);
+                lbBtn.style.background = isPlaying ? 'linear-gradient(135deg, #ef4444, #dc2626) !important' : 'linear-gradient(135deg, #10b981, #059669) !important';
+            }
+            if (lbIcon) lbIcon.textContent = isPlaying ? '⏸️' : '▶️';
+            if (lbTxt) lbTxt.textContent = isPlaying ? 'Pause' : 'Play';
+
+            // Set lesson badge
+            const lessonBadge = document.getElementById('notationLightboxLessonBadge');
+            const lesson = allLessons[currentLessonKey];
+            if (lessonBadge && lesson) {
+                lessonBadge.textContent = `${lesson.id || ''}: ${lesson.title || ''}`;
+            }
+
+            // Sync layout dropdown
+            const layoutSelect = document.getElementById('notationLightboxLayout');
+            if (layoutSelect) layoutSelect.value = ribbonAlignment;
+
+            // Sync align & size button states
+            updateAlignmentButtonsUI();
+
+            resetRibbonScroll();
+
+            const closeBtn = modal.querySelector('.notation-lightbox-close');
+            if (closeBtn) closeBtn.focus();
+        }
+
+        function closeNotationLightbox(e) {
+            if (e && e.target && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn') && !e.target.classList.contains('notation-lightbox-close')) return;
+            const modal = document.getElementById('notationLightbox');
+            const ribbonCard = document.querySelector('#notationRibbonHome .notation-ribbon-card');
+            const ribbon = document.getElementById('swaraRibbon');
+            const anchor = document.getElementById('playbackStripAnchor');
+            const playbackStrip = document.querySelector('.playback-strip');
+
+            if (ribbonCard && ribbon) {
+                ribbonCard.appendChild(ribbon);
+            }
+            if (anchor && playbackStrip) {
+                anchor.after(playbackStrip);
+            }
+            if (modal) {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+            const openBtn = document.getElementById('btnOpenNotationLightbox');
+            if (openBtn) openBtn.focus();
+        }
+
+        function openImageLightbox(src, title, desc) {
+            const modal = document.getElementById('imageLightbox');
+            const img = document.getElementById('imageLightboxImg');
+            const titleEl = document.getElementById('imageLightboxTitle');
+            const descEl = document.getElementById('imageLightboxDesc');
+            const dlLink = document.getElementById('imageLightboxDownload');
+            if (!modal || !img) return;
+
+            img.src = src;
+            if (titleEl) titleEl.textContent = title || 'வரைபடம் — முழுத்திரை';
+            if (descEl) descEl.textContent = desc || 'முழுத் தெளிவுடன் கூடிய வரைபடம் (HD Vector SVG)';
+            if (dlLink) {
+                dlLink.href = src;
+                dlLink.download = src.split('/').pop() || 'diagram.svg';
+            }
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeImageLightbox(e) {
+            if (e && e.target && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
+            const modal = document.getElementById('imageLightbox');
+            if (modal) {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+        }
+
+        // Computer Keyboard Hotkeys for Playing Notes (3 Full Octaves)
+        const keyMap = {
+            // Mandra Sthayi (C3 - B3) Lower Octave
+            'z': 48, 'x': 50, 'c': 52, 'v': 53, 'b': 55, 'n': 57, 'm': 59,
+            // Madhya Sthayi (C4 - C5) Middle Octave Home row & Sharps
+            'a': 60, 'w': 61, 's': 62, 'e': 63, 'd': 64, 'f': 65, 't': 66, 'g': 67, 'y': 68, 'h': 69, 'u': 70, 'j': 71, 'k': 72,
+            // Tara Sthayi (C5 - F5) Higher Octave
+            'o': 73, 'l': 74, 'p': 75, ';': 76, "'": 77,
+            // Alternative QWERTY Synth Mappings
+            'q': 60, '2': 61, '3': 63, '4': 65, '5': 66, '6': 68, '7': 70, 'i': 72
+        };
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (document.getElementById('imageLightbox') && document.getElementById('imageLightbox').classList.contains('active')) {
+                    closeImageLightbox();
+                    return;
+                }
+                if (document.getElementById('keyboardLightbox') && document.getElementById('keyboardLightbox').classList.contains('active')) {
+                    closeKeyboardLightbox();
+                    return;
+                }
+                if (document.getElementById('notationLightbox') && document.getElementById('notationLightbox').classList.contains('active')) {
+                    closeNotationLightbox();
+                    return;
+                }
+                if (document.getElementById('shortcutsModal') && document.getElementById('shortcutsModal').classList.contains('active')) {
+                    closeShortcutsModal();
+                    return;
+                }
+                if (document.getElementById('lyricsModal') && document.getElementById('lyricsModal').classList.contains('active')) {
+                    closeLyricsModal();
+                    return;
+                }
+            }
+
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA') return;
+
+            // Lesson Navigation Shortcuts: PageDown / Shift+ArrowRight for Next Lesson, PageUp / Shift+ArrowLeft for Prev Lesson
+            if (e.key === 'PageDown' || (e.shiftKey && e.key === 'ArrowRight')) {
+                e.preventDefault();
+                goToNextLesson();
+                return;
+            }
+            if (e.key === 'PageUp' || (e.shiftKey && e.key === 'ArrowLeft')) {
+                e.preventDefault();
+                goToPrevLesson();
+                return;
+            }
+
+            // Help Dialog Shortcut: ?
+            if (e.key === '?' || (e.key === '/' && e.shiftKey)) {
+                e.preventDefault();
+                openShortcutsModal();
+                return;
+            }
+
+            // Transport Control Shortcuts
+            if (e.code === 'Space') {
+                e.preventDefault();
+                togglePlayPause();
+                return;
+            }
+            if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                adjustBPM(5);
+                return;
+            }
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                adjustBPM(-5);
+                return;
+            }
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                stepBackward();
+                return;
+            }
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                stepForward();
+                return;
+            }
+            if (e.shiftKey && e.key.toLowerCase() === 'r') {
+                e.preventDefault();
+                resetLesson();
+                return;
+            }
+            if (e.shiftKey && e.key.toLowerCase() === 'l') {
+                e.preventDefault();
+                toggleLoop();
+                return;
+            }
+            if (e.shiftKey && e.key.toLowerCase() === 't') {
+                e.preventDefault();
+                toggleTanpuraDrone();
+                return;
+            }
+            if (e.shiftKey && e.key.toLowerCase() === 'm') {
+                e.preventDefault();
+                toggleMicListening();
+                return;
+            }
+            if (e.key === '[') {
+                shiftSthayi(-1);
+                return;
+            }
+            if (e.key === ']') {
+                shiftSthayi(1);
+                return;
+            }
+            if (e.key === '\\') {
+                resetSthayi();
+                return;
+            }
+
+            // Piano Key Playing (Prevent machine-gun repeat on hold)
+            if (e.repeat) return;
+            const key = e.key.toLowerCase();
+            if (keyMap[key] !== undefined) {
+                const midi = keyMap[key] + currentKattai + (currentBaseSthayi * 12);
+                playMidiNote(midi);
+                highlightKeyVisual(midi, true);
+                handleGuidedPracticeInput(midi);
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const key = e.key.toLowerCase();
+            if (keyMap[key] !== undefined) {
+                const midi = keyMap[key] + currentKattai + (currentBaseSthayi * 12);
+                highlightKeyVisual(midi, false);
+            }
+        });
+
+
+        // ================= DIAGRAMS GALLERY INITIALIZER =================
+        function renderDiagramsGallery() {
+            const isSubDir = window.location.pathname.includes('/html/keyboard/');
+            const basePath = isSubDir ? '../../diagrams/keyboard/' : 'diagrams/keyboard/';
+
+            const diags = [
+                { imgId: 'diagImg1', linkId: 'diagLink1', file: '01_carnatic_keyboard_16_swarasthanas_guide.svg', title: '1. கர்நாடக 16 ஸ்வரஸ்தான விசைப்பலகை வரைபடம்', desc: '1 கட்டை சுருதி (C4 Shadjam) அடிப்படையில் அனைத்து 16 ஸ்வரங்கள் மற்றும் மேற்கத்திய குறிப்புகள்.' },
+                { imgId: 'diagImg2', linkId: 'diagLink2', file: '02_carnatic_keyboard_5_sthayis_map.svg', title: '2. பஞ்ச ஸ்தாயி விசைப்பலகை மண்டல வரைபடம்', desc: 'அதி மந்திரம் (C2) முதல் அதி தாரம் (C7) வரையிலான 5 ஸ்தாயிகள், சக்கரங்கள் மற்றும் அதிர்வெண்கள்.' },
+                { imgId: 'diagImg3', linkId: 'diagLink3', file: '03_sarali_varisai_mayamalavagowla_keyboard_map.svg', title: '3. மாயாமாளவகௌளை & சரளி வரிசை விரல் வைப்பு முறை', desc: 'வலது கை 1-2-3 Thumb-under நுட்பம் மற்றும் சரளி வரிசைகளுக்கான சரியான விரல் அமைப்பு.' },
+                { imgId: 'diagImg4', linkId: 'diagLink4', file: '04_yamaha_psr_carnatic_setup_guide.svg', title: '4. யமஹா PSR கர்நாடக இசை அமைப்பு வழிகாட்டி', desc: 'Pitch Bend Wheel (±2 Semitones), Transpose (கட்டை சுருதி), Dual Voice & Touch Response அமைப்புகள்.' }
+            ];
+
+            diags.forEach(d => {
+                const img = document.getElementById(d.imgId);
+                const link = document.getElementById(d.linkId);
+                const fullUrl = basePath + d.file;
+                if (img) {
+                    img.src = fullUrl;
+                    img.style.cursor = 'zoom-in';
+                    img.title = 'பெரிதாக்க சொடுக்கவும் (Click to Zoom)';
+                    img.onclick = () => openImageLightbox(fullUrl, d.title, d.desc);
+                }
+                if (link) {
+                    link.removeAttribute('target');
+                    link.href = 'javascript:void(0)';
+                    link.title = 'முழுத்திரையில் திறக்க';
+                    link.onclick = (e) => {
+                        e.preventDefault();
+                        openImageLightbox(fullUrl, d.title, d.desc);
+                    };
+                }
+            });
+        }
+
+        // App Initialization
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedAlign = localStorage.getItem('carnatic_ribbon_alignment') || 'two_rows';
+                ribbonAlignment = ['two_rows', 'split', 'continuous'].includes(savedAlign) ? savedAlign : 'two_rows';
+                const savedJustify = localStorage.getItem('carnatic_ribbon_justify') || 'spread';
+                ribbonJustify = savedJustify;
+                const savedSize = localStorage.getItem('carnatic_ribbon_size') || 'medium';
+                ribbonSize = savedSize;
+            } catch (e) {
+                ribbonAlignment = 'two_rows';
+                ribbonJustify = 'spread';
+                ribbonSize = 'medium';
+            }
+            updateAlignmentButtonsUI();
+            populateLessonDropdown(document.getElementById('catSelector').value);
+            syncPracticeRagaSelectorUI(allLessons[currentLessonKey]);
+            render61KeyPiano();
+            buildFlatSequence();
+            renderTimelineRibbon();
+            updateStepDisplay(false);
+            updateRagaKeyHighlights();
+            const banner = document.getElementById('lessonLoadedBanner');
+            const lesson = allLessons[currentLessonKey];
+            if (banner && lesson) {
+                const titleEl = document.getElementById('bannerLessonTitle');
+                const detailsEl = document.getElementById('bannerLessonDetails');
+                if (titleEl) titleEl.textContent = lesson.title;
+                if (detailsEl) detailsEl.textContent = `${getEffectiveLessonRaga(lesson)} • ${lesson.tala} • ${flatSequence.length} ஸ்வரங்கள்`;
+            }
+            renderMelakartaExplorer();
+            renderJanyaRagas();
+            renderSwarasTable();
+            renderGamakaCards();
+            renderSthayiMatrixTable();
+            renderSthayiArticles('all');
+            onSthayiAuditionSelect('4');
+            onSthayiRepertoireSelect('s1');
+            setupWebMidi();
+            renderDiagramsGallery();
+            setTimeout(() => centerMiddleC(false), 120);
+        });
+    </script>
+</body>
+
+</html>
