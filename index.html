@@ -1747,6 +1747,45 @@
             box-shadow: 0 0 20px #10b981 !important;
         }
 
+        /* Active Raga Keys Highlight (Color-coded per Sa-to-Ni Sthayi Octave) */
+        .raga-oct-2 { --raga-oct-col: #a855f7; --raga-oct-tint: rgba(168, 85, 247, 0.22); }
+        .raga-oct-3 { --raga-oct-col: #3b82f6; --raga-oct-tint: rgba(59, 130, 246, 0.22); }
+        .raga-oct-4 { --raga-oct-col: #10b981; --raga-oct-tint: rgba(16, 185, 129, 0.24); }
+        .raga-oct-5 { --raga-oct-col: #f43f5e; --raga-oct-tint: rgba(244, 63, 94, 0.22); }
+        .raga-oct-6 { --raga-oct-col: #06b6d4; --raga-oct-tint: rgba(6, 182, 212, 0.22); }
+
+        .key-white.in-raga-scale:not(.active):not(.practice-target):not(.mic-detected) {
+            background: linear-gradient(180deg, #f8fafc 45%, var(--raga-oct-tint, rgba(16, 185, 129, 0.2)) 100%);
+            border-bottom: 2px solid var(--raga-oct-col, #10b981);
+            box-shadow: inset 0 -6px 0 var(--raga-oct-col, #10b981), 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .key-black.in-raga-scale:not(.active):not(.practice-target):not(.mic-detected) {
+            border-color: var(--raga-oct-col, #34d399);
+            box-shadow: inset 0 -6px 0 var(--raga-oct-col, #34d399), inset 0 -3px 4px rgba(255, 255, 255, 0.15), 3px 6px 10px rgba(0, 0, 0, 0.7);
+        }
+
+        .key-white.out-raga-scale,
+        .key-black.out-raga-scale {
+            opacity: 0.42;
+        }
+
+        .key-white.active,
+        .key-black.active,
+        .key-white.practice-target,
+        .key-black.practice-target,
+        .key-white.mic-detected,
+        .key-black.mic-detected {
+            opacity: 1 !important;
+        }
+
+        .btn-ctrl.guided-active {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(6, 182, 212, 0.25)) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7 !important;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.35);
+        }
+
         /* Key Note Text Labels */
         .key-swara-lbl {
             font-size: 0.82rem;
@@ -2221,26 +2260,67 @@
            RESPONSIVE SUITE: TABLET & MOBILE (WITHOUT BREAKING LAPTOP)
            ======================================================== */
         @media (max-width: 1024px) {
+            main.main-viewport {
+                padding: 14px;
+                gap: 14px;
+            }
+
             .studio-top-grid {
                 grid-template-columns: 1fr;
             }
 
             .header-tabs {
+                max-width: 100%;
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .header-tabs::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-tab-btn {
+                flex-shrink: 0;
+                white-space: nowrap;
+            }
+
+            .diagrams-grid {
+                grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             }
         }
 
         @media (max-width: 768px) {
             body {
+                padding: 0;
+            }
+
+            main.main-viewport {
                 padding: 10px;
+                gap: 12px;
+            }
+
+            .glass-card {
+                padding: 14px;
+                border-radius: 14px;
             }
 
             header.app-header {
+                position: static;
                 flex-direction: column;
                 align-items: stretch;
-                padding: 14px;
-                gap: 12px;
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .brand-icon {
+                width: 38px;
+                height: 38px;
+                font-size: 20px;
+            }
+
+            .brand-title-wrap h1 {
+                font-size: 1.05rem;
             }
 
             .header-tabs {
@@ -2248,19 +2328,29 @@
                 flex-wrap: nowrap;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
-                padding-bottom: 4px;
-                gap: 6px;
+                padding: 4px;
+                gap: 4px;
             }
 
             .header-tabs::-webkit-scrollbar {
                 display: none;
             }
 
-            .header-tab-btn {
+            .nav-tab-btn {
                 white-space: nowrap;
                 flex-shrink: 0;
-                padding: 7px 12px;
-                font-size: 0.8rem;
+                padding: 7px 11px;
+                font-size: 0.78rem;
+                min-height: 36px;
+            }
+
+            .header-actions {
+                gap: 6px;
+            }
+
+            .action-toggle-badge {
+                padding: 6px 10px;
+                font-size: 0.74rem;
             }
 
             .controls-row {
@@ -2270,8 +2360,16 @@
             }
 
             .select-group {
-                min-width: 100%;
+                min-width: 0 !important;
+                max-width: none !important;
                 width: 100%;
+                flex: 1 1 100% !important;
+            }
+
+            .custom-select {
+                width: 100%;
+                min-height: 40px;
+                font-size: 0.84rem;
             }
 
             .playback-strip {
@@ -2281,23 +2379,123 @@
                 padding: 10px 12px;
             }
 
-            .btn-group {
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 8px;
+            .transport-group {
                 width: 100%;
+                justify-content: center;
+                gap: 6px;
             }
 
-            .btn-ctrl {
-                flex: 1;
-                min-width: 110px;
+            .transport-group .btn-ctrl {
+                flex: 1 1 auto;
+                min-width: 78px;
                 justify-content: center;
-                min-height: 40px;
+                min-height: 38px;
+                padding: 7px 10px;
+                font-size: 0.78rem;
+            }
+
+            .kaalam-group {
+                width: 100%;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .kaalam-group .btn-kaalam {
+                flex: 1 1 30%;
+                min-height: 36px;
+                text-align: center;
+            }
+
+            .tempo-box {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: nowrap;
+            }
+
+            .tempo-slider {
+                flex: 1;
+                min-width: 80px;
+            }
+
+            .tala-box {
+                padding: 12px;
+            }
+
+            .active-swara-bar {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+                padding: 10px 12px;
+            }
+
+            .notation-ribbon-card {
+                padding: 12px;
+            }
+
+            .ribbon-header {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .keyboard-dock-card {
+                padding: 12px 10px;
+                border-radius: 14px;
+            }
+
+            .keyboard-top-info {
+                gap: 8px;
+            }
+
+            .keyboard-top-info .btn-ctrl {
+                min-height: 34px;
+                padding: 5px 9px !important;
+                font-size: 0.72rem !important;
+            }
+
+            .kbd-legend {
+                gap: 8px;
+                font-size: 0.68rem;
+            }
+
+            .keyboard-chassis {
+                padding: 8px 6px;
+                gap: 8px;
+            }
+
+            .octave-markers-row {
+                touch-action: pan-x;
             }
 
             .piano-bed-scroll {
                 -webkit-overflow-scrolling: touch;
-                padding-bottom: 8px;
+                padding-bottom: 10px;
+            }
+
+            .practice-hud {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 10px 12px;
+                gap: 10px;
+            }
+
+            .practice-hud-left {
+                gap: 8px;
+            }
+
+            .practice-target-swara {
+                font-size: 1.15rem;
+            }
+
+            .practice-hud-right {
+                justify-content: space-between;
+                width: 100%;
+                gap: 8px;
+            }
+
+            .practice-score-box {
+                gap: 10px;
+                padding: 5px 10px;
+                font-size: 0.76rem;
             }
 
             .tala-dots-row {
@@ -2312,6 +2510,18 @@
                 font-size: 0.65rem;
             }
 
+            .chakras-grid,
+            .gamaka-grid,
+            .psr-grid,
+            .diagrams-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-mela-input {
+                min-width: 0;
+                width: 100%;
+            }
+
             .quiz-choices-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -2320,15 +2530,75 @@
                 flex-direction: column;
                 align-items: stretch;
             }
+
+            .modal-overlay {
+                padding: 10px;
+            }
+
+            .modal-window {
+                padding: 16px;
+                max-height: 90vh;
+                max-height: 90dvh;
+            }
+
+            .modal-window .playback-strip {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                padding: 5px 6px;
+            }
+
+            .modal-window .playback-strip .transport-group,
+            .modal-window .playback-strip .kaalam-group,
+            .modal-window .playback-strip .tempo-box {
+                width: auto;
+                flex-wrap: nowrap;
+            }
+
+            .modal-window .playback-strip .btn-ctrl {
+                flex: 0 0 auto;
+                min-width: 0;
+                min-height: 30px;
+            }
         }
 
         @media (max-width: 480px) {
-            body {
+            main.main-viewport {
                 padding: 6px;
+                gap: 10px;
             }
 
-            .btn-ctrl {
-                min-width: 100%;
+            .glass-card {
+                padding: 10px;
+            }
+
+            .keyboard-dock-card {
+                padding: 10px 6px;
+            }
+
+            .pitch-bend-wrap {
+                width: 36px;
+                padding: 6px 3px;
+            }
+
+            .bend-wheel {
+                width: 24px;
+            }
+
+            .swara-node {
+                min-width: 48px;
+                flex: 0 0 48px;
+                padding: 6px 4px;
+            }
+
+            .swara-badge-ta {
+                font-size: 1.02rem;
+            }
+
+            .raga-item,
+            .diagram-card-header,
+            .diagram-card-footer {
+                flex-wrap: wrap;
             }
 
             .quiz-choices-grid {
@@ -2791,16 +3061,30 @@
                                     பாடம்)</option>
                                 <option value="dhatu">4. தாட்டு வரிசை (Dhatu Varisai 1-3 • ஸ்வர சாஹித்யம் • பாடம் 4 •
                                     பால பாடம்)</option>
-                                <option value="sthayi">4. ஸ்தாயி பயிற்சி (Sthayi Practice)</option>
                                 <option value="alankaram">5. சப்த தாள அலங்காரம் (Sapta Tala 1-7)</option>
-                                <option value="geetham">6. கீதங்கள் (Geethams with Sahityam)</option>
-                                <option value="varnam">7. வர்ணங்கள் (Varnams & Pallavi Study)</option>
-                                <option value="krithi">8. கச்சேரி கிருதிகள் (Kutcheri Krithis)</option>
-                                <option value="gamaka">9. கமகப் பயிற்சி (Gamaka Keyboard Drills)</option>
+                                <option value="janya_practice">6. மோகனம் &amp; ஜன்ய பயிற்சிகள் (5-Swara Beginner Drills)</option>
+                                <option value="nottu">7. வெள்ளைக் கட்டை நோட்டு ஸ்வரம் (Nottu Swarams • Easy White Keys)</option>
+                                <option value="geetham">8. கீதங்கள் (Geethams with Sahityam)</option>
+                                <option value="varnam">9. வர்ணங்கள் (Varnams &amp; Pallavi Study)</option>
+                                <option value="krithi">10. கச்சேரி கிருதிகள் (Kutcheri Krithis)</option>
+                                <option value="gamaka">11. கமகப் பயிற்சி (Gamaka Keyboard Drills)</option>
                             </select>
                         </div>
 
-                        <div class="select-group" style="flex: 2;">
+                        <div class="select-group" style="flex: 1.3; min-width: 210px;">
+                            <label class="select-label">🎶 பயிற்சி ராகம் (Practice Raga):</label>
+                            <select id="practiceRagaSelector" class="custom-select"
+                                aria-label="பயிற்சி ராகம் (Practice Raga)"
+                                onchange="onPracticeRagaChange(this.value)">
+                                <option value="mayamalavagowla" selected>15. மாயாமாளவகௌளை (Mayamalavagowla • இயல்பு)</option>
+                                <option value="sankarabharanam">29. தீரசங்கராபரணம் (Sankarabharanam)</option>
+                                <option value="kalyani">65. மேசகல்யாணி / கல்யாணி (Kalyani)</option>
+                                <option value="natabhairavi">20. நடபைரவி (Natabhairavi)</option>
+                                <option value="kharaharapriya">22. கரகரப்பிரியா (Kharaharapriya)</option>
+                            </select>
+                        </div>
+
+                        <div class="select-group" style="flex: 1.8;">
                             <label class="select-label">🎵 பாடம் / கீர்த்தனை (Lesson):</label>
                             <select id="lessonSelector" class="custom-select" aria-label="பாடம் (Lesson)"
                                 onchange="onLessonSelect(this.value)">
@@ -2874,6 +3158,7 @@
                             <button class="btn-ctrl" onclick="stepForward()" title="Next Swara">Next ⏭️</button>
                             <button class="btn-ctrl" onclick="stopPlayback()" title="Reset">⏹️ Reset</button>
                             <button id="btnLoop" class="btn-ctrl" onclick="toggleLoop()" title="Loop">🔁 Loop</button>
+                            <button id="btnGuidedPractice" class="btn-ctrl" onclick="toggleGuidedPractice()" title="சரியான கட்டையை அழுத்தினால் மட்டுமே அடுத்த ஸ்வரம் நகரும் (Beginner Guided Mode)">🎯 Guided Mode</button>
                             <button class="btn-ctrl" onclick="openLyricsModal()" title="Lyrics">📜 Lyrics</button>
                         </div>
 
@@ -3017,7 +3302,9 @@
                                 (C5)</button>
                         </div>
 
-                        <!-- Keyboard Zoom Toggle -->
+                        <!-- Keyboard Zoom & Raga Keys Highlight -->
+                        <button class="btn-ctrl active" id="btnRagaKeys" style="padding: 5px 12px; font-size: 0.76rem;"
+                            onclick="toggleRagaKeyHighlight()" title="இந்த ராகத்திற்கு உரிய கட்டைகளை மட்டும் பச்சை நிறத்தில் காட்டு">🎨 ராகக் கட்டைகள்</button>
                         <button class="btn-ctrl" id="btnZoomKbd" style="padding: 5px 12px; font-size: 0.76rem;"
                             onclick="toggleKeyboardZoom()">🔍 பெரிதாக்கு (2-Octave Zoom)</button>
                         <button class="btn-ctrl" id="btnOpenKeyboardLightbox" type="button"
@@ -3030,15 +3317,30 @@
                             title="கணினி விசைப்பலகை குறுக்குவழிகள் (Press ?)">⌨️ குறுக்குவழிகள் (?)</button>
 
                         <div class="kbd-legend">
-                            <span><span class="legend-dot" style="background: var(--gold-bright);"></span> நடு C4
-                                (Middle C)</span>
-                            <span><span class="legend-dot" style="background: var(--indigo-accent);"></span> மந்திர
-                                (Low)</span>
-                            <span><span class="legend-dot" style="background: var(--cyan-accent);"></span> மத்யம
-                                (Mid)</span>
-                            <span><span class="legend-dot" style="background: var(--rose-accent);"></span> தார
-                                (High)</span>
+                            <span><span class="legend-dot" style="background: #a855f7;"></span> அதி மந்திரம்</span>
+                            <span><span class="legend-dot" style="background: #3b82f6;"></span> மந்திரம் (Low)</span>
+                            <span><span class="legend-dot" style="background: #10b981;"></span> மத்யமம் (Mid)</span>
+                            <span><span class="legend-dot" style="background: #f43f5e;"></span> தாரம் (High)</span>
+                            <span><span class="legend-dot" style="background: #06b6d4;"></span> அதி தாரம்</span>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Guided Practice Mode HUD (Hidden unless Guided Mode is active) -->
+                <div class="practice-hud" id="practiceHud" style="display: none;">
+                    <div class="practice-hud-left">
+                        <span class="practice-mode-badge">🎯 Guided Mode</span>
+                        <span class="practice-target-label">அடுத்து அழுத்த வேண்டிய கட்டை:</span>
+                        <span class="practice-target-swara" id="practiceTargetSwara">ஸ (C4)</span>
+                        <span class="practice-target-hint" id="practiceTargetHint">மஞ்சள் கட்டையை அழுத்துங்கள்</span>
+                    </div>
+                    <div class="practice-hud-right">
+                        <div class="practice-score-box">
+                            <span>✅ சரி: <strong id="practiceScoreCorrect">0</strong></span>
+                            <span>🔥 தொடர்: <strong id="practiceScoreStreak">0</strong></span>
+                            <span>❌ தவறு: <strong id="practiceScoreWrong">0</strong></span>
+                        </div>
+                        <button class="btn-ctrl" type="button" onclick="toggleGuidedPractice()" style="padding: 5px 11px; font-size: 0.75rem;">✕ நிறுத்து</button>
                     </div>
                 </div>
 
@@ -3937,16 +4239,64 @@
             "d2": { "id": "d2", "cat": "dhatu", "catTamil": "4. தாட்டு வரிசை (Dhatu Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "2. தாட்டு வரிசை 2 (ஸ ம க ம | ரி க | ஸ ரி • ஆதி தாளம்)", "desc": "ஸங்கீத பால பாடம் பக்கங்கள் 33-34 • பாடம் - 4 • மாயாமாளவகௌள • ஆதி தாளம் • 20 வரிகள் • ஸ்வரங்களை மேலும் கீழும் தாண்டி மீட்டும் பயிற்சி", "lines": [{ "title": "ஏறுவரிசை 1அ", "measures": [["S", "M1", "G3", "M1"], ["R1", "G3"], ["S", "R1"]] }, { "title": "ஏறுவரிசை 1ஆ", "measures": [["S", "G3", "R1", "G3"], ["S", "R1"], ["G3", "M1"]] }, { "title": "ஏறுவரிசை 2அ", "measures": [["R1", "P", "M1", "P"], ["G3", "M1"], ["R1", "G3"]] }, { "title": "ஏறுவரிசை 2ஆ", "measures": [["R1", "M1", "G3", "M1"], ["R1", "G3"], ["M1", "P"]] }, { "title": "ஏறுவரிசை 3அ", "measures": [["G3", "D1", "P", "D1"], ["M1", "P"], ["G3", "M1"]] }, { "title": "ஏறுவரிசை 3ஆ", "measures": [["G3", "P", "M1", "P"], ["G3", "M1"], ["P", "D1"]] }, { "title": "ஏறுவரிசை 4அ", "measures": [["M1", "N3", "D1", "N3"], ["P", "D1"], ["M1", "P"]] }, { "title": "ஏறுவரிசை 4ஆ", "measures": [["M1", "D1", "P", "D1"], ["M1", "P"], ["D1", "N3"]] }, { "title": "ஏறுவரிசை 5அ", "measures": [["P", "S5", "N3", "S5"], ["D1", "N3"], ["P", "D1"]] }, { "title": "ஏறுவரிசை 5ஆ", "measures": [["P", "N3", "D1", "N3"], ["P", "D1"], ["N3", "S5"]] }, { "title": "இறங்குவரிசை 1அ", "measures": [["S5", "P", "D1", "P"], ["N3", "D1"], ["S5", "N3"]] }, { "title": "இறங்குவரிசை 1ஆ", "measures": [["S5", "D1", "N3", "D1"], ["S5", "N3"], ["D1", "P"]] }, { "title": "இறங்குவரிசை 2அ", "measures": [["N3", "M1", "P", "M1"], ["D1", "P"], ["N3", "D1"]] }, { "title": "இறங்குவரிசை 2ஆ", "measures": [["N3", "P", "D1", "P"], ["N3", "D1"], ["P", "M1"]] }, { "title": "இறங்குவரிசை 3அ", "measures": [["D1", "G3", "M1", "G3"], ["P", "M1"], ["D1", "P"]] }, { "title": "இறங்குவரிசை 3ஆ", "measures": [["D1", "M1", "P", "M1"], ["D1", "P"], ["M1", "G3"]] }, { "title": "இறங்குவரிசை 4அ", "measures": [["P", "R1", "G3", "R1"], ["M1", "G3"], ["P", "M1"]] }, { "title": "இறங்குவரிசை 4ஆ", "measures": [["P", "G3", "M1", "G3"], ["P", "M1"], ["G3", "R1"]] }, { "title": "இறங்குவரிசை 5அ", "measures": [["M1", "S", "R1", "S"], ["G3", "R1"], ["M1", "G3"]] }, { "title": "இறங்குவரிசை 5ஆ", "measures": [["M1", "R1", "G3", "R1"], ["M1", "G3"], ["R1", "S"]] }] },
             "d3": { "id": "d3", "cat": "dhatu", "catTamil": "4. தாட்டு வரிசை (Dhatu Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "3. தாட்டு வரிசை - ஸ்வர சாஹித்யத்துடன் (தசரத வரஸுத)", "desc": "ஸங்கீத பால பாடம் பக்கம் 35 • மாயாமாளவகௌள • ஆதி தாளம் • 10 வரிகள் (வரிகளுக்கு 16 ஸ்வரங்கள் & ஸாஹித்யம்)", "lines": [{ "title": "வரி 1 (தசரத வரஸுத)", "measures": [["S", "R1", "S", "G3"], ["R1", "G3"], ["M1", "G3"], ["S", "G3", "R1", "G3"], ["S", "R1"], ["G3", "M1"]], "sahityam": [["த", "ச", "ர", "த"], ["வ", "ர"], ["ஸு", "த"], ["நி", "க", "ம", "வி"], ["கீத்", "த"], ["ச", "-"]] }, { "title": "வரி 2 (வதன தளன ரவிகுல)", "measures": [["R1", "G3", "R1", "M1"], ["G3", "M1"], ["P", "M1"], ["R1", "M1", "G3", "M1"], ["R1", "G3"], ["M1", "P"]], "sahityam": [["வ", "த", "ன", "த"], ["ள", "ன"], ["ர", "வி"], ["கு", "ல", "ஜ", "ல"], ["நி", "தி"], ["ச", "சீ"]] }, { "title": "வரி 3 (தரக்ஷிதி ஸுதவர)", "measures": [["G3", "M1", "G3", "P"], ["M1", "P"], ["D1", "P"], ["G3", "P", "M1", "P"], ["G3", "M1"], ["P", "D1"]], "sahityam": [["த", "ர", "க்ஷி", "தி"], ["ஸு", "த"], ["வ", "ர"], ["க", "ர", "த", "னு"], ["ஜ", "ஹ"], ["ர", "ண"]] }, { "title": "வரி 4 (ப்ரவிமல ஸுகுண)", "measures": [["M1", "P", "M1", "D1"], ["P", "D1"], ["N3", "D1"], ["M1", "D1", "P", "D1"], ["M1", "P"], ["D1", "N3"]], "sahityam": [["ப்ர", "வி", "ம", "ல"], ["ஸு", "கு"], ["ண", "நி"], ["தி", "வ", "ன", "நி"], ["தி", "ச"], ["ர", "ண"]] }, { "title": "வரி 5 (தனு க்ருப நரயுமு)", "measures": [["P", "D1", "P", "N3"], ["D1", "N3"], ["S5", "N3"], ["P", "N3", "D1", "N3"], ["P", "D1"], ["N3", "S5"]], "sahityam": [["த", "னு", "க்ரு", "ப"], ["ந", "ர"], ["யு", "மு"], ["ஸு", "ர", "ப", "தி"], ["நு", "த"], ["ப", "த"]] }, { "title": "வரி 6 (இறங்குவரிசை: தரணிபர)", "measures": [["S5", "N3", "S5", "D1"], ["N3", "D1"], ["P", "D1"], ["S5", "D1", "N3", "D1"], ["S5", "N3"], ["D1", "P"]], "sahityam": [["த", "ர", "ணி", "ப"], ["ர", "ண"], ["ய", "வ"], ["த", "ர", "ண", "ஸு"], ["ஜ", "ன"], ["நு", "த"]] }, { "title": "வரி 7 (இறங்குவரிசை: சரண ஸுகுண)", "measures": [["N3", "D1", "N3", "P"], ["D1", "P"], ["M1", "P"], ["N3", "P", "D1", "P"], ["N3", "D1"], ["P", "M1"]], "sahityam": [["ச", "ர", "ண", "ஸு"], ["கு", "ண"], ["க", "ண"], ["யு", "ர", "க", "ச"], ["க", "ட"], ["ஹ", "ய"]] }, { "title": "வரி 8 (இறங்குவரிசை: வதன வ்ருஷப)", "measures": [["D1", "P", "D1", "M1"], ["P", "M1"], ["G3", "M1"], ["D1", "M1", "P", "M1"], ["D1", "P"], ["M1", "G3"]], "sahityam": [["வ", "த", "ன", "வ்ரு"], ["ஷ", "ப"], ["மு", "ர"], ["த", "னு", "ஜ", "வ"], ["ர", "ஹ"], ["ர", "ண"]] }, { "title": "வரி 9 (இறங்குவரிசை: நிருபம ஸுபசரித)", "measures": [["P", "M1", "P", "G3"], ["M1", "G3"], ["R1", "G3"], ["P", "G3", "M1", "G3"], ["P", "M1"], ["G3", "R1"]], "sahityam": [["நி", "ரு", "ப", "ம"], ["ஸு", "ப"], ["ச", "ரி"], ["த", "ப", "ர", "ம"], ["மு", "னி"], ["நு", "த"]] }, { "title": "வரி 10 (இறங்குவரிசை: கருட கமன)", "measures": [["M1", "G3", "M1", "R1"], ["G3", "R1"], ["S", "R1"], ["M1", "R1", "G3", "R1"], ["M1", "G3"], ["R1", "S"]], "sahityam": [["க", "ரு", "ட", "க"], ["ம", "ன"], ["ந", "ர"], ["ஸ", "க", "நு", "த"], ["க்ரு", "ப"], ["க", "னு"]] }] },
 
-            "a1": { "id": "a1", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "துருவ தாளம் (Dhruva Tala - 14 beats: 4+2+4+4)", "title": "1. துருவ தாள அலங்காரம் (Dhruva Talam - 14 அக்ஷரங்கள்: 4+2+4+4)", "desc": "சதுஸ்ர ஜாதி துருவ தாளம்: லகு + துருதம் + லகு + லகு (4+2+4+4 = 14) • SRGM | GR | SRGR | SRGM", "lines": [{ "title": "ஏறுவரிசை 1 (SRGM | GR | SRGR | SRGM)", "measures": [["S", "R1", "G3", "M1"], ["G3", "R1"], ["S", "R1", "G3", "R1"], ["S", "R1", "G3", "M1"]] }, { "title": "ஏறுவரிசை 2 (RGMP | MG | RGMG | RGMP)", "measures": [["R1", "G3", "M1", "P"], ["M1", "G3"], ["R1", "G3", "M1", "G3"], ["R1", "G3", "M1", "P"]] }, { "title": "ஏறுவரிசை 3 (GMPD | PM | GMPM | GMPD)", "measures": [["G3", "M1", "P", "D1"], ["P", "M1"], ["G3", "M1", "P", "M1"], ["G3", "M1", "P", "D1"]] }, { "title": "ஏறுவரிசை 4 (MPDN | DP | MPDP | MPDN)", "measures": [["M1", "P", "D1", "N3"], ["D1", "P"], ["M1", "P", "D1", "P"], ["M1", "P", "D1", "N3"]] }, { "title": "ஏறுவரிசை 5 (PDNṠ | ND | PDND | PDNṠ)", "measures": [["P", "D1", "N3", "S5"], ["N3", "D1"], ["P", "D1", "N3", "D1"], ["P", "D1", "N3", "S5"]] }, { "title": "இறங்குவரிசை 1 (ṠNDP | DN | ṠNDN | ṠNDP)", "measures": [["S5", "N3", "D1", "P"], ["D1", "N3"], ["S5", "N3", "D1", "N3"], ["S5", "N3", "D1", "P"]] }, { "title": "இறங்குவரிசை 2 (NDPM | PD | NDPD | NDPM)", "measures": [["N3", "D1", "P", "M1"], ["P", "D1"], ["N3", "D1", "P", "D1"], ["N3", "D1", "P", "M1"]] }, { "title": "இறங்குவரிசை 3 (DPMG | MP | DPMP | DPMG)", "measures": [["D1", "P", "M1", "G3"], ["M1", "P"], ["D1", "P", "M1", "P"], ["D1", "P", "M1", "G3"]] }, { "title": "இறங்குவரிசை 4 (PMGR | GM | PMGM | PMGR)", "measures": [["P", "M1", "G3", "R1"], ["G3", "M1"], ["P", "M1", "G3", "M1"], ["P", "M1", "G3", "R1"]] }, { "title": "இறங்குவரிசை 5 (MGRS | RG | MGRG | MGRS)", "measures": [["M1", "G3", "R1", "S"], ["R1", "G3"], ["M1", "G3", "R1", "G3"], ["M1", "G3", "R1", "S"]] }] }, "a2": { "id": "a2", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "மத்ய தாளம் (Matya Tala - 10 beats: 4+2+4)", "title": "2. மத்ய தாள அலங்காரம் (Matya Talam - 10 அக்ஷரங்கள்: 4+2+4)", "desc": "சதுஸ்ர ஜாதி மத்ய தாளம்: லகு + துருதம் + லகு (4+2+4 = 10) • SRGR | SR | SRGM", "lines": [{ "title": "ஏறுவரிசை 1 (SRGR | SR | SRGM)", "measures": [["S", "R1", "G3", "R1"], ["S", "R1"], ["S", "R1", "G3", "M1"]] }, { "title": "ஏறுவரிசை 2 (RGMG | RG | RGMP)", "measures": [["R1", "G3", "M1", "G3"], ["R1", "G3"], ["R1", "G3", "M1", "P"]] }, { "title": "ஏறுவரிசை 3 (GMPM | GM | GMPD)", "measures": [["G3", "M1", "P", "M1"], ["G3", "M1"], ["G3", "M1", "P", "D1"]] }, { "title": "ஏறுவரிசை 4 (MPDP | MP | MPDN)", "measures": [["M1", "P", "D1", "P"], ["M1", "P"], ["M1", "P", "D1", "N3"]] }, { "title": "ஏறுவரிசை 5 (PDND | PD | PDNṠ)", "measures": [["P", "D1", "N3", "D1"], ["P", "D1"], ["P", "D1", "N3", "S5"]] }, { "title": "இறங்குவரிசை 1 (ṠNDN | ṠN | ṠNDP)", "measures": [["S5", "N3", "D1", "N3"], ["S5", "N3"], ["S5", "N3", "D1", "P"]] }, { "title": "இறங்குவரிசை 2 (NDPD | ND | NDPM)", "measures": [["N3", "D1", "P", "D1"], ["N3", "D1"], ["N3", "D1", "P", "M1"]] }, { "title": "இறங்குவரிசை 3 (DPMP | DP | DPMG)", "measures": [["D1", "P", "M1", "P"], ["D1", "P"], ["D1", "P", "M1", "G3"]] }, { "title": "இறங்குவரிசை 4 (PMGM | PM | PMGR)", "measures": [["P", "M1", "G3", "M1"], ["P", "M1"], ["P", "M1", "G3", "R1"]] }, { "title": "இறங்குவரிசை 5 (MGRG | MG | MGRS)", "measures": [["M1", "G3", "R1", "G3"], ["M1", "G3"], ["M1", "G3", "R1", "S"]] }] }, "a3": { "id": "a3", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ரூபக தாளம் (Rupaka Tala - 6 beats: 2+4)", "title": "3. ரூபக தாள அலங்காரம் (Rupaka Talam - 6 அக்ஷரங்கள்: 2+4)", "desc": "சதுஸ்ர ஜாதி ரூபக தாளம்: துருதம் + லகு (2+4 = 6) • SR | SRGM", "lines": [{ "title": "ஏறுவரிசை 1 (SR | SRGM)", "measures": [["S", "R1"], ["S", "R1", "G3", "M1"]] }, { "title": "ஏறுவரிசை 2 (RG | RGMP)", "measures": [["R1", "G3"], ["R1", "G3", "M1", "P"]] }, { "title": "ஏறுவரிசை 3 (GM | GMPD)", "measures": [["G3", "M1"], ["G3", "M1", "P", "D1"]] }, { "title": "ஏறுவரிசை 4 (MP | MPDN)", "measures": [["M1", "P"], ["M1", "P", "D1", "N3"]] }, { "title": "ஏறுவரிசை 5 (PD | PDNṠ)", "measures": [["P", "D1"], ["P", "D1", "N3", "S5"]] }, { "title": "இறங்குவரிசை 1 (ṠN | ṠNDP)", "measures": [["S5", "N3"], ["S5", "N3", "D1", "P"]] }, { "title": "இறங்குவரிசை 2 (ND | NDPM)", "measures": [["N3", "D1"], ["N3", "D1", "P", "M1"]] }, { "title": "இறங்குவரிசை 3 (DP | DPMG)", "measures": [["D1", "P"], ["D1", "P", "M1", "G3"]] }, { "title": "இறங்குவரிசை 4 (PM | PMGR)", "measures": [["P", "M1"], ["P", "M1", "G3", "R1"]] }, { "title": "இறங்குவரிசை 5 (MG | MGRS)", "measures": [["M1", "G3"], ["M1", "G3", "R1", "S"]] }] }, "a4": { "id": "a4", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஜம்ப தாளம் (Jhampa Tala - 10 beats: 7+1+2)", "title": "4. ஜம்ப தாள அலங்காரம் (Jhampa Talam - 10 அக்ஷரங்கள்: 7+1+2)", "desc": "மிஸ்ர ஜாதி ஜம்ப தாளம்: 1 மிஸ்ர லகு + 1 அனுதுருதம் + 1 துருதம் (7 + 1 + 2 = 10 அக்ஷரங்கள்)", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை 1 (SRGSRGM | P | DN)", "measures": [["S", "R1", "G3", "S", "R1", "G3", "M1"], ["P"], ["D1", "N3"]] }, { "title": "பாகம் 2: ஏறுவரிசை 2 (RGMRGMP | D | NṠ)", "measures": [["R1", "G3", "M1", "R1", "G3", "M1", "P"], ["D1"], ["N3", "S5"]] }, { "title": "பாகம் 3: இறங்குவரிசை 1 (ṠNDṠNDP | M | GR)", "measures": [["S5", "N3", "D1", "S5", "N3", "D1", "P"], ["M1"], ["G3", "R1"]] }, { "title": "பாகம் 4: இறங்குவரிசை 2 (NDPNDPM | G | RS)", "measures": [["N3", "D1", "P", "N3", "D1", "P", "M1"], ["G3"], ["R1", "S"]] }] }, "g1": { "id": "g1", "cat": "geetham", "catTamil": "6. கீதம் (Geethams with Sahityam)", "raga": "மலஹரி (Malahari)", "tala": "ரூபக தாளம் (Rupaka Tala)", "title": "கீதம் 1: ஸ்ரீ கணநாதா (மலஹரி ராகம் • ரூபக தாளம்)", "desc": "மலஹரி ராக சுவரூபம் (ஸ ரி₁ ம₁ ப த₁ ஸ் / ஸ் த₁ ப ம₁ க₃ ரி₁ ஸ - நி நீக்கப்பட்டுள்ளது)", "lines": [{ "title": "பல்லவி வரி 1 (ஸ்ரீ கணநாதா சிந்தூர வர்ணா)", "measures": [["M1", "P"], ["D1", "S5", "D1", "P"]] }, { "title": "பல்லவி வரி 2 (கருண சாகரா கரிவதனா)", "measures": [["M1", "P"], ["D1", "P", "M1", "G3"]] }, { "title": "பல்லவி வரி 3 (லம்போதர ஹே லம்போதர)", "measures": [["R1", "S"], ["R1", "M1", "G3", "R1"]] }, { "title": "பல்லவி வரி 4 (சித்த விநாயகா சிவ நந்தனா)", "measures": [["S", "R1"], ["M1", "G3", "R1", "S"]] }] }, "g2": { "id": "g2", "cat": "geetham", "catTamil": "6. கீதம் (Geethams with Sahityam)", "raga": "மோகனம் (Mohanam)", "tala": "ரூபக தாளம் (Rupaka Tala)", "title": "கீதம் 2: வர வீணா (மோகனம் ராகம் • ரூபக தாளம்)", "desc": "மோகன ராகம் (ஸ ரி₂ க₃ ப த₂ ஸ்) • சதுஸ்ருதி ரிஷபம் (R2) மற்றும் சதுஸ்ருதி தைவதம் (D2) விசை அமைப்பைப் பாருங்கள்! ⭐", "lines": [{ "title": "வரி 1 (வர வீணா மிருதுபாணீ)", "measures": [["G3", "G3"], ["P", "P", "D2", "P"]] }, { "title": "வரி 2 (வனருஹ லோசன ராணீ)", "measures": [["S5", "S5"], ["R2", "S5", "D2", "P"]] }, { "title": "வரி 3 (சுரருசிர கரபல்லவ)", "measures": [["D2", "P"], ["G3", "R2", "G3", "P"]] }, { "title": "வரி 4 (சுரவர தேவ பூஜிதே)", "measures": [["G3", "R2"], ["S", "R2", "G3", "S"]] }] }, "g3": { "id": "g3", "cat": "geetham", "catTamil": "6. கீதம் (Geethams with Sahityam)", "raga": "மலஹரி (Malahari)", "tala": "ரூபக தாளம் (Rupaka Tala)", "title": "கீதம் 3: குந்தகௌரா (மலஹரி ராகம்)", "desc": "மலஹரி ராகத்தில் விநாயகா துதி கீதம்", "lines": [{ "title": "வரி 1 (குந்தகௌர கௌரிவர)", "measures": [["D1", "P"], ["M1", "G3", "R1", "S"]] }, { "title": "வரி 2 (மந்திராய மானா மகுட)", "measures": [["R1", "M1"], ["P", "D1", "S5", "S5"]] }, { "title": "வரி 3 (வந்தே சந்தோஹ வந்தித)", "measures": [["D1", "P"], ["M1", "G3", "R1", "S"]] }] }, "v1": { "id": "v1", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (Varnams)", "raga": "மோகனம் (Mohanam)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "மோகனம் வர்ணம்: நின்னுகோரி (Pallavi Guided Study)", "desc": "மோகனம்: ஸ ரி₂ க₃ ப த₂ ஸ் • பல்லவி ஆரம்பப் பகுதி", "lines": [{ "title": "பல்லவி வரி 1 (நின்னு கோரி யுன்னானுரா)", "measures": [["G3", "G3", "P", "P"], ["G3", "G3"], ["R2", "R2"]] }, { "title": "பல்லவி வரி 2 (நிகில லோக நாயகா)", "measures": [["S", "R2", "G3", "R2"], ["S", "R2"], ["G3", "R2"]] }, { "title": "பல்லவி வரி 3 (நன்னு பாலிம்ப சமயம்மிதே)", "measures": [["G3", "P", "G3", "R2"], ["S", "R2"], ["G3", "P"]] }] }, "d6": { "id": "d6", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "1. ஹெச்சு ஸ்தாயி வரிசை 1 (தார ஸ்தாயி ரி வரை - Ṡ Ṙ Ṡ N | D P | M G)", "desc": "மத்யம ஸ்தாயியிலிருந்து தார ஸ்தாயி ரிஷபம் (Ṙ) வரை ஏறி இறங்கும் முதல் ஸ்தாயி பயிற்சி", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை துவக்கம் (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 2: தார ஸ்தாயி ரிஷபம் தொடுதல் (Ṡ Ṙ Ṡ N | D P | M G)", "measures": [["S5", "R1_tara", "S5", "N3"], ["D1", "P"], ["M1", "G3"]] }, { "title": "பாகம் 3: மத்யம ஸ்தாயி முடிவு (R S - - | - - | - -)", "measures": [["R1", "S", "S", "S"], ["S", "S"], ["S", "S"]] }, { "title": "பாகம் 4: முழு ஏறுவரிசை & இறங்குவரிசை ஓட்டம்", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]], "measures_2": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }] }, "d7": { "id": "d7", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "2. ஹெச்சு ஸ்தாயி வரிசை 2 (தார ஸ்தாயி க வரை - Ṡ Ṙ Ġ Ṙ | Ṡ N | D P)", "desc": "தார ஸ்தாயி காந்தாரம் (Ġ) வரை விரல்களை நீட்டி வாசிக்கும் உயர்ந்த ஸ்தாயி பயிற்சி", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை துவக்கம் (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 2: தார காந்தாரம் தொடுதல் (Ṡ Ṙ Ġ Ṙ | Ṡ N | D P)", "measures": [["S5", "R1_tara", "G3_tara", "R1_tara"], ["S5", "N3"], ["D1", "P"]] }, { "title": "பாகம் 3: மத்யம ஸ்தாயி திரும்புதல் (M G R S)", "measures": [["M1", "G3", "R1", "S"], ["S", "R1"], ["G3", "M1"]] }, { "title": "பாகம் 4: இறங்குவரிசை நிறைவு (ṠNDP MGRS)", "measures": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }] }, "d8": { "id": "d8", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "3. ஹெச்சு ஸ்தாயி வரிசை 3 (தார ஸ்தாயி ம வரை - Ṡ Ṙ Ġ Ṁ | Ġ Ṙ | Ṡ N)", "desc": "தார ஸ்தாயி சுத்த மத்யமம் (Ṁ) தொடும் தீவிர விசைப்பலகை பயிற்சி", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை துவக்கம் (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 2: தார மத்யமம் தொடுதல் (Ṡ Ṙ Ġ Ṁ | Ġ Ṙ | Ṡ N)", "measures": [["S5", "R1_tara", "G3_tara", "M1_tara"], ["G3_tara", "R1_tara"], ["S5", "N3"]] }, { "title": "பாகம் 3: மத்யம ஸ்தாயி தாவல் (D P M G | R S | - -)", "measures": [["D1", "P", "M1", "G3"], ["R1", "S"], ["S", "S"]] }, { "title": "பாகம் 4: இறங்குவரிசை நிறைவு (ṠNDP MGRS)", "measures": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }] }, "d9": { "id": "d9", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "4. ஹெச்சு ஸ்தாயி வரிசை 4 (தார ஸ்தாயி ப வரை - Ṡ Ṙ Ġ Ṁ | Ṗ Ṁ | Ġ Ṙ)", "desc": "தார ஸ்தாயி பஞ்சமம் (Ṗ) வரை எட்டும் விசைப்பலகை உச்ச சாதனைப் பயிற்சி", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை துவக்கம் (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 2: தார பஞ்சமம் தொடுதல் (Ṡ Ṙ Ġ Ṁ | Ṗ Ṁ | Ġ Ṙ)", "measures": [["S5", "R1_tara", "G3_tara", "M1_tara"], ["P_tara", "M1_tara"], ["G3_tara", "R1_tara"]] }, { "title": "பாகம் 3: தார நிஷாதம் வழி மத்யமம் இறங்குதல் (Ṡ N D P | M G | R S)", "measures": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }] }, "d10": { "id": "d10", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "5. தக்கு ஸ்தாயி வரிசை (மந்திர ஸ்தாயி ப வரை - S .N .D .P | .D .N | S R)", "desc": "மத்யம ஸ்தாயியிலிருந்து கீழ் மந்திர ஸ்தாயி பஞ்சமம் (.P) வரை இறங்கி ஏறும் ஆழ்ந்த பயிற்சி", "lines": [{ "title": "பாகம் 1: மத்யம ஸ்தாயி இறக்கம் (ṠNDP MGRS)", "measures": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }, { "title": "பாகம் 2: மந்திர நிஷாதம் தொடுதல் (S .N S R | G M | P D)", "measures": [["S", "N3_low", "S", "R1"], ["G3", "M1"], ["P", "D1"]] }, { "title": "பாகம் 3: மந்திர தைவதம் தொடுதல் (S .N .D .N | S R | G M)", "measures": [["S", "N3_low", "D1_low", "N3_low"], ["S", "R1"], ["G3", "M1"]] }, { "title": "பாகம் 4: மந்திர பஞ்சமம் தொடுதல் (S .N .D .P | .D .N | S R)", "measures": [["S", "N3_low", "D1_low", "P_low"], ["D1_low", "N3_low"], ["S", "R1"]] }, { "title": "பாகம் 5: மத்யம ஸ்தாயி நிறைவு (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }] }, "a5": { "id": "a5", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "திரிபுட தாளம் (Triputa Tala - 7 beats: 3+2+2)", "title": "5. திரிபுட தாள அலங்காரம் (Triputa Talam - 7 அக்ஷரங்கள்: 3+2+2)", "desc": "திஸ்ர ஜாதி திரிபுட தாளம்: 1 திஸ்ர லகு + 2 துருதம் (3 + 2 + 2 = 7 அக்ஷரங்கள்)", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை 1 (SRG | SR | GM)", "measures": [["S", "R1", "G3"], ["S", "R1"], ["G3", "M1"]] }, { "title": "பாகம் 2: ஏறுவரிசை 2 (RGM | RG | MP)", "measures": [["R1", "G3", "M1"], ["R1", "G3"], ["M1", "P"]] }, { "title": "பாகம் 3: ஏறுவரிசை 3 (GMP | GM | PD)", "measures": [["G3", "M1", "P"], ["G3", "M1"], ["P", "D1"]] }, { "title": "பாகம் 4: ஏறுவரிசை 4 (MPD | MP | DN)", "measures": [["M1", "P", "D1"], ["M1", "P"], ["D1", "N3"]] }, { "title": "பாகம் 5: ஏறுவரிசை 5 (PDN | PD | NṠ)", "measures": [["P", "D1", "N3"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 6: இறங்குவரிசை 1 (ṠND | ṠN | DP)", "measures": [["S5", "N3", "D1"], ["S5", "N3"], ["D1", "P"]] }, { "title": "பாகம் 7: இறங்குவரிசை 2 (NDP | ND | PM)", "measures": [["N3", "D1", "P"], ["N3", "D1"], ["P", "M1"]] }, { "title": "பாகம் 8: இறங்குவரிசை 3 (DPM | DP | MG)", "measures": [["D1", "P", "M1"], ["D1", "P"], ["M1", "G3"]] }, { "title": "பாகம் 9: இறங்குவரிசை 4 (PMG | PM | GR)", "measures": [["P", "M1", "G3"], ["P", "M1"], ["G3", "R1"]] }, { "title": "பாகம் 10: இறங்குவரிசை 5 (MGR | MG | RS)", "measures": [["M1", "G3", "R1"], ["M1", "G3"], ["R1", "S"]] }] }, "a6": { "id": "a6", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "அட தாளம் (Ata Tala - 14 beats: 5+5+2+2)", "title": "6. அட தாள அலங்காரம் (Ata Talam - 14 அக்ஷரங்கள்: 5+5+2+2)", "desc": "கண்ட ஜாதி அட தாளம்: 2 கண்ட லகு + 2 துருதம் (5 + 5 + 2 + 2 = 14 அக்ஷரங்கள்)", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை 1 (SRGMP | SRGMP | GM | PD)", "measures": [["S", "R1", "G3", "M1", "P"], ["S", "R1", "G3", "M1", "P"], ["G3", "M1"], ["P", "D1"]] }, { "title": "பாகம் 2: ஏறுவரிசை 2 (RGMPD | RGMPD | MP | DN)", "measures": [["R1", "G3", "M1", "P", "D1"], ["R1", "G3", "M1", "P", "D1"], ["M1", "P"], ["D1", "N3"]] }, { "title": "பாகம் 3: ஏறுவரிசை 3 (GMPDN | GMPDN | PD | NṠ)", "measures": [["G3", "M1", "P", "D1", "N3"], ["G3", "M1", "P", "D1", "N3"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 4: இறங்குவரிசை 1 (ṠNDPM | ṠNDPM | DP | MG)", "measures": [["S5", "N3", "D1", "P", "M1"], ["S5", "N3", "D1", "P", "M1"], ["D1", "P"], ["M1", "G3"]] }, { "title": "பாகம் 5: இறங்குவரிசை 2 (NDPMG | NDPMG | PM | GR)", "measures": [["N3", "D1", "P", "M1", "G3"], ["N3", "D1", "P", "M1", "G3"], ["P", "M1"], ["G3", "R1"]] }, { "title": "பாகம் 6: இறங்குவரிசை 3 (DPMGR | DPMGR | MG | RS)", "measures": [["D1", "P", "M1", "G3", "R1"], ["D1", "P", "M1", "G3", "R1"], ["M1", "G3"], ["R1", "S"]] }] }, "a7": { "id": "a7", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஏக தாளம் (Eka Tala - 4 beats: 4)", "title": "7. ஏக தாள அலங்காரம் (Eka Talam - 4 அக்ஷரங்கள்: 4)", "desc": "சதுஸ்ர ஜாதி ஏக தாளம்: 1 சதுஸ்ர லகு (4 அக்ஷரங்கள்)", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை (SRGM | RGMP | GMPD | MPDN | PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["R1", "G3", "M1", "P"], ["G3", "M1", "P", "D1"], ["M1", "P", "D1", "N3"], ["P", "D1", "N3", "S5"]] }, { "title": "பாகம் 2: இறங்குவரிசை (ṠNDP | NDPM | DPMG | PMGR | MGRS)", "measures": [["S5", "N3", "D1", "P"], ["N3", "D1", "P", "M1"], ["D1", "P", "M1", "G3"], ["P", "M1", "G3", "R1"], ["M1", "G3", "R1", "S"]] }] }, "varnam_mohanam": { "id": "varnam_mohanam", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Mohanam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "1. Mohanam Varnam (Ninnukori - Adi Tala)", "desc": "Raga: Mohanam (S R2 G3 P D2 Ṡ | Ṡ D2 P G3 R2 S) • Tala: Adi (8 Aksharas) • Sivanandam", "lines": [{ "title": "Pallavi: Nin-nu-ko-ri Yu-nna-na-ra", "measures": [["G3_high", "G3_high", "R2_mid", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "P_high"], ["D2_high", "P_high", "D2_high", "S_tara"]] }, { "title": "Anupallavi: Pan-na-ge-ndra Sa-ya-na", "measures": [["G3_high", "G3_high", "P_high", "P_high"], ["D2_high", "D2_high", "S_tara", "S_tara"], ["R2_tara", "S_tara", "D2_high", "P_high"], ["G3_high", "R2_mid", "S_mid", "R2_mid"]] }, { "title": "Muktayi Swaram (Speed 1 & 2)", "measures": [["G3_high", "R2_mid", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "S_mid", "D2_mid"], ["S_mid", "R2_mid", "G3_high", "P_high"], ["D2_high", "S_tara", "R2_tara", "G3_tara"]] }] }, "varnam_kalyani": { "id": "varnam_kalyani", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Kalyani", "tala": "அட தாளம் (Ata Tala)", "title": "2. Kalyani Varnam (Vanajakshi - Ata Tala)", "desc": "Raga: Mechakalyani (65th Melakarta: S R2 G3 M2 P D2 N3 Ṡ) • Tala: Khanda Jathi Ata Tala (14 Aksharas)", "lines": [{ "title": "Pallavi Line 1: Va-na-ja-kshi", "measures": [["G3_high", "G3_high", "R2_mid", "S_mid"], ["N3_mid", "S_mid", "R2_mid", "G3_high"], ["M2_high", "P_high", "D2_high", "N3_high"], ["S_tara", "N3_high", "D2_high", "P_high"]] }, { "title": "Pallavi Line 2: Ni-ve-na-ku", "measures": [["P_high", "M2_high", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "M2_high"], ["P_high", "D2_high", "N3_high", "S_tara"]] }] }, "varnam_hamsadhwani": { "id": "varnam_hamsadhwani", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Hamsadhwani", "tala": "ஆதி தாளம் (Adi Tala)", "title": "3. Hamsadhwani Varnam (Jalajaksha - Adi Tala)", "desc": "Raga: Hamsadhwani (S R2 G3 P N3 Ṡ) • Tala: Adi Tala • Manambuchavadi Venkatasubbayyar", "lines": [{ "title": "Pallavi: Ja-la-ja-ksha Nin-ne", "measures": [["G3_high", "G3_high", "R2_mid", "S_mid"], ["N3_mid", "S_mid", "R2_mid", "G3_high"], ["P_high", "G3_high", "R2_mid", "S_mid"], ["R2_mid", "G3_high", "P_high", "N3_high"]] }, { "title": "Charanam: Ma-ni-ma-ya Ha-ra", "measures": [["N3_high", "S_tara", "R2_tara", "S_tara"], ["N3_high", "P_high", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "P_high"]] }] }, "varnam_sankarabharanam": { "id": "varnam_sankarabharanam", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Sankarabharanam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "4. Sankarabharanam Varnam (Sami Ninne - Adi Tala)", "desc": "Raga: Dheerasankarabharanam (29th Melakarta: S R2 G3 M1 P D2 N3 Ṡ) • Tala: Adi Tala", "lines": [{ "title": "Pallavi: Sa-mi Nin-ne Ko-ri", "measures": [["S_tara", "N3_high", "D2_high", "P_high"], ["M1_high", "G3_high", "R2_mid", "S_mid"], ["S_mid", "R2_mid", "G3_high", "M1_high"], ["P_high", "D2_high", "N3_high", "S_tara"]] }, { "title": "Muktayi Swaram Descent", "measures": [["S_tara", "N3_high", "D2_high", "P_high"], ["M1_high", "G3_high", "R2_mid", "S_mid"]] }] }, "varnam_abhogi": { "id": "varnam_abhogi", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Abhogi", "tala": "ஆதி தாளம் (Adi Tala)", "title": "5. Abhogi Varnam (Evaribodhisi - Adi Tala)", "desc": "Raga: Abhogi (S R2 G2 M1 D2 Ṡ | Ṡ D2 M1 G2 R2 S) • Tala: Adi • Patnam Subramania Iyer", "lines": [{ "title": "Pallavi: E-va-ri-bo-dhi-si", "measures": [["R2_mid", "G2_mid", "M1_high", "D2_high"], ["S_tara", "D2_high", "M1_high", "G2_mid"], ["R2_mid", "S_mid", "R2_mid", "G2_mid"], ["M1_high", "D2_high", "S_tara", "D2_high"]] }] }, "varnam_kaanada": { "id": "varnam_kaanada", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Kaanada", "tala": "அட தாளம் (Ata Tala)", "title": "6. Kaanada Varnam (Nera Nammithi - Ata Tala)", "desc": "Raga: Kaanada (Vakra Gamaka Raga: S R2 G2 M1 D2 N2 Ṡ) • Tala: Khanda Ata Tala", "lines": [{ "title": "Pallavi: Ne-ra Nam-mi-thi", "measures": [["P_high", "M1_high", "D2_high", "N2_high"], ["S_tara", "N2_high", "P_high", "M1_high"], ["G2_mid", "M1_high", "R2_mid", "S_mid"]] }] }, "varnam_begada": { "id": "varnam_begada", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Begada", "tala": "ஆதி தாளம் (Adi Tala)", "title": "7. Begada Varnam (Inta Chala - Adi Tala)", "desc": "Raga: Begada (S G3 R2 G3 M1 P D2 N2 D2 Ṡ) • Vina Kuppayyar", "lines": [{ "title": "Pallavi Theme", "measures": [["G3_high", "R2_mid", "G3_high", "M1_high"], ["P_high", "D2_high", "N2_high", "D2_high"], ["P_high", "M1_high", "G3_high", "R2_mid"]] }] }, "varnam_sahana": { "id": "varnam_sahana", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Sahana", "tala": "ஆதி தாளம் (Adi Tala)", "title": "8. Sahana Varnam (Karunimpa - Adi Tala)", "desc": "Raga: Sahana (S R2 G3 M1 P M1 D2 N2 Ṡ) • Tiruvottiyur Tyagayyar", "lines": [{ "title": "Pallavi Phrase", "measures": [["R2_mid", "G3_high", "M1_high", "P_high"], ["M1_high", "D2_high", "N2_high", "S_tara"], ["N2_high", "D2_high", "P_high", "M1_high"]] }] }, "varnam_kambhoji": { "id": "varnam_kambhoji", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Kambhoji", "tala": "அட தாளம் (Ata Tala)", "title": "9. Kambhoji Varnam (Sarasijanabha - Ata Tala)", "desc": "Raga: Kambhoji (S R2 G3 M1 P D2 Ṡ | Ṡ N2 D2 P M1 G3 R2 S) • Vadivelu", "lines": [{ "title": "Pallavi Phrase", "measures": [["S_mid", "R2_mid", "G3_high", "M1_high"], ["P_high", "D2_high", "S_tara", "N2_high"], ["D2_high", "P_high", "M1_high", "G3_high"]] }] }, "varnam_natakurinji": { "id": "varnam_natakurinji", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Natakurinji", "tala": "ஆதி தாளம் (Adi Tala)", "title": "10. Natakurinji Varnam (Chalamela - Adi Tala)", "desc": "Raga: Natakurinji (S R2 G3 M1 N2 D2 N2 P D2 N2 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["S_mid", "R2_mid", "G3_high", "M1_high"], ["N2_high", "D2_high", "N2_high", "S_tara"], ["N2_high", "D2_high", "P_high", "M1_high"]] }] }, "krithi_vatapi": { "id": "krithi_vatapi", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Hamsadhwani", "tala": "ஆதி தாளம் (Adi Tala)", "title": "11. Vatapi Ganapatim (Hamsadhwani - Adi Tala)", "desc": "Composer: Muthuswami Dikshitar • Raga: Hamsadhwani (S R2 G3 P N3 Ṡ)", "lines": [{ "title": "Pallavi: Va-ta-pi Ga-na-pa-tim Bha-je-ham", "measures": [["G3_high", "G3_high", "R2_mid", "S_mid"], ["S_mid", "R2_mid", "G3_high", "P_high"], ["P_high", "N3_high", "S_tara", "N3_high"], ["P_high", "G3_high", "R2_mid", "S_mid"]] }, { "title": "Charanam: Mu-la-dha-ra Cha-kra Sthi-tham", "measures": [["P_high", "P_high", "N3_high", "S_tara"], ["R2_tara", "S_tara", "N3_high", "P_high"], ["G3_high", "P_high", "R2_mid", "S_mid"]] }] }, "krithi_raghuvamsa": { "id": "krithi_raghuvamsa", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Kathanakuthuhalam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "12. Raghuvamsa Sudha (Kathanakuthuhalam - Adi Tala)", "desc": "Composer: Patnam Subramania Iyer • Fast Virtuoso Kathanakuthuhalam Riff (S R2 M1 D2 N3 G3 P Ṡ)", "lines": [{ "title": "Pallavi Virtuoso Theme", "measures": [["S_mid", "R2_mid", "M1_high", "D2_high"], ["N3_high", "G3_high", "P_high", "S_tara"], ["S_tara", "N3_high", "D2_high", "P_high"], ["M1_high", "G3_high", "R2_mid", "S_mid"]] }, { "title": "Speed Run Flow", "measures": [["R2_mid", "M1_high", "D2_high", "N3_high"], ["G3_high", "P_high", "S_tara", "R2_tara"]] }] }, "krithi_maha_ganapathim": { "id": "krithi_maha_ganapathim", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Nattai", "tala": "ஆதி தாளம் (Adi Tala)", "title": "13. Maha Ganapathim (Nattai - Adi Tala)", "desc": "Composer: Muthuswami Dikshitar • Raga: Nattai (S R3 G3 M1 P N3 Ṡ)", "lines": [{ "title": "Pallavi: Ma-ha Ga-na-pa-thim", "measures": [["S_mid", "P_mid", "P_high", "M1_high"], ["P_high", "N3_high", "S_tara", "N3_high"], ["P_high", "M1_high", "G3_high", "M1_high"]] }] }, "krithi_samaja_vara": { "id": "krithi_samaja_vara", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Hindolam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "14. Samaja Vara Gamana (Hindolam - Adi Tala)", "desc": "Composer: Saint Tyagaraja • Raga: Hindolam (S G2 M1 D1 N2 Ṡ)", "lines": [{ "title": "Pallavi: Sa-ma-ja Va-ra Ga-ma-na", "measures": [["M1_high", "G2_mid", "M1_high", "D1_high"], ["N2_high", "S_tara", "N2_high", "D1_high"], ["M1_high", "G2_mid", "S_mid", "M1_high"]] }] }, "krithi_bantureethi": { "id": "krithi_bantureethi", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Hamsanadam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "15. Bantureethi Kolu (Hamsanadam - Adi Tala)", "desc": "Composer: Saint Tyagaraja • Raga: Hamsanadam (S R2 M2 P N3 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["P_high", "M2_high", "P_high", "N3_high"], ["S_tara", "N3_high", "P_high", "M2_high"], ["R2_mid", "S_mid", "R2_mid", "P_high"]] }] }, "krithi_endaro": { "id": "krithi_endaro", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Sri Ragam", "tala": "ஆதி தாளம்", "title": "16. Endaro Mahanubhavulu (Sri Ragam - Pancharatna Krithi)", "desc": "Tyagaraja Pancharatna Masterpiece • Sri Ragam (S R2 M1 P N2 Ṡ | Ṡ N2 P D2 N2 P M1 R2 G2 R2 S)", "lines": [{ "title": "Pallavi: En-da-ro Ma-ha-nu-bha-vu-lu", "measures": [["P_high", "P_high", "M1_high", "R2_mid"], ["G2_mid", "R2_mid", "S_mid", "R2_mid"], ["M1_high", "P_high", "N2_high", "S_tara"]] }] }, "krithi_jagadananda": { "id": "krithi_jagadananda", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Nattai", "tala": "ஆதி தாளம்", "title": "17. Jagadananda Karaka (Nattai - Pancharatna Krithi)", "desc": "First Pancharatna Krithi of Tyagaraja • Nattai Raga (S R3 G3 M1 P N3 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["P_high", "P_high", "M1_high", "P_high"], ["N3_high", "S_tara", "N3_high", "P_high"], ["M1_high", "G3_high", "M1_high", "R3_mid"]] }] }, "krithi_nagumomu": { "id": "krithi_nagumomu", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Abheri", "tala": "ஆதி தாளம் (Adi Tala)", "title": "18. Nagumomu Ganaleni (Abheri - Adi Tala)", "desc": "Tyagaraja Classic • Raga: Abheri (S G2 M1 P N2 Ṡ | Ṡ N2 D2 P M1 G2 R2 S)", "lines": [{ "title": "Pallavi: Na-gu-mo-mu Ga-na-le-ni", "measures": [["S_mid", "G2_mid", "M1_high", "P_high"], ["N2_high", "S_tara", "N2_high", "D2_high"], ["P_high", "M1_high", "G2_mid", "R2_mid"]] }] }, "krithi_bho_shambho": { "id": "krithi_bho_shambho", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Revati", "tala": "ஆதி தாளம் (Adi Tala)", "title": "19. Bho Shambho (Revati - Adi Tala)", "desc": "Composer: Swami Dayananda Saraswati • Raga: Revati (S R1 M1 P N2 Ṡ)", "lines": [{ "title": "Pallavi: Bho Sham-bho Shi-va Sham-bho", "measures": [["S_mid", "R1_mid", "M1_high", "P_high"], ["N2_high", "S_tara", "N2_high", "P_high"], ["M1_high", "R1_mid", "S_mid", "S_mid"]] }] }, "krithi_alaipayuthey": { "id": "krithi_alaipayuthey", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Kaanada", "tala": "ஆதி தாளம் (Adi Tala)", "title": "20. Alaipayuthey Kanna (Kaanada - Adi Tala)", "desc": "Oothukkadu Venkata Kavi • Kaanada Raga (S R2 G2 M1 D2 N2 Ṡ)", "lines": [{ "title": "Pallavi: A-lai-pa-yu-they Kan-na", "measures": [["P_high", "M1_high", "D2_high", "N2_high"], ["S_tara", "N2_high", "P_high", "M1_high"], ["G2_mid", "M1_high", "R2_mid", "S_mid"]] }] }, "krithi_krishna_nee": { "id": "krithi_krishna_nee", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Yamunakalyani", "tala": "மிஸ்ர சாபு (Misra Chapu)", "title": "21. Krishna Nee Begane Baaro (Yamunakalyani - Misra Chapu)", "desc": "Vyasatirtha Classic • Yamunakalyani (S R2 G3 P M2 P D2 Ṡ)", "lines": [{ "title": "Pallavi: Krish-na Nee Be-ga-ne", "measures": [["S_mid", "R2_mid", "G3_high", "P_high"], ["M2_high", "P_high", "D2_high", "S_tara"]] }] }, "krithi_brahmam_okate": { "id": "krithi_brahmam_okate", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Bowli", "tala": "ஆதி தாளம் (Adi Tala)", "title": "22. Brahmam Okate (Bowli - Adi Tala)", "desc": "Annamacharya • Raga: Bowli (S R1 G3 P D1 Ṡ)", "lines": [{ "title": "Pallavi: Brah-mam O-ka-te", "measures": [["S_mid", "R1_mid", "G3_high", "P_high"], ["D1_high", "S_tara", "D1_high", "P_high"], ["G3_high", "R1_mid", "S_mid", "S_mid"]] }] }, "krithi_chinnanchiru": { "id": "krithi_chinnanchiru", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Ragamalika", "tala": "ஆதி தாளம்", "title": "23. Chinnanchiru Kiliye (Ragamalika - Bharatiyar)", "desc": "Subramania Bharatiyar • Kapi & Maand Raga Theme", "lines": [{ "title": "Theme: Chin-nan-chi-ru Ki-li-ye", "measures": [["S_mid", "R2_mid", "G2_mid", "M1_high"], ["P_high", "D2_high", "N2_high", "S_tara"]] }] }, "krithi_kurai_ondrum": { "id": "krithi_kurai_ondrum", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Ragamalika", "tala": "ஆதி தாளம்", "title": "24. Kurai Ondrum Illai (Ragamalika - Rajaji)", "desc": "Rajaji • Sivaranjani & Kapi Theme", "lines": [{ "title": "Theme: Ku-rai On-drum Il-lai", "measures": [["S_mid", "R2_mid", "G2_mid", "P_high"], ["D2_high", "S_tara", "D2_high", "P_high"], ["G2_mid", "R2_mid", "S_mid", "S_mid"]] }] }, "krithi_manavyala": { "id": "krithi_manavyala", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Nalinakanthi", "tala": "ஆதி தாளம் (Adi Tala)", "title": "25. Manavyala Kinchara (Nalinakanthi - Adi Tala)", "desc": "Tyagaraja • Raga: Nalinakanthi (S G3 R2 M1 P N3 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["S_mid", "G3_high", "R2_mid", "M1_high"], ["P_high", "N3_high", "S_tara", "P_high"]] }] }, "krithi_brochevare": { "id": "krithi_brochevare", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Khamas", "tala": "ஆதி தாளம் (Adi Tala)", "title": "26. Brochevarevarura (Khamas - Adi Tala)", "desc": "Mysore Vasudevachar • Raga: Khamas (S M1 G3 M1 P D2 N2 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["M1_high", "G3_high", "M1_high", "P_high"], ["D2_high", "N2_high", "S_tara", "N2_high"], ["D2_high", "P_high", "M1_high", "G3_high"]] }] }, "krithi_swara_raga": { "id": "krithi_swara_raga", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Sankarabharanam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "27. Swara Raga Sudha (Sankarabharanam - Adi Tala)", "desc": "Tyagaraja • Sankarabharanam (S R2 G3 M1 P D2 N3 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["P_high", "M1_high", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "M1_high"], ["P_high", "D2_high", "N3_high", "S_tara"]] }] }, "krithi_enna_thavam": { "id": "krithi_enna_thavam", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Kapi", "tala": "ஆதி தாளம் (Adi Tala)", "title": "28. Enna Thavam Seithanai (Kapi - Adi Tala)", "desc": "Papanasam Sivan • Raga: Kapi (S R2 M1 P N3 Ṡ | Ṡ N2 D2 N2 P M1 G2 R2 S)", "lines": [{ "title": "Pallavi Theme", "measures": [["S_mid", "R2_mid", "M1_high", "P_high"], ["N3_high", "S_tara", "N2_high", "D2_high"], ["P_high", "M1_high", "G2_mid", "R2_mid"]] }] }, "gamaka_kampitha_drill": { "id": "gamaka_kampitha_drill", "cat": "gamaka", "catTamil": "9. கமகப் பயிற்சி (Gamaka Keyboard Drills)", "raga": "சங்கராபரணம் / கல்யாணி / மோகனம்", "tala": "ஆதி தாளம் (Adi Tala)", "title": "29. Kampitha Gamaka Etude (Oscillating Micro-Bends)", "desc": "Practicing continuous pitch-bend wheel oscillation on Gandharam (G3) & Nishadham (N3)", "lines": [{ "title": "Kampitha Wave Drill", "measures": [["G3_high", "G3_high", "M1_high", "G3_high"], ["P_high", "N3_high", "N3_high", "S_tara"]] }] }, "gamaka_jaaru_drill": { "id": "gamaka_jaaru_drill", "cat": "gamaka", "catTamil": "9. கமகப் பயிற்சி (Gamaka Keyboard Drills)", "raga": "சங்கராபரணம் / கல்யாணி / மோகனம்", "tala": "ஆதி தாளம் (Adi Tala)", "title": "30. Jaaru / Slide Glissando Flow (Ullaasu & Dhallu)", "desc": "Practicing seamless keyboard glissando slides and legato pitch-bend flow from R2 to G3, P to D2", "lines": [{ "title": "Slide Flow Drill", "measures": [["R2_mid", "G3_high", "P_high", "D2_high"], ["S_tara", "D2_high", "P_high", "G3_high"]] }] }, "gamaka_nokku_drill": { "id": "gamaka_nokku_drill", "cat": "gamaka", "catTamil": "9. கமகப் பயிற்சி (Gamaka Keyboard Drills)", "raga": "சங்கராபரணம் / கல்யாணி / மோகனம்", "tala": "ஆதி தாளம் (Adi Tala)", "title": "31. Nokku & Odukkal Pull-Off Etude", "desc": "Downward accent tap & touch-release execution on keyboard keys", "lines": [{ "title": "Nokku Snap Drill", "measures": [["M1_high", "G3_high", "P_high", "M1_high"], ["D2_high", "P_high", "S_tara", "D2_high"]] }] }, "gamaka_orikkai_drill": { "id": "gamaka_orikkai_drill", "cat": "gamaka", "catTamil": "9. கமகப் பயிற்சி (Gamaka Keyboard Drills)", "raga": "சங்கராபரணம் / கல்யாணி / மோகனம்", "tala": "ஆதி தாளம் (Adi Tala)", "title": "32. Orikkai Grace Flick Concert Study", "desc": "Rapid grace-flick execution on high register", "lines": [{ "title": "Orikkai Grace Run", "measures": [["S_tara", "R2_tara", "S_tara", "N3_high"], ["P_high", "M2_high", "P_high", "G3_high"]] }] }
+            "a1": { "id": "a1", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "துருவ தாளம் (Dhruva Tala - 14 beats: 4+2+4+4)", "title": "1. துருவ தாள அலங்காரம் (Dhruva Talam - 14 அக்ஷரங்கள்: 4+2+4+4)", "desc": "சதுஸ்ர ஜாதி துருவ தாளம்: லகு + துருதம் + லகு + லகு (4+2+4+4 = 14) • SRGM | GR | SRGR | SRGM", "lines": [{ "title": "ஏறுவரிசை 1 (SRGM | GR | SRGR | SRGM)", "measures": [["S", "R1", "G3", "M1"], ["G3", "R1"], ["S", "R1", "G3", "R1"], ["S", "R1", "G3", "M1"]] }, { "title": "ஏறுவரிசை 2 (RGMP | MG | RGMG | RGMP)", "measures": [["R1", "G3", "M1", "P"], ["M1", "G3"], ["R1", "G3", "M1", "G3"], ["R1", "G3", "M1", "P"]] }, { "title": "ஏறுவரிசை 3 (GMPD | PM | GMPM | GMPD)", "measures": [["G3", "M1", "P", "D1"], ["P", "M1"], ["G3", "M1", "P", "M1"], ["G3", "M1", "P", "D1"]] }, { "title": "ஏறுவரிசை 4 (MPDN | DP | MPDP | MPDN)", "measures": [["M1", "P", "D1", "N3"], ["D1", "P"], ["M1", "P", "D1", "P"], ["M1", "P", "D1", "N3"]] }, { "title": "ஏறுவரிசை 5 (PDNṠ | ND | PDND | PDNṠ)", "measures": [["P", "D1", "N3", "S5"], ["N3", "D1"], ["P", "D1", "N3", "D1"], ["P", "D1", "N3", "S5"]] }, { "title": "இறங்குவரிசை 1 (ṠNDP | DN | ṠNDN | ṠNDP)", "measures": [["S5", "N3", "D1", "P"], ["D1", "N3"], ["S5", "N3", "D1", "N3"], ["S5", "N3", "D1", "P"]] }, { "title": "இறங்குவரிசை 2 (NDPM | PD | NDPD | NDPM)", "measures": [["N3", "D1", "P", "M1"], ["P", "D1"], ["N3", "D1", "P", "D1"], ["N3", "D1", "P", "M1"]] }, { "title": "இறங்குவரிசை 3 (DPMG | MP | DPMP | DPMG)", "measures": [["D1", "P", "M1", "G3"], ["M1", "P"], ["D1", "P", "M1", "P"], ["D1", "P", "M1", "G3"]] }, { "title": "இறங்குவரிசை 4 (PMGR | GM | PMGM | PMGR)", "measures": [["P", "M1", "G3", "R1"], ["G3", "M1"], ["P", "M1", "G3", "M1"], ["P", "M1", "G3", "R1"]] }, { "title": "இறங்குவரிசை 5 (MGRS | RG | MGRG | MGRS)", "measures": [["M1", "G3", "R1", "S"], ["R1", "G3"], ["M1", "G3", "R1", "G3"], ["M1", "G3", "R1", "S"]] }] }, "a2": { "id": "a2", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "மத்ய தாளம் (Matya Tala - 10 beats: 4+2+4)", "title": "2. மத்ய தாள அலங்காரம் (Matya Talam - 10 அக்ஷரங்கள்: 4+2+4)", "desc": "சதுஸ்ர ஜாதி மத்ய தாளம்: லகு + துருதம் + லகு (4+2+4 = 10) • SRGR | SR | SRGM", "lines": [{ "title": "ஏறுவரிசை 1 (SRGR | SR | SRGM)", "measures": [["S", "R1", "G3", "R1"], ["S", "R1"], ["S", "R1", "G3", "M1"]] }, { "title": "ஏறுவரிசை 2 (RGMG | RG | RGMP)", "measures": [["R1", "G3", "M1", "G3"], ["R1", "G3"], ["R1", "G3", "M1", "P"]] }, { "title": "ஏறுவரிசை 3 (GMPM | GM | GMPD)", "measures": [["G3", "M1", "P", "M1"], ["G3", "M1"], ["G3", "M1", "P", "D1"]] }, { "title": "ஏறுவரிசை 4 (MPDP | MP | MPDN)", "measures": [["M1", "P", "D1", "P"], ["M1", "P"], ["M1", "P", "D1", "N3"]] }, { "title": "ஏறுவரிசை 5 (PDND | PD | PDNṠ)", "measures": [["P", "D1", "N3", "D1"], ["P", "D1"], ["P", "D1", "N3", "S5"]] }, { "title": "இறங்குவரிசை 1 (ṠNDN | ṠN | ṠNDP)", "measures": [["S5", "N3", "D1", "N3"], ["S5", "N3"], ["S5", "N3", "D1", "P"]] }, { "title": "இறங்குவரிசை 2 (NDPD | ND | NDPM)", "measures": [["N3", "D1", "P", "D1"], ["N3", "D1"], ["N3", "D1", "P", "M1"]] }, { "title": "இறங்குவரிசை 3 (DPMP | DP | DPMG)", "measures": [["D1", "P", "M1", "P"], ["D1", "P"], ["D1", "P", "M1", "G3"]] }, { "title": "இறங்குவரிசை 4 (PMGM | PM | PMGR)", "measures": [["P", "M1", "G3", "M1"], ["P", "M1"], ["P", "M1", "G3", "R1"]] }, { "title": "இறங்குவரிசை 5 (MGRG | MG | MGRS)", "measures": [["M1", "G3", "R1", "G3"], ["M1", "G3"], ["M1", "G3", "R1", "S"]] }] }, "a3": { "id": "a3", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ரூபக தாளம் (Rupaka Tala - 6 beats: 2+4)", "title": "3. ரூபக தாள அலங்காரம் (Rupaka Talam - 6 அக்ஷரங்கள்: 2+4)", "desc": "சதுஸ்ர ஜாதி ரூபக தாளம்: துருதம் + லகு (2+4 = 6) • SR | SRGM", "lines": [{ "title": "ஏறுவரிசை 1 (SR | SRGM)", "measures": [["S", "R1"], ["S", "R1", "G3", "M1"]] }, { "title": "ஏறுவரிசை 2 (RG | RGMP)", "measures": [["R1", "G3"], ["R1", "G3", "M1", "P"]] }, { "title": "ஏறுவரிசை 3 (GM | GMPD)", "measures": [["G3", "M1"], ["G3", "M1", "P", "D1"]] }, { "title": "ஏறுவரிசை 4 (MP | MPDN)", "measures": [["M1", "P"], ["M1", "P", "D1", "N3"]] }, { "title": "ஏறுவரிசை 5 (PD | PDNṠ)", "measures": [["P", "D1"], ["P", "D1", "N3", "S5"]] }, { "title": "இறங்குவரிசை 1 (ṠN | ṠNDP)", "measures": [["S5", "N3"], ["S5", "N3", "D1", "P"]] }, { "title": "இறங்குவரிசை 2 (ND | NDPM)", "measures": [["N3", "D1"], ["N3", "D1", "P", "M1"]] }, { "title": "இறங்குவரிசை 3 (DP | DPMG)", "measures": [["D1", "P"], ["D1", "P", "M1", "G3"]] }, { "title": "இறங்குவரிசை 4 (PM | PMGR)", "measures": [["P", "M1"], ["P", "M1", "G3", "R1"]] }, { "title": "இறங்குவரிசை 5 (MG | MGRS)", "measures": [["M1", "G3"], ["M1", "G3", "R1", "S"]] }] }, "a4": { "id": "a4", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஜம்ப தாளம் (Jhampa Tala - 10 beats: 7+1+2)", "title": "4. ஜம்ப தாள அலங்காரம் (Jhampa Talam - 10 அக்ஷரங்கள்: 7+1+2)", "desc": "மிஸ்ர ஜாதி ஜம்ப தாளம்: 1 மிஸ்ர லகு + 1 அனுதுருதம் + 1 துருதம் (7 + 1 + 2 = 10 அக்ஷரங்கள்)", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை 1 (SRGSRGM | P | DN)", "measures": [["S", "R1", "G3", "S", "R1", "G3", "M1"], ["P"], ["D1", "N3"]] }, { "title": "பாகம் 2: ஏறுவரிசை 2 (RGMRGMP | D | NṠ)", "measures": [["R1", "G3", "M1", "R1", "G3", "M1", "P"], ["D1"], ["N3", "S5"]] }, { "title": "பாகம் 3: இறங்குவரிசை 1 (ṠNDṠNDP | M | GR)", "measures": [["S5", "N3", "D1", "S5", "N3", "D1", "P"], ["M1"], ["G3", "R1"]] }, { "title": "பாகம் 4: இறங்குவரிசை 2 (NDPNDPM | G | RS)", "measures": [["N3", "D1", "P", "N3", "D1", "P", "M1"], ["G3"], ["R1", "S"]] }] }, "g1": { "id": "g1", "cat": "geetham", "catTamil": "6. கீதம் (Geethams with Sahityam)", "raga": "மலஹரி (Malahari)", "tala": "ரூபக தாளம் (Rupaka Tala)", "title": "கீதம் 1: ஸ்ரீ கணநாதா (மலஹரி ராகம் • ரூபக தாளம்)", "desc": "மலஹரி ராக சுவரூபம் (ஸ ரி₁ ம₁ ப த₁ ஸ் / ஸ் த₁ ப ம₁ க₃ ரி₁ ஸ - நி நீக்கப்பட்டுள்ளது)", "lines": [{ "title": "பல்லவி வரி 1 (ஸ்ரீ கணநாதா சிந்தூர வர்ணா)", "measures": [["M1", "P"], ["D1", "S5", "D1", "P"]] }, { "title": "பல்லவி வரி 2 (கருண சாகரா கரிவதனா)", "measures": [["M1", "P"], ["D1", "P", "M1", "G3"]] }, { "title": "பல்லவி வரி 3 (லம்போதர ஹே லம்போதர)", "measures": [["R1", "S"], ["R1", "M1", "G3", "R1"]] }, { "title": "பல்லவி வரி 4 (சித்த விநாயகா சிவ நந்தனா)", "measures": [["S", "R1"], ["M1", "G3", "R1", "S"]] }] }, "g2": { "id": "g2", "cat": "geetham", "catTamil": "6. கீதம் (Geethams with Sahityam)", "raga": "மோகனம் (Mohanam)", "tala": "ரூபக தாளம் (Rupaka Tala)", "title": "கீதம் 2: வர வீணா (மோகனம் ராகம் • ரூபக தாளம்)", "desc": "மோகன ராகம் (ஸ ரி₂ க₃ ப த₂ ஸ்) • சதுஸ்ருதி ரிஷபம் (R2) மற்றும் சதுஸ்ருதி தைவதம் (D2) விசை அமைப்பைப் பாருங்கள்! ⭐", "lines": [{ "title": "வரி 1 (வர வீணா மிருதுபாணீ)", "measures": [["G3", "G3"], ["P", "P", "D2", "P"]] }, { "title": "வரி 2 (வனருஹ லோசன ராணீ)", "measures": [["S5", "S5"], ["R2", "S5", "D2", "P"]] }, { "title": "வரி 3 (சுரருசிர கரபல்லவ)", "measures": [["D2", "P"], ["G3", "R2", "G3", "P"]] }, { "title": "வரி 4 (சுரவர தேவ பூஜிதே)", "measures": [["G3", "R2"], ["S", "R2", "G3", "S"]] }] }, "g3": { "id": "g3", "cat": "geetham", "catTamil": "6. கீதம் (Geethams with Sahityam)", "raga": "மலஹரி (Malahari)", "tala": "ரூபக தாளம் (Rupaka Tala)", "title": "கீதம் 3: குந்தகௌரா (மலஹரி ராகம்)", "desc": "மலஹரி ராகத்தில் விநாயகா துதி கீதம்", "lines": [{ "title": "வரி 1 (குந்தகௌர கௌரிவர)", "measures": [["D1", "P"], ["M1", "G3", "R1", "S"]] }, { "title": "வரி 2 (மந்திராய மானா மகுட)", "measures": [["R1", "M1"], ["P", "D1", "S5", "S5"]] }, { "title": "வரி 3 (வந்தே சந்தோஹ வந்தித)", "measures": [["D1", "P"], ["M1", "G3", "R1", "S"]] }] }, "v1": { "id": "v1", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (Varnams)", "raga": "மோகனம் (Mohanam)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "மோகனம் வர்ணம்: நின்னுகோரி (Pallavi Guided Study)", "desc": "மோகனம்: ஸ ரி₂ க₃ ப த₂ ஸ் • பல்லவி ஆரம்பப் பகுதி", "lines": [{ "title": "பல்லவி வரி 1 (நின்னு கோரி யுன்னானுரா)", "measures": [["G3", "G3", "P", "P"], ["G3", "G3"], ["R2", "R2"]] }, { "title": "பல்லவி வரி 2 (நிகில லோக நாயகா)", "measures": [["S", "R2", "G3", "R2"], ["S", "R2"], ["G3", "R2"]] }, { "title": "பல்லவி வரி 3 (நன்னு பாலிம்ப சமயம்மிதே)", "measures": [["G3", "P", "G3", "R2"], ["S", "R2"], ["G3", "P"]] }] }, "d6": { "id": "d6", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "1. ஹெச்சு ஸ்தாயி வரிசை 1 (தார ஸ்தாயி ரி வரை - Ṡ Ṙ Ṡ N | D P | M G)", "desc": "மத்யம ஸ்தாயியிலிருந்து தார ஸ்தாயி ரிஷபம் (Ṙ) வரை ஏறி இறங்கும் முதல் ஸ்தாயி பயிற்சி", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை துவக்கம் (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 2: தார ஸ்தாயி ரிஷபம் தொடுதல் (Ṡ Ṙ Ṡ N | D P | M G)", "measures": [["S5", "R1_tara", "S5", "N3"], ["D1", "P"], ["M1", "G3"]] }, { "title": "பாகம் 3: மத்யம ஸ்தாயி முடிவு (R S - - | - - | - -)", "measures": [["R1", "S", "S", "S"], ["S", "S"], ["S", "S"]] }, { "title": "பாகம் 4: முழு ஏறுவரிசை & இறங்குவரிசை ஓட்டம்", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]], "measures_2": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }] }, "d7": { "id": "d7", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "2. ஹெச்சு ஸ்தாயி வரிசை 2 (தார ஸ்தாயி க வரை - Ṡ Ṙ Ġ Ṙ | Ṡ N | D P)", "desc": "தார ஸ்தாயி காந்தாரம் (Ġ) வரை விரல்களை நீட்டி வாசிக்கும் உயர்ந்த ஸ்தாயி பயிற்சி", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை துவக்கம் (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 2: தார காந்தாரம் தொடுதல் (Ṡ Ṙ Ġ Ṙ | Ṡ N | D P)", "measures": [["S5", "R1_tara", "G3_tara", "R1_tara"], ["S5", "N3"], ["D1", "P"]] }, { "title": "பாகம் 3: மத்யம ஸ்தாயி திரும்புதல் (M G R S)", "measures": [["M1", "G3", "R1", "S"], ["S", "R1"], ["G3", "M1"]] }, { "title": "பாகம் 4: இறங்குவரிசை நிறைவு (ṠNDP MGRS)", "measures": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }] }, "d8": { "id": "d8", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "3. ஹெச்சு ஸ்தாயி வரிசை 3 (தார ஸ்தாயி ம வரை - Ṡ Ṙ Ġ Ṁ | Ġ Ṙ | Ṡ N)", "desc": "தார ஸ்தாயி சுத்த மத்யமம் (Ṁ) தொடும் தீவிர விசைப்பலகை பயிற்சி", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை துவக்கம் (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 2: தார மத்யமம் தொடுதல் (Ṡ Ṙ Ġ Ṁ | Ġ Ṙ | Ṡ N)", "measures": [["S5", "R1_tara", "G3_tara", "M1_tara"], ["G3_tara", "R1_tara"], ["S5", "N3"]] }, { "title": "பாகம் 3: மத்யம ஸ்தாயி தாவல் (D P M G | R S | - -)", "measures": [["D1", "P", "M1", "G3"], ["R1", "S"], ["S", "S"]] }, { "title": "பாகம் 4: இறங்குவரிசை நிறைவு (ṠNDP MGRS)", "measures": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }] }, "d9": { "id": "d9", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "4. ஹெச்சு ஸ்தாயி வரிசை 4 (தார ஸ்தாயி ப வரை - Ṡ Ṙ Ġ Ṁ | Ṗ Ṁ | Ġ Ṙ)", "desc": "தார ஸ்தாயி பஞ்சமம் (Ṗ) வரை எட்டும் விசைப்பலகை உச்ச சாதனைப் பயிற்சி", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை துவக்கம் (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 2: தார பஞ்சமம் தொடுதல் (Ṡ Ṙ Ġ Ṁ | Ṗ Ṁ | Ġ Ṙ)", "measures": [["S5", "R1_tara", "G3_tara", "M1_tara"], ["P_tara", "M1_tara"], ["G3_tara", "R1_tara"]] }, { "title": "பாகம் 3: தார நிஷாதம் வழி மத்யமம் இறங்குதல் (Ṡ N D P | M G | R S)", "measures": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }] }, "d10": { "id": "d10", "cat": "sthayi", "catTamil": "4. ஸ்தாயி வரிசை (Sthayi Varisai)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "5. தக்கு ஸ்தாயி வரிசை (மந்திர ஸ்தாயி ப வரை - S .N .D .P | .D .N | S R)", "desc": "மத்யம ஸ்தாயியிலிருந்து கீழ் மந்திர ஸ்தாயி பஞ்சமம் (.P) வரை இறங்கி ஏறும் ஆழ்ந்த பயிற்சி", "lines": [{ "title": "பாகம் 1: மத்யம ஸ்தாயி இறக்கம் (ṠNDP MGRS)", "measures": [["S5", "N3", "D1", "P"], ["M1", "G3"], ["R1", "S"]] }, { "title": "பாகம் 2: மந்திர நிஷாதம் தொடுதல் (S .N S R | G M | P D)", "measures": [["S", "N3_low", "S", "R1"], ["G3", "M1"], ["P", "D1"]] }, { "title": "பாகம் 3: மந்திர தைவதம் தொடுதல் (S .N .D .N | S R | G M)", "measures": [["S", "N3_low", "D1_low", "N3_low"], ["S", "R1"], ["G3", "M1"]] }, { "title": "பாகம் 4: மந்திர பஞ்சமம் தொடுதல் (S .N .D .P | .D .N | S R)", "measures": [["S", "N3_low", "D1_low", "P_low"], ["D1_low", "N3_low"], ["S", "R1"]] }, { "title": "பாகம் 5: மத்யம ஸ்தாயி நிறைவு (SRGM PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["P", "D1"], ["N3", "S5"]] }] }, "a5": { "id": "a5", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "திரிபுட தாளம் (Triputa Tala - 7 beats: 3+2+2)", "title": "5. திரிபுட தாள அலங்காரம் (Triputa Talam - 7 அக்ஷரங்கள்: 3+2+2)", "desc": "திஸ்ர ஜாதி திரிபுட தாளம்: 1 திஸ்ர லகு + 2 துருதம் (3 + 2 + 2 = 7 அக்ஷரங்கள்)", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை 1 (SRG | SR | GM)", "measures": [["S", "R1", "G3"], ["S", "R1"], ["G3", "M1"]] }, { "title": "பாகம் 2: ஏறுவரிசை 2 (RGM | RG | MP)", "measures": [["R1", "G3", "M1"], ["R1", "G3"], ["M1", "P"]] }, { "title": "பாகம் 3: ஏறுவரிசை 3 (GMP | GM | PD)", "measures": [["G3", "M1", "P"], ["G3", "M1"], ["P", "D1"]] }, { "title": "பாகம் 4: ஏறுவரிசை 4 (MPD | MP | DN)", "measures": [["M1", "P", "D1"], ["M1", "P"], ["D1", "N3"]] }, { "title": "பாகம் 5: ஏறுவரிசை 5 (PDN | PD | NṠ)", "measures": [["P", "D1", "N3"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 6: இறங்குவரிசை 1 (ṠND | ṠN | DP)", "measures": [["S5", "N3", "D1"], ["S5", "N3"], ["D1", "P"]] }, { "title": "பாகம் 7: இறங்குவரிசை 2 (NDP | ND | PM)", "measures": [["N3", "D1", "P"], ["N3", "D1"], ["P", "M1"]] }, { "title": "பாகம் 8: இறங்குவரிசை 3 (DPM | DP | MG)", "measures": [["D1", "P", "M1"], ["D1", "P"], ["M1", "G3"]] }, { "title": "பாகம் 9: இறங்குவரிசை 4 (PMG | PM | GR)", "measures": [["P", "M1", "G3"], ["P", "M1"], ["G3", "R1"]] }, { "title": "பாகம் 10: இறங்குவரிசை 5 (MGR | MG | RS)", "measures": [["M1", "G3", "R1"], ["M1", "G3"], ["R1", "S"]] }] }, "a6": { "id": "a6", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "அட தாளம் (Ata Tala - 14 beats: 5+5+2+2)", "title": "6. அட தாள அலங்காரம் (Ata Talam - 14 அக்ஷரங்கள்: 5+5+2+2)", "desc": "கண்ட ஜாதி அட தாளம்: 2 கண்ட லகு + 2 துருதம் (5 + 5 + 2 + 2 = 14 அக்ஷரங்கள்)", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை 1 (SRGMP | SRGMP | GM | PD)", "measures": [["S", "R1", "G3", "M1", "P"], ["S", "R1", "G3", "M1", "P"], ["G3", "M1"], ["P", "D1"]] }, { "title": "பாகம் 2: ஏறுவரிசை 2 (RGMPD | RGMPD | MP | DN)", "measures": [["R1", "G3", "M1", "P", "D1"], ["R1", "G3", "M1", "P", "D1"], ["M1", "P"], ["D1", "N3"]] }, { "title": "பாகம் 3: ஏறுவரிசை 3 (GMPDN | GMPDN | PD | NṠ)", "measures": [["G3", "M1", "P", "D1", "N3"], ["G3", "M1", "P", "D1", "N3"], ["P", "D1"], ["N3", "S5"]] }, { "title": "பாகம் 4: இறங்குவரிசை 1 (ṠNDPM | ṠNDPM | DP | MG)", "measures": [["S5", "N3", "D1", "P", "M1"], ["S5", "N3", "D1", "P", "M1"], ["D1", "P"], ["M1", "G3"]] }, { "title": "பாகம் 5: இறங்குவரிசை 2 (NDPMG | NDPMG | PM | GR)", "measures": [["N3", "D1", "P", "M1", "G3"], ["N3", "D1", "P", "M1", "G3"], ["P", "M1"], ["G3", "R1"]] }, { "title": "பாகம் 6: இறங்குவரிசை 3 (DPMGR | DPMGR | MG | RS)", "measures": [["D1", "P", "M1", "G3", "R1"], ["D1", "P", "M1", "G3", "R1"], ["M1", "G3"], ["R1", "S"]] }] }, "a7": { "id": "a7", "cat": "alankaram", "catTamil": "5. சப்த தாள அலங்காரம் (Sapta Tala)", "raga": "மாயாமாளவகௌளை (Mayamalavagowla)", "tala": "ஏக தாளம் (Eka Tala - 4 beats: 4)", "title": "7. ஏக தாள அலங்காரம் (Eka Talam - 4 அக்ஷரங்கள்: 4)", "desc": "சதுஸ்ர ஜாதி ஏக தாளம்: 1 சதுஸ்ர லகு (4 அக்ஷரங்கள்)", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை (SRGM | RGMP | GMPD | MPDN | PDNṠ)", "measures": [["S", "R1", "G3", "M1"], ["R1", "G3", "M1", "P"], ["G3", "M1", "P", "D1"], ["M1", "P", "D1", "N3"], ["P", "D1", "N3", "S5"]] }, { "title": "பாகம் 2: இறங்குவரிசை (ṠNDP | NDPM | DPMG | PMGR | MGRS)", "measures": [["S5", "N3", "D1", "P"], ["N3", "D1", "P", "M1"], ["D1", "P", "M1", "G3"], ["P", "M1", "G3", "R1"], ["M1", "G3", "R1", "S"]] }] }, "varnam_mohanam": { "id": "varnam_mohanam", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Mohanam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "1. Mohanam Varnam (Ninnukori - Adi Tala)", "desc": "Raga: Mohanam (S R2 G3 P D2 Ṡ | Ṡ D2 P G3 R2 S) • Tala: Adi (8 Aksharas) • Sivanandam", "lines": [{ "title": "Pallavi: Nin-nu-ko-ri Yu-nna-na-ra", "measures": [["G3_high", "G3_high", "R2_mid", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "P_high"], ["D2_high", "P_high", "D2_high", "S_tara"]] }, { "title": "Anupallavi: Pan-na-ge-ndra Sa-ya-na", "measures": [["G3_high", "G3_high", "P_high", "P_high"], ["D2_high", "D2_high", "S_tara", "S_tara"], ["R2_tara", "S_tara", "D2_high", "P_high"], ["G3_high", "R2_mid", "S_mid", "R2_mid"]] }, { "title": "Muktayi Swaram (Speed 1 & 2)", "measures": [["G3_high", "R2_mid", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "S_mid", "D2_mid"], ["S_mid", "R2_mid", "G3_high", "P_high"], ["D2_high", "S_tara", "R2_tara", "G3_tara"]] }] }, "varnam_kalyani": { "id": "varnam_kalyani", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Kalyani", "tala": "அட தாளம் (Ata Tala)", "title": "2. Kalyani Varnam (Vanajakshi - Ata Tala)", "desc": "Raga: Mechakalyani (65th Melakarta: S R2 G3 M2 P D2 N3 Ṡ) • Tala: Khanda Jathi Ata Tala (14 Aksharas)", "lines": [{ "title": "Pallavi Line 1: Va-na-ja-kshi", "measures": [["G3_high", "G3_high", "R2_mid", "S_mid"], ["N3_mid", "S_mid", "R2_mid", "G3_high"], ["M2_high", "P_high", "D2_high", "N3_high"], ["S_tara", "N3_high", "D2_high", "P_high"]] }, { "title": "Pallavi Line 2: Ni-ve-na-ku", "measures": [["P_high", "M2_high", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "M2_high"], ["P_high", "D2_high", "N3_high", "S_tara"]] }] }, "varnam_hamsadhwani": { "id": "varnam_hamsadhwani", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Hamsadhwani", "tala": "ஆதி தாளம் (Adi Tala)", "title": "3. Hamsadhwani Varnam (Jalajaksha - Adi Tala)", "desc": "Raga: Hamsadhwani (S R2 G3 P N3 Ṡ) • Tala: Adi Tala • Manambuchavadi Venkatasubbayyar", "lines": [{ "title": "Pallavi: Ja-la-ja-ksha Nin-ne", "measures": [["G3_high", "G3_high", "R2_mid", "S_mid"], ["N3_mid", "S_mid", "R2_mid", "G3_high"], ["P_high", "G3_high", "R2_mid", "S_mid"], ["R2_mid", "G3_high", "P_high", "N3_high"]] }, { "title": "Charanam: Ma-ni-ma-ya Ha-ra", "measures": [["N3_high", "S_tara", "R2_tara", "S_tara"], ["N3_high", "P_high", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "P_high"]] }] }, "varnam_sankarabharanam": { "id": "varnam_sankarabharanam", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Sankarabharanam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "4. Sankarabharanam Varnam (Sami Ninne - Adi Tala)", "desc": "Raga: Dheerasankarabharanam (29th Melakarta: S R2 G3 M1 P D2 N3 Ṡ) • Tala: Adi Tala", "lines": [{ "title": "Pallavi: Sa-mi Nin-ne Ko-ri", "measures": [["S_tara", "N3_high", "D2_high", "P_high"], ["M1_high", "G3_high", "R2_mid", "S_mid"], ["S_mid", "R2_mid", "G3_high", "M1_high"], ["P_high", "D2_high", "N3_high", "S_tara"]] }, { "title": "Muktayi Swaram Descent", "measures": [["S_tara", "N3_high", "D2_high", "P_high"], ["M1_high", "G3_high", "R2_mid", "S_mid"]] }] }, "varnam_abhogi": { "id": "varnam_abhogi", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Abhogi", "tala": "ஆதி தாளம் (Adi Tala)", "title": "5. Abhogi Varnam (Evaribodhisi - Adi Tala)", "desc": "Raga: Abhogi (S R2 G2 M1 D2 Ṡ | Ṡ D2 M1 G2 R2 S) • Tala: Adi • Patnam Subramania Iyer", "lines": [{ "title": "Pallavi: E-va-ri-bo-dhi-si", "measures": [["R2_mid", "G2_mid", "M1_high", "D2_high"], ["S_tara", "D2_high", "M1_high", "G2_mid"], ["R2_mid", "S_mid", "R2_mid", "G2_mid"], ["M1_high", "D2_high", "S_tara", "D2_high"]] }] }, "varnam_kaanada": { "id": "varnam_kaanada", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Kaanada", "tala": "அட தாளம் (Ata Tala)", "title": "6. Kaanada Varnam (Nera Nammithi - Ata Tala)", "desc": "Raga: Kaanada (Vakra Gamaka Raga: S R2 G2 M1 D2 N2 Ṡ) • Tala: Khanda Ata Tala", "lines": [{ "title": "Pallavi: Ne-ra Nam-mi-thi", "measures": [["P_high", "M1_high", "D2_high", "N2_high"], ["S_tara", "N2_high", "P_high", "M1_high"], ["G2_mid", "M1_high", "R2_mid", "S_mid"]] }] }, "varnam_begada": { "id": "varnam_begada", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Begada", "tala": "ஆதி தாளம் (Adi Tala)", "title": "7. Begada Varnam (Inta Chala - Adi Tala)", "desc": "Raga: Begada (S G3 R2 G3 M1 P D2 N2 D2 Ṡ) • Vina Kuppayyar", "lines": [{ "title": "Pallavi Theme", "measures": [["G3_high", "R2_mid", "G3_high", "M1_high"], ["P_high", "D2_high", "N2_high", "D2_high"], ["P_high", "M1_high", "G3_high", "R2_mid"]] }] }, "varnam_sahana": { "id": "varnam_sahana", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Sahana", "tala": "ஆதி தாளம் (Adi Tala)", "title": "8. Sahana Varnam (Karunimpa - Adi Tala)", "desc": "Raga: Sahana (S R2 G3 M1 P M1 D2 N2 Ṡ) • Tiruvottiyur Tyagayyar", "lines": [{ "title": "Pallavi Phrase", "measures": [["R2_mid", "G3_high", "M1_high", "P_high"], ["M1_high", "D2_high", "N2_high", "S_tara"], ["N2_high", "D2_high", "P_high", "M1_high"]] }] }, "varnam_kambhoji": { "id": "varnam_kambhoji", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Kambhoji", "tala": "அட தாளம் (Ata Tala)", "title": "9. Kambhoji Varnam (Sarasijanabha - Ata Tala)", "desc": "Raga: Kambhoji (S R2 G3 M1 P D2 Ṡ | Ṡ N2 D2 P M1 G3 R2 S) • Vadivelu", "lines": [{ "title": "Pallavi Phrase", "measures": [["S_mid", "R2_mid", "G3_high", "M1_high"], ["P_high", "D2_high", "S_tara", "N2_high"], ["D2_high", "P_high", "M1_high", "G3_high"]] }] }, "varnam_natakurinji": { "id": "varnam_natakurinji", "cat": "varnam", "catTamil": "7. வர்ணங்கள் (10 Concert Varnams)", "raga": "Natakurinji", "tala": "ஆதி தாளம் (Adi Tala)", "title": "10. Natakurinji Varnam (Chalamela - Adi Tala)", "desc": "Raga: Natakurinji (S R2 G3 M1 N2 D2 N2 P D2 N2 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["S_mid", "R2_mid", "G3_high", "M1_high"], ["N2_high", "D2_high", "N2_high", "S_tara"], ["N2_high", "D2_high", "P_high", "M1_high"]] }] }, "krithi_vatapi": { "id": "krithi_vatapi", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Hamsadhwani", "tala": "ஆதி தாளம் (Adi Tala)", "title": "11. Vatapi Ganapatim (Hamsadhwani - Adi Tala)", "desc": "Composer: Muthuswami Dikshitar • Raga: Hamsadhwani (S R2 G3 P N3 Ṡ)", "lines": [{ "title": "Pallavi: Va-ta-pi Ga-na-pa-tim Bha-je-ham", "measures": [["G3_high", "G3_high", "R2_mid", "S_mid"], ["S_mid", "R2_mid", "G3_high", "P_high"], ["P_high", "N3_high", "S_tara", "N3_high"], ["P_high", "G3_high", "R2_mid", "S_mid"]] }, { "title": "Charanam: Mu-la-dha-ra Cha-kra Sthi-tham", "measures": [["P_high", "P_high", "N3_high", "S_tara"], ["R2_tara", "S_tara", "N3_high", "P_high"], ["G3_high", "P_high", "R2_mid", "S_mid"]] }] }, "krithi_raghuvamsa": { "id": "krithi_raghuvamsa", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Kathanakuthuhalam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "12. Raghuvamsa Sudha (Kathanakuthuhalam - Adi Tala)", "desc": "Composer: Patnam Subramania Iyer • Fast Virtuoso Kathanakuthuhalam Riff (S R2 M1 D2 N3 G3 P Ṡ)", "lines": [{ "title": "Pallavi Virtuoso Theme", "measures": [["S_mid", "R2_mid", "M1_high", "D2_high"], ["N3_high", "G3_high", "P_high", "S_tara"], ["S_tara", "N3_high", "D2_high", "P_high"], ["M1_high", "G3_high", "R2_mid", "S_mid"]] }, { "title": "Speed Run Flow", "measures": [["R2_mid", "M1_high", "D2_high", "N3_high"], ["G3_high", "P_high", "S_tara", "R2_tara"]] }] }, "krithi_maha_ganapathim": { "id": "krithi_maha_ganapathim", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Nattai", "tala": "ஆதி தாளம் (Adi Tala)", "title": "13. Maha Ganapathim (Nattai - Adi Tala)", "desc": "Composer: Muthuswami Dikshitar • Raga: Nattai (S R3 G3 M1 P N3 Ṡ)", "lines": [{ "title": "Pallavi: Ma-ha Ga-na-pa-thim", "measures": [["S_mid", "P_mid", "P_high", "M1_high"], ["P_high", "N3_high", "S_tara", "N3_high"], ["P_high", "M1_high", "G3_high", "M1_high"]] }] }, "krithi_samaja_vara": { "id": "krithi_samaja_vara", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Hindolam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "14. Samaja Vara Gamana (Hindolam - Adi Tala)", "desc": "Composer: Saint Tyagaraja • Raga: Hindolam (S G2 M1 D1 N2 Ṡ)", "lines": [{ "title": "Pallavi: Sa-ma-ja Va-ra Ga-ma-na", "measures": [["M1_high", "G2_mid", "M1_high", "D1_high"], ["N2_high", "S_tara", "N2_high", "D1_high"], ["M1_high", "G2_mid", "S_mid", "M1_high"]] }] }, "krithi_bantureethi": { "id": "krithi_bantureethi", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Hamsanadam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "15. Bantureethi Kolu (Hamsanadam - Adi Tala)", "desc": "Composer: Saint Tyagaraja • Raga: Hamsanadam (S R2 M2 P N3 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["P_high", "M2_high", "P_high", "N3_high"], ["S_tara", "N3_high", "P_high", "M2_high"], ["R2_mid", "S_mid", "R2_mid", "P_high"]] }] }, "krithi_endaro": { "id": "krithi_endaro", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Sri Ragam", "tala": "ஆதி தாளம்", "title": "16. Endaro Mahanubhavulu (Sri Ragam - Pancharatna Krithi)", "desc": "Tyagaraja Pancharatna Masterpiece • Sri Ragam (S R2 M1 P N2 Ṡ | Ṡ N2 P D2 N2 P M1 R2 G2 R2 S)", "lines": [{ "title": "Pallavi: En-da-ro Ma-ha-nu-bha-vu-lu", "measures": [["P_high", "P_high", "M1_high", "R2_mid"], ["G2_mid", "R2_mid", "S_mid", "R2_mid"], ["M1_high", "P_high", "N2_high", "S_tara"]] }] }, "krithi_jagadananda": { "id": "krithi_jagadananda", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Nattai", "tala": "ஆதி தாளம்", "title": "17. Jagadananda Karaka (Nattai - Pancharatna Krithi)", "desc": "First Pancharatna Krithi of Tyagaraja • Nattai Raga (S R3 G3 M1 P N3 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["P_high", "P_high", "M1_high", "P_high"], ["N3_high", "S_tara", "N3_high", "P_high"], ["M1_high", "G3_high", "M1_high", "R3_mid"]] }] }, "krithi_nagumomu": { "id": "krithi_nagumomu", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Abheri", "tala": "ஆதி தாளம் (Adi Tala)", "title": "18. Nagumomu Ganaleni (Abheri - Adi Tala)", "desc": "Tyagaraja Classic • Raga: Abheri (S G2 M1 P N2 Ṡ | Ṡ N2 D2 P M1 G2 R2 S)", "lines": [{ "title": "Pallavi: Na-gu-mo-mu Ga-na-le-ni", "measures": [["S_mid", "G2_mid", "M1_high", "P_high"], ["N2_high", "S_tara", "N2_high", "D2_high"], ["P_high", "M1_high", "G2_mid", "R2_mid"]] }] }, "krithi_bho_shambho": { "id": "krithi_bho_shambho", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Revati", "tala": "ஆதி தாளம் (Adi Tala)", "title": "19. Bho Shambho (Revati - Adi Tala)", "desc": "Composer: Swami Dayananda Saraswati • Raga: Revati (S R1 M1 P N2 Ṡ)", "lines": [{ "title": "Pallavi: Bho Sham-bho Shi-va Sham-bho", "measures": [["S_mid", "R1_mid", "M1_high", "P_high"], ["N2_high", "S_tara", "N2_high", "P_high"], ["M1_high", "R1_mid", "S_mid", "S_mid"]] }] }, "krithi_alaipayuthey": { "id": "krithi_alaipayuthey", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Kaanada", "tala": "ஆதி தாளம் (Adi Tala)", "title": "20. Alaipayuthey Kanna (Kaanada - Adi Tala)", "desc": "Oothukkadu Venkata Kavi • Kaanada Raga (S R2 G2 M1 D2 N2 Ṡ)", "lines": [{ "title": "Pallavi: A-lai-pa-yu-they Kan-na", "measures": [["P_high", "M1_high", "D2_high", "N2_high"], ["S_tara", "N2_high", "P_high", "M1_high"], ["G2_mid", "M1_high", "R2_mid", "S_mid"]] }] }, "krithi_krishna_nee": { "id": "krithi_krishna_nee", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Yamunakalyani", "tala": "மிஸ்ர சாபு (Misra Chapu)", "title": "21. Krishna Nee Begane Baaro (Yamunakalyani - Misra Chapu)", "desc": "Vyasatirtha Classic • Yamunakalyani (S R2 G3 P M2 P D2 Ṡ)", "lines": [{ "title": "Pallavi: Krish-na Nee Be-ga-ne", "measures": [["S_mid", "R2_mid", "G3_high", "P_high"], ["M2_high", "P_high", "D2_high", "S_tara"]] }] }, "krithi_brahmam_okate": { "id": "krithi_brahmam_okate", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Bowli", "tala": "ஆதி தாளம் (Adi Tala)", "title": "22. Brahmam Okate (Bowli - Adi Tala)", "desc": "Annamacharya • Raga: Bowli (S R1 G3 P D1 Ṡ)", "lines": [{ "title": "Pallavi: Brah-mam O-ka-te", "measures": [["S_mid", "R1_mid", "G3_high", "P_high"], ["D1_high", "S_tara", "D1_high", "P_high"], ["G3_high", "R1_mid", "S_mid", "S_mid"]] }] }, "krithi_chinnanchiru": { "id": "krithi_chinnanchiru", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Ragamalika", "tala": "ஆதி தாளம்", "title": "23. Chinnanchiru Kiliye (Ragamalika - Bharatiyar)", "desc": "Subramania Bharatiyar • Kapi & Maand Raga Theme", "lines": [{ "title": "Theme: Chin-nan-chi-ru Ki-li-ye", "measures": [["S_mid", "R2_mid", "G2_mid", "M1_high"], ["P_high", "D2_high", "N2_high", "S_tara"]] }] }, "krithi_kurai_ondrum": { "id": "krithi_kurai_ondrum", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Ragamalika", "tala": "ஆதி தாளம்", "title": "24. Kurai Ondrum Illai (Ragamalika - Rajaji)", "desc": "Rajaji • Sivaranjani & Kapi Theme", "lines": [{ "title": "Theme: Ku-rai On-drum Il-lai", "measures": [["S_mid", "R2_mid", "G2_mid", "P_high"], ["D2_high", "S_tara", "D2_high", "P_high"], ["G2_mid", "R2_mid", "S_mid", "S_mid"]] }] }, "krithi_manavyala": { "id": "krithi_manavyala", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Nalinakanthi", "tala": "ஆதி தாளம் (Adi Tala)", "title": "25. Manavyala Kinchara (Nalinakanthi - Adi Tala)", "desc": "Tyagaraja • Raga: Nalinakanthi (S G3 R2 M1 P N3 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["S_mid", "G3_high", "R2_mid", "M1_high"], ["P_high", "N3_high", "S_tara", "P_high"]] }] }, "krithi_brochevare": { "id": "krithi_brochevare", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Khamas", "tala": "ஆதி தாளம் (Adi Tala)", "title": "26. Brochevarevarura (Khamas - Adi Tala)", "desc": "Mysore Vasudevachar • Raga: Khamas (S M1 G3 M1 P D2 N2 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["M1_high", "G3_high", "M1_high", "P_high"], ["D2_high", "N2_high", "S_tara", "N2_high"], ["D2_high", "P_high", "M1_high", "G3_high"]] }] }, "krithi_swara_raga": { "id": "krithi_swara_raga", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Sankarabharanam", "tala": "ஆதி தாளம் (Adi Tala)", "title": "27. Swara Raga Sudha (Sankarabharanam - Adi Tala)", "desc": "Tyagaraja • Sankarabharanam (S R2 G3 M1 P D2 N3 Ṡ)", "lines": [{ "title": "Pallavi Theme", "measures": [["P_high", "M1_high", "G3_high", "R2_mid"], ["S_mid", "R2_mid", "G3_high", "M1_high"], ["P_high", "D2_high", "N3_high", "S_tara"]] }] }, "krithi_enna_thavam": { "id": "krithi_enna_thavam", "cat": "krithi", "catTamil": "8. கச்சேரி கிருதிகள் (18 Kutcheri Krithis)", "raga": "Kapi", "tala": "ஆதி தாளம் (Adi Tala)", "title": "28. Enna Thavam Seithanai (Kapi - Adi Tala)", "desc": "Papanasam Sivan • Raga: Kapi (S R2 M1 P N3 Ṡ | Ṡ N2 D2 N2 P M1 G2 R2 S)", "lines": [{ "title": "Pallavi Theme", "measures": [["S_mid", "R2_mid", "M1_high", "P_high"], ["N3_high", "S_tara", "N2_high", "D2_high"], ["P_high", "M1_high", "G2_mid", "R2_mid"]] }] }, "gamaka_kampitha_drill": { "id": "gamaka_kampitha_drill", "cat": "gamaka", "catTamil": "9. கமகப் பயிற்சி (Gamaka Keyboard Drills)", "raga": "சங்கராபரணம் / கல்யாணி / மோகனம்", "tala": "ஆதி தாளம் (Adi Tala)", "title": "29. Kampitha Gamaka Etude (Oscillating Micro-Bends)", "desc": "Practicing continuous pitch-bend wheel oscillation on Gandharam (G3) & Nishadham (N3)", "lines": [{ "title": "Kampitha Wave Drill", "measures": [["G3_high", "G3_high", "M1_high", "G3_high"], ["P_high", "N3_high", "N3_high", "S_tara"]] }] }, "gamaka_jaaru_drill": { "id": "gamaka_jaaru_drill", "cat": "gamaka", "catTamil": "9. கமகப் பயிற்சி (Gamaka Keyboard Drills)", "raga": "சங்கராபரணம் / கல்யாணி / மோகனம்", "tala": "ஆதி தாளம் (Adi Tala)", "title": "30. Jaaru / Slide Glissando Flow (Ullaasu & Dhallu)", "desc": "Practicing seamless keyboard glissando slides and legato pitch-bend flow from R2 to G3, P to D2", "lines": [{ "title": "Slide Flow Drill", "measures": [["R2_mid", "G3_high", "P_high", "D2_high"], ["S_tara", "D2_high", "P_high", "G3_high"]] }] }, "gamaka_nokku_drill": { "id": "gamaka_nokku_drill", "cat": "gamaka", "catTamil": "9. கமகப் பயிற்சி (Gamaka Keyboard Drills)", "raga": "சங்கராபரணம் / கல்யாணி / மோகனம்", "tala": "ஆதி தாளம் (Adi Tala)", "title": "31. Nokku & Odukkal Pull-Off Etude", "desc": "Downward accent tap & touch-release execution on keyboard keys", "lines": [{ "title": "Nokku Snap Drill", "measures": [["M1_high", "G3_high", "P_high", "M1_high"], ["D2_high", "P_high", "S_tara", "D2_high"]] }] }, "gamaka_orikkai_drill": { "id": "gamaka_orikkai_drill", "cat": "gamaka", "catTamil": "9. கமகப் பயிற்சி (Gamaka Keyboard Drills)", "raga": "சங்கராபரணம் / கல்யாணி / மோகனம்", "tala": "ஆதி தாளம் (Adi Tala)", "title": "32. Orikkai Grace Flick Concert Study", "desc": "Rapid grace-flick execution on high register", "lines": [{ "title": "Orikkai Grace Run", "measures": [["S_tara", "R2_tara", "S_tara", "N3_high"], ["P_high", "M2_high", "P_high", "G3_high"]] }] },
+            "jp_mohanam1": { "id": "jp_mohanam1", "cat": "janya_practice", "catTamil": "6. மோகனம் & ஜன்ய பயிற்சிகள்", "raga": "மோகனம் (Mohanam • 5 ஸ்வரங்கள்)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "1. மோகனம் 1: ஏறு-இறங்கு (ச ரி₂ க₃ ப த₂ ஸ்)", "desc": "மோகனம் (5 ஸ்வரங்கள் மட்டுமே • ம, நி கிடையாது): S R2 G3 P D2 Ṡ / Ṡ D2 P G3 R2 S", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை (Arohanam)", "measures": [["S", "R2", "G3", "P"], ["D2", "S5"], [",", ","]] }, { "title": "பாகம் 2: இறங்குவரிசை (Avarohanam)", "measures": [["S5", "D2", "P", "G3"], ["R2", "S"], [",", ","]] }] },
+            "jp_mohanam2": { "id": "jp_mohanam2", "cat": "janya_practice", "catTamil": "6. மோகனம் & ஜன்ய பயிற்சிகள்", "raga": "மோகனம் (Mohanam • 5 ஸ்வரங்கள்)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "2. மோகனம் 2: விரல் ஓட்டப் பயிற்சி (சரிகப தபகரி)", "desc": "மோகனம் இரட்டை & ஜிக்-ஜாக்: 5 கட்டைகளில் வேகமாக விரல் பழக உதவும் இனிமையான பயிற்சி", "lines": [{ "title": "வரி 1: ஏறு-திரும்பல்", "measures": [["S", "R2", "G3", "P"], ["D2", "P"], ["G3", "R2"]] }, { "title": "வரி 2: உச்சம் தொடல்", "measures": [["S", "R2", "G3", "P"], ["D2", "S5"], [",", ","]] }, { "title": "வரி 3: இறங்கு-திரும்பல்", "measures": [["S5", "D2", "P", "G3"], ["R2", "G3"], ["P", "D2"]] }, { "title": "வரி 4: நிறைவு", "measures": [["S5", "D2", "P", "G3"], ["R2", "S"], [",", ","]] }] },
+            "jp_hamsadhwani1": { "id": "jp_hamsadhwani1", "cat": "janya_practice", "catTamil": "6. மோகனம் & ஜன்ய பயிற்சிகள்", "raga": "ஹம்சத்வனி (Hamsadhwani • 5 ஸ்வரங்கள்)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "3. ஹம்சத்வனி: மங்கள ஆரம்ப வரிசை (ச ரி₂ க₃ ப நி₃ ஸ்)", "desc": "ஹம்சத்வனி (ம, த கிடையாது): S R2 G3 P N3 Ṡ / Ṡ N3 P G3 R2 S", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை (Arohanam)", "measures": [["S", "R2", "G3", "P"], ["N3", "S5"], [",", ","]] }, { "title": "பாகம் 2: நடு அலைவு", "measures": [["S", "R2", "G3", "P"], ["N3", "P"], ["G3", "R2"]] }, { "title": "பாகம் 3: இறங்குவரிசை (Avarohanam)", "measures": [["S5", "N3", "P", "G3"], ["R2", "S"], [",", ","]] }] },
+            "jp_hindolam1": { "id": "jp_hindolam1", "cat": "janya_practice", "catTamil": "6. மோகனம் & ஜன்ய பயிற்சிகள்", "raga": "ஹிந்தோளம் (Hindolam • 5 ஸ்வரங்கள்)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "4. ஹிந்தோளம்: பக்தி 5-ஸ்வரம் (ச க₂ ம₁ த₁ நி₂ ஸ்)", "desc": "ஹிந்தோளம் (ரி, ப கிடையாது): S G2 M1 D1 N2 Ṡ / Ṡ N2 D1 M1 G2 S", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை (Arohanam)", "measures": [["S", "G2", "M1", "D1"], ["N2", "S5"], [",", ","]] }, { "title": "பாகம் 2: இனிமை அலைவு", "measures": [["S", "G2", "M1", "D1"], ["M1", "G2"], ["M1", "D1"]] }, { "title": "பாகம் 3: இறங்குவரிசை (Avarohanam)", "measures": [["S5", "N2", "D1", "M1"], ["G2", "S"], [",", ","]] }] },
+            "jp_madhyamavathi1": { "id": "jp_madhyamavathi1", "cat": "janya_practice", "catTamil": "6. மோகனம் & ஜன்ய பயிற்சிகள்", "raga": "மத்தியமாவதி (Madhyamavathi • 5 ஸ்வரங்கள்)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "5. மத்தியமாவதி: மங்கள நிறைவு வரிசை (ச ரி₂ ம₁ ப நி₂ ஸ்)", "desc": "மத்தியமாவதி (க, த கிடையாது): S R2 M1 P N2 Ṡ / Ṡ N2 P M1 R2 S", "lines": [{ "title": "பாகம் 1: ஏறுவரிசை (Arohanam)", "measures": [["S", "R2", "M1", "P"], ["N2", "S5"], [",", ","]] }, { "title": "பாகம் 2: இறங்குவரிசை (Avarohanam)", "measures": [["S5", "N2", "P", "M1"], ["R2", "S"], [",", ","]] }] },
+            "nottu_1": { "id": "nottu_1", "cat": "nottu", "catTamil": "7. வெள்ளைக் கட்டை நோட்டு ஸ்வரம்", "raga": "தீரசங்கராபரணம் (Sankarabharanam • White Keys)", "tala": "ஏக தாளம் (Eka Tala - 4 அக்ஷரங்கள்: 4)", "title": "1. வெள்ளைக் கட்டை எளிய மெட்டு 1 (All White Keys • C Major)", "desc": "1 கட்டை (C)-ல் கறுப்புக் கட்டையே தொடாமல் வெள்ளைக் கட்டைகளில் மட்டும் வாசிக்கும் முதல் பாடல் பயிற்சி!", "lines": [{ "title": "வரி 1: ஏறு & மீளுதல்", "measures": [["S", "R2", "G3", "S"], ["G3", "M1", "P", ","], ["M1", "G3", "R2", "S"], ["R2", "G3", "S", ","]] }, { "title": "வரி 2: மேல் ஸ்தாயி தொட்டு நிறைவு", "measures": [["P", "D2", "N3", "S5"], ["N3", "D2", "P", ","], ["M1", "G3", "R2", "G3"], ["R2", "S", "S", ","]] }] },
+            "nottu_2": { "id": "nottu_2", "cat": "nottu", "catTamil": "7. வெள்ளைக் கட்டை நோட்டு ஸ்வரம்", "raga": "தீரசங்கராபரணம் (Sankarabharanam • White Keys)", "tala": "ஆதி தாளம் (Adi Tala)", "title": "2. வெள்ளைக் கட்டை சந்தப் பாடல் 2 (Sankarabharanam Melody Drill)", "desc": "1 கட்டை (C)-ல் கறுப்புக் கட்டை இல்லாமல் C D E F G A B C வெள்ளைக் கட்டைகளில் மட்டும் வாசிக்கும் சந்தப் பயிற்சி", "lines": [{ "title": "வரி 1: ஆரம்ப சந்தம்", "measures": [["G3", "G3", "P", "G3"], ["R2", "G3"], ["S", ","]] }, { "title": "வரி 2: ஏறு ஓட்டம்", "measures": [["S", "R2", "G3", "M1"], ["P", "M1"], ["G3", "R2"]] }, { "title": "வரி 3: மேல் ஸ்தாயி சஞ்சாரம்", "measures": [["P", "D2", "S5", "N3"], ["D2", "P"], ["M1", "G3"]] }, { "title": "வரி 4: நிறைவு", "measures": [["R2", "G3", "M1", "G3"], ["R2", "S"], ["S", ","]] }] }
         };
         const melakartaChakras = [{ "num": 1, "name": "1. இந்து சக்கரம் (Indu Chakra: 1-6)", "desc": "சுத்த ரிஷபம் (R1), சுத்த காந்தாரம் (G1), சுத்த மத்யமம் (M1)", "ragas": [{ "id": 1, "name": "கனகாங்கி (Kanakangi)", "aroh": "S R1 G1 M1 P D1 N1 S'", "avar": "S' N1 D1 P M1 G1 R1 S" }, { "id": 2, "name": "ரத்னாங்கி (Ratnangi)", "aroh": "S R1 G1 M1 P D1 N2 S'", "avar": "S' N2 D1 P M1 G1 R1 S" }, { "id": 3, "name": "கானமூர்த்தி (Ganamurthi)", "aroh": "S R1 G1 M1 P D1 N3 S'", "avar": "S' N3 D1 P M1 G1 R1 S" }, { "id": 4, "name": "வனஸ்பதி (Vanaspati)", "aroh": "S R1 G1 M1 P D2 N2 S'", "avar": "S' N2 D2 P M1 G1 R1 S" }, { "id": 5, "name": "மானவதி (Manavati)", "aroh": "S R1 G1 M1 P D2 N3 S'", "avar": "S' N3 D2 P M1 G1 R1 S" }, { "id": 6, "name": "தானரூபி (Tanarupi)", "aroh": "S R1 G1 M1 P D3 N3 S'", "avar": "S' N3 D3 P M1 G1 R1 S" }] }, { "num": 2, "name": "2. நேத்ர சக்கரம் (Netra Chakra: 7-12)", "desc": "சுத்த ரிஷபம் (R1), சாதாரண காந்தாரம் (G2), சுத்த மத்யமம் (M1)", "ragas": [{ "id": 7, "name": "சேனாபதி (Senavati)", "aroh": "S R1 G2 M1 P D1 N1 S'", "avar": "S' N1 D1 P M1 G2 R1 S" }, { "id": 8, "name": "ஹனுமத்தோடி (Hanumatodi)", "aroh": "S R1 G2 M1 P D1 N2 S'", "avar": "S' N2 D1 P M1 G2 R1 S" }, { "id": 9, "name": "தேனுகா (Dhenuka)", "aroh": "S R1 G2 M1 P D1 N3 S'", "avar": "S' N3 D1 P M1 G2 R1 S" }, { "id": 10, "name": "நாடகப்பிரியா (Natakapriya)", "aroh": "S R1 G2 M1 P D2 N2 S'", "avar": "S' N2 D2 P M1 G2 R1 S" }, { "id": 11, "name": "கோகிலப்பிரியா (Kokilapriya)", "aroh": "S R1 G2 M1 P D2 N3 S'", "avar": "S' N3 D2 P M1 G2 R1 S" }, { "id": 12, "name": "ரூபவதி (Rupavati)", "aroh": "S R1 G2 M1 P D3 N3 S'", "avar": "S' N3 D3 P M1 G2 R1 S" }] }, { "num": 3, "name": "3. அக்னி சக்கரம் (Agni Chakra: 13-18)", "desc": "சுத்த ரிஷபம் (R1), அந்தர காந்தாரம் (G3), சுத்த மத்யமம் (M1)", "ragas": [{ "id": 13, "name": "காயகப்பிரியா (Gayakapriya)", "aroh": "S R1 G3 M1 P D1 N1 S'", "avar": "S' N1 D1 P M1 G3 R1 S" }, { "id": 14, "name": "வகுளாபரணம் (Vakulabharanam)", "aroh": "S R1 G3 M1 P D1 N2 S'", "avar": "S' N2 D1 P M1 G3 R1 S" }, { "id": 15, "name": "மாயாமாளவகௌளை (Mayamalavagowla)", "aroh": "S R1 G3 M1 P D1 N3 S'", "avar": "S' N3 D1 P M1 G3 R1 S" }, { "id": 16, "name": "சக்ரவாகம் (Chakravakam)", "aroh": "S R1 G3 M1 P D2 N2 S'", "avar": "S' N2 D2 P M1 G3 R1 S" }, { "id": 17, "name": "சூர்யகாந்தம் (Suryakantam)", "aroh": "S R1 G3 M1 P D2 N3 S'", "avar": "S' N3 D2 P M1 G3 R1 S" }, { "id": 18, "name": "ஹாடகாம்பரி (Hatakambari)", "aroh": "S R1 G3 M1 P D3 N3 S'", "avar": "S' N3 D3 P M1 G3 R1 S" }] }, { "num": 4, "name": "4. வேத சக்கரம் (Veda Chakra: 19-24)", "desc": "சதுஸ்ருதி ரிஷபம் (R2), சாதாரண காந்தாரம் (G2), சுத்த மத்யமம் (M1)", "ragas": [{ "id": 19, "name": "ஜங்காரத்வனி (Jhankaradhwani)", "aroh": "S R2 G2 M1 P D1 N1 S'", "avar": "S' N1 D1 P M1 G2 R2 S" }, { "id": 20, "name": "நடபைரவி (Natabhairavi)", "aroh": "S R2 G2 M1 P D1 N2 S'", "avar": "S' N2 D1 P M1 G2 R2 S" }, { "id": 21, "name": "கீரவாணி (Keeravani)", "aroh": "S R2 G2 M1 P D1 N3 S'", "avar": "S' N3 D1 P M1 G2 R2 S" }, { "id": 22, "name": "கரகரப்பிரியா (Kharaharapriya)", "aroh": "S R2 G2 M1 P D2 N2 S'", "avar": "S' N2 D2 P M1 G2 R2 S" }, { "id": 23, "name": "கௌரிமனோஹரி (Gaurimanohari)", "aroh": "S R2 G2 M1 P D2 N3 S'", "avar": "S' N3 D2 P M1 G2 R2 S" }, { "id": 24, "name": "வருணப்பிரியா (Varunapriya)", "aroh": "S R2 G2 M1 P D3 N3 S'", "avar": "S' N3 D3 P M1 G2 R2 S" }] }, { "num": 5, "name": "5. பாண சக்கரம் (Bana Chakra: 25-30)", "desc": "சதுஸ்ருதி ரிஷபம் (R2), அந்தர காந்தாரம் (G3), சுத்த மத்யமம் (M1)", "ragas": [{ "id": 25, "name": "மாரரஞ்சனி (Mararanjani)", "aroh": "S R2 G3 M1 P D1 N1 S'", "avar": "S' N1 D1 P M1 G3 R2 S" }, { "id": 26, "name": "சாருகேசி (Charukesi)", "aroh": "S R2 G3 M1 P D1 N2 S'", "avar": "S' N2 D1 P M1 G3 R2 S" }, { "id": 27, "name": "சரசாங்கி (Sarasangi)", "aroh": "S R2 G3 M1 P D1 N3 S'", "avar": "S' N3 D1 P M1 G3 R2 S" }, { "id": 28, "name": "ஹரிகாம்போஜி (Harikambhoji)", "aroh": "S R2 G3 M1 P D2 N2 S'", "avar": "S' N2 D2 P M1 G3 R2 S" }, { "id": 29, "name": "தீரசங்கராபரணம் (Sankarabharanam)", "aroh": "S R2 G3 M1 P D2 N3 S'", "avar": "S' N3 D2 P M1 G3 R2 S" }, { "id": 30, "name": "நாகநந்தினி (Naganandini)", "aroh": "S R2 G3 M1 P D3 N3 S'", "avar": "S' N3 D3 P M1 G3 R2 S" }] }, { "num": 6, "name": "6. ருது சக்கரம் (Rutu Chakra: 31-36)", "desc": "ஷட்ச்ருதி ரிஷபம் (R3), அந்தர காந்தாரம் (G3), சுத்த மத்யமம் (M1)", "ragas": [{ "id": 31, "name": "யாகப்பிரியா (Yagapriya)", "aroh": "S R3 G3 M1 P D1 N1 S'", "avar": "S' N1 D1 P M1 G3 R3 S" }, { "id": 32, "name": "ராகவர்த்தினி (Ragavardhini)", "aroh": "S R3 G3 M1 P D1 N2 S'", "avar": "S' N2 D1 P M1 G3 R3 S" }, { "id": 33, "name": "காங்கேயபூஷணி (Gangeyabhushani)", "aroh": "S R3 G3 M1 P D1 N3 S'", "avar": "S' N3 D1 P M1 G3 R3 S" }, { "id": 34, "name": "வாகதீஸ்வரி (Vagadheeswari)", "aroh": "S R3 G3 M1 P D2 N2 S'", "avar": "S' N2 D2 P M1 G3 R3 S" }, { "id": 35, "name": "சூலினி (Sulini)", "aroh": "S R3 G3 M1 P D2 N3 S'", "avar": "S' N3 D2 P M1 G3 R3 S" }, { "id": 36, "name": "சலநாட்டை (Chalanata)", "aroh": "S R3 G3 M1 P D3 N3 S'", "avar": "S' N3 D3 P M1 G3 R3 S" }] }, { "num": 7, "name": "7. ரிஷி சக்கரம் (Rishi Chakra: 37-42)", "desc": "சுத்த ரிஷபம் (R1), சுத்த காந்தாரம் (G1), பிரதி மத்யமம் (M2)", "ragas": [{ "id": 37, "name": "சாலகம் (Salagam)", "aroh": "S R1 G1 M2 P D1 N1 S'", "avar": "S' N1 D1 P M2 G1 R1 S" }, { "id": 38, "name": "ஜலார்ணவம் (Jalarnavam)", "aroh": "S R1 G1 M2 P D1 N2 S'", "avar": "S' N2 D1 P M2 G1 R1 S" }, { "id": 39, "name": "ஜாலவராளி (Jhalavarali)", "aroh": "S R1 G1 M2 P D1 N3 S'", "avar": "S' N3 D1 P M2 G1 R1 S" }, { "id": 40, "name": "நவனீதம் (Navaneetam)", "aroh": "S R1 G1 M2 P D2 N2 S'", "avar": "S' N2 D2 P M2 G1 R1 S" }, { "id": 41, "name": "பாவனி (Pavani)", "aroh": "S R1 G1 M2 P D2 N3 S'", "avar": "S' N3 D2 P M2 G1 R1 S" }, { "id": 42, "name": "ரகுப்பிரியா (Raghupriya)", "aroh": "S R1 G1 M2 P D3 N3 S'", "avar": "S' N3 D3 P M2 G1 R1 S" }] }, { "num": 8, "name": "8. வஸு சக்கரம் (Vasu Chakra: 43-48)", "desc": "சுத்த ரிஷபம் (R1), சாதாரண காந்தாரம் (G2), பிரதி மத்யமம் (M2)", "ragas": [{ "id": 43, "name": "கவாம்போதி (Gavambhodhi)", "aroh": "S R1 G2 M2 P D1 N1 S'", "avar": "S' N1 D1 P M2 G2 R1 S" }, { "id": 44, "name": "பவப்பிரியா (Bhavapriya)", "aroh": "S R1 G2 M2 P D1 N2 S'", "avar": "S' N2 D1 P M2 G2 R1 S" }, { "id": 45, "name": "சுபபந்துவராளி (Shubhapantuvarali)", "aroh": "S R1 G2 M2 P D1 N3 S'", "avar": "S' N3 D1 P M2 G2 R1 S" }, { "id": 46, "name": "ஷட்விதமார்கிணி (Shadvidhamargini)", "aroh": "S R1 G2 M2 P D2 N2 S'", "avar": "S' N2 D2 P M2 G2 R1 S" }, { "id": 47, "name": "சுவர்ணாங்கி (Suvarnangi)", "aroh": "S R1 G2 M2 P D2 N3 S'", "avar": "S' N3 D2 P M2 G2 R1 S" }, { "id": 48, "name": "திவ்யமணி (Divyamani)", "aroh": "S R1 G2 M2 P D3 N3 S'", "avar": "S' N3 D3 P M2 G2 R1 S" }] }, { "num": 9, "name": "9. பிரம்ம சக்கரம் (Brahma Chakra: 49-54)", "desc": "சுத்த ரிஷபம் (R1), அந்தர காந்தாரம் (G3), பிரதி மத்யமம் (M2)", "ragas": [{ "id": 49, "name": "தவளாம்பரி (Dhavalambari)", "aroh": "S R1 G3 M2 P D1 N1 S'", "avar": "S' N1 D1 P M2 G3 R1 S" }, { "id": 50, "name": "நாமநாராயணி (Namanarayani)", "aroh": "S R1 G3 M2 P D1 N2 S'", "avar": "S' N2 D1 P M2 G3 R1 S" }, { "id": 51, "name": "காமவர்த்தினி / பந்துவராளி (Kamavardhini)", "aroh": "S R1 G3 M2 P D1 N3 S'", "avar": "S' N3 D1 P M2 G3 R1 S" }, { "id": 52, "name": "ராமப்பிரியா (Ramapriya)", "aroh": "S R1 G3 M2 P D2 N2 S'", "avar": "S' N2 D2 P M2 G3 R1 S" }, { "id": 53, "name": "கமனச்ரம (Gamanashrama)", "aroh": "S R1 G3 M2 P D2 N3 S'", "avar": "S' N3 D2 P M2 G3 R1 S" }, { "id": 54, "name": "விஸ்வம்பரி (Vishwambhari)", "aroh": "S R1 G3 M2 P D3 N3 S'", "avar": "S' N3 D3 P M2 G3 R1 S" }] }, { "num": 10, "name": "10. திசி சக்கரம் (Disi Chakra: 55-60)", "desc": "சதுஸ்ருதி ரிஷபம் (R2), சாதாரண காந்தாரம் (G2), பிரதி மத்யமம் (M2)", "ragas": [{ "id": 55, "name": "சியாமளாங்கி (Syamalangi)", "aroh": "S R2 G2 M2 P D1 N1 S'", "avar": "S' N1 D1 P M2 G2 R2 S" }, { "id": 56, "name": "சண்முகப்பிரியா (Shanmukhapriya)", "aroh": "S R2 G2 M2 P D1 N2 S'", "avar": "S' N2 D1 P M2 G2 R2 S" }, { "id": 57, "name": "சிம்ஹேந்திரமத்யமம் (Simhendramadhyamam)", "aroh": "S R2 G2 M2 P D1 N3 S'", "avar": "S' N3 D1 P M2 G2 R2 S" }, { "id": 58, "name": "ஹேமவதி (Hemavati)", "aroh": "S R2 G2 M2 P D2 N2 S'", "avar": "S' N2 D2 P M2 G2 R2 S" }, { "id": 59, "name": "தர்மவதி (Dharmavati)", "aroh": "S R2 G2 M2 P D2 N3 S'", "avar": "S' N3 D2 P M2 G2 R2 S" }, { "id": 60, "name": "நீதிமதி (Neetimati)", "aroh": "S R2 G2 M2 P D3 N3 S'", "avar": "S' N3 D3 P M2 G2 R2 S" }] }, { "num": 11, "name": "11. ருத்ர சக்கரம் (Rudra Chakra: 61-66)", "desc": "சதுஸ்ருதி ரிஷபம் (R2), அந்தர காந்தாரம் (G3), பிரதி மத்யமம் (M2)", "ragas": [{ "id": 61, "name": "காந்தாமணி (Kantamani)", "aroh": "S R2 G3 M2 P D1 N1 S'", "avar": "S' N1 D1 P M2 G3 R2 S" }, { "id": 62, "name": "ரிஷபப்பிரியா (Rishabhapriya)", "aroh": "S R2 G3 M2 P D1 N2 S'", "avar": "S' N2 D1 P M2 G3 R2 S" }, { "id": 63, "name": "லதாங்கி (Latangi)", "aroh": "S R2 G3 M2 P D1 N3 S'", "avar": "S' N3 D1 P M2 G3 R2 S" }, { "id": 64, "name": "வாசஸ்பதி (Vachaspati)", "aroh": "S R2 G3 M2 P D2 N2 S'", "avar": "S' N2 D2 P M2 G3 R2 S" }, { "id": 65, "name": "மேசகல்யாணி (Mechakalyani)", "aroh": "S R2 G3 M2 P D2 N3 S'", "avar": "S' N3 D2 P M2 G3 R2 S" }, { "id": 66, "name": "சித்ராம்பரி (Chitrambari)", "aroh": "S R2 G3 M2 P D3 N3 S'", "avar": "S' N3 D3 P M2 G3 R2 S" }] }, { "num": 12, "name": "12. ஆதித்ய சக்கரம் (Aditya Chakra: 67-72)", "desc": "ஷட்ச்ருதி ரிஷபம் (R3), அந்தர காந்தாரம் (G3), பிரதி மத்யமம் (M2)", "ragas": [{ "id": 67, "name": "சுசரித்ரா (Sucharitra)", "aroh": "S R3 G3 M2 P D1 N1 S'", "avar": "S' N1 D1 P M2 G3 R3 S" }, { "id": 68, "name": "ஜோதிஸ்வரூபிணி (Jyotisvarupini)", "aroh": "S R3 G3 M2 P D1 N2 S'", "avar": "S' N2 D1 P M2 G3 R3 S" }, { "id": 69, "name": "தாதுவர்த்தனி (Dhatuvardhani)", "aroh": "S R3 G3 M2 P D1 N3 S'", "avar": "S' N3 D1 P M2 G3 R3 S" }, { "id": 70, "name": "நாசிகாபூஷணி (Nasikabhushani)", "aroh": "S R3 G3 M2 P D2 N2 S'", "avar": "S' N2 D2 P M2 G3 R3 S" }, { "id": 71, "name": "கோசலம் (Kosalam)", "aroh": "S R3 G3 M2 P D2 N3 S'", "avar": "S' N3 D2 P M2 G3 R3 S" }, { "id": 72, "name": "ரசிகப்பிரியா (Rasikapriya)", "aroh": "S R3 G3 M2 P D3 N3 S'", "avar": "S' N3 D3 P M2 G3 R3 S" }] }];
         const swarasthanas16 = [{ "code": "S", "swara": "ஸ (S)", "name": "ஷட்ஜம் (Shadjam)", "western": "C (Root / சுருதி)", "semi": 0, "col": "#ef4444" }, { "code": "R1", "swara": "ரி₁ (R1)", "name": "சுத்த ரிஷபம் (Shuddha Rishabham)", "western": "C# (Minor 2nd)", "semi": 1, "col": "#f97316" }, { "code": "R2", "swara": "ரி₂ (R2)", "name": "சதுஸ்ருதி ரிஷபம் (Chatusruti Rishabham)", "western": "D (Major 2nd)", "semi": 2, "col": "#f59e0b" }, { "code": "G1", "swara": "க₁ (G1)", "name": "சுத்த காந்தாரம் (Shuddha Gandharam)", "western": "D (Major 2nd - விவாதி)", "semi": 2, "col": "#eab308" }, { "code": "G2", "swara": "க₂ (G2)", "name": "சாதாரண காந்தாரம் (Sadharana Gandharam)", "western": "D# (Minor 3rd)", "semi": 3, "col": "#84cc16" }, { "code": "R3", "swara": "ரி₃ (R3)", "name": "ஷட்ச்ருதி ரிஷபம் (Shatsruti Rishabham)", "western": "D# (Minor 3rd - விவாதி)", "semi": 3, "col": "#22c55e" }, { "code": "G3", "swara": "க₃ (G3)", "name": "அந்தர காந்தாரம் (Antara Gandharam)", "western": "E (Major 3rd)", "semi": 4, "col": "#10b981" }, { "code": "M1", "swara": "ம₁ (M1)", "name": "சுத்த மத்யமம் (Shuddha Madhyamam)", "western": "F (Perfect 4th)", "semi": 5, "col": "#06b6d4" }, { "code": "M2", "swara": "ம₂ (M2)", "name": "பிரதி மத்யமம் (Prati Madhyamam / தீவ்ர ம)", "western": "F# (Tritone / Augmented 4th)", "semi": 6, "col": "#3b82f6" }, { "code": "P", "swara": "ப (P)", "name": "பஞ்சமம் (Panchamam)", "western": "G (Perfect 5th)", "semi": 7, "col": "#6366f1" }, { "code": "D1", "swara": "த₁ (D1)", "name": "சுத்த தைவதம் (Shuddha Dhaivatam)", "western": "G# (Minor 6th)", "semi": 8, "col": "#8b5cf6" }, { "code": "D2", "swara": "த₂ (D2)", "name": "சதுஸ்ருதி தைவதம் (Chatusruti Dhaivatam)", "western": "A (Major 6th)", "semi": 9, "col": "#a855f7" }, { "code": "N1", "swara": "நி₁ (N1)", "name": "சுத்த நிஷாதம் (Shuddha Nishadham)", "western": "A (Major 6th - விவாதி)", "semi": 9, "col": "#c084fc" }, { "code": "N2", "swara": "நி₂ (N2)", "name": "கைசிகி நிஷாதம் (Kaishiki Nishadham)", "western": "A# (Minor 7th)", "semi": 10, "col": "#ec4899" }, { "code": "D3", "swara": "த₃ (D3)", "name": "ஷட்ச்ருதி தைவதம் (Shatsruti Dhaivatam)", "western": "A# (Minor 7th - விவாதி)", "semi": 10, "col": "#f43f5e" }, { "code": "N3", "swara": "நி₃ (N3)", "name": "காகலி நிஷாதம் (Kakali Nishadham)", "western": "B (Major 7th)", "semi": 11, "col": "#e11d48" }];
         const gamakas10 = [{ "id": "kampitam", "name": "1. கம்பிதம் (Kampitam)", "desc": "மெல்லிய அலைவு (Vibrato). விசைப்பலகையில் பிட்ச் பெண்ட் சக்கரத்தை (Pitch Bend) லேசாக முன்னும் பின்னும் அசைக்கும் முறை.", "demo": ["S", "R1", "G3", "M1", "P"] }, { "id": "sphuritam", "name": "2. ஸ்புரிதம் (Sphuritam)", "desc": "இரட்டை ஸ்வரத்தில் இரண்டாவது ஸ்வரத்தை அழுத்தி நசுக்கி மீட்டல் (எ.கா: SS, RR - ஜண்டை வரிசை நுட்பம்).", "demo": ["S", "S", "R1", "R1", "G3", "G3", "M1", "M1"] }, { "id": "pratyahatam", "name": "3. பிரத்யாஹதம் (Pratyahatam)", "desc": "இறங்குவரிசையில் முந்தைய மேல் ஸ்வரத்தைத் தொட்டு இறங்கும் நசுக்கல் நுட்பம் (S' S' N N D D).", "demo": ["S5", "N3", "N3", "D1", "D1", "P"] }, { "id": "nokku", "name": "4. நோக்கு (Nokku)", "desc": "மேல் ஸ்வரத்திலிருந்து தேவையான ஸ்வரத்திற்கு சட்டென கீழிறங்கி அழுத்தும் கட் நுட்பம் (Downward accent tap).", "demo": ["M1", "G3", "R1", "S"] }, { "id": "jaaru", "name": "5. ஜாரு (Jaaru - Glissando)", "desc": "ஒரு கட்டையிலிருந்து மற்றொரு கட்டைக்கு விரலை வழுக்கிச் செல்லும் ஸ்லைடு நுட்பம் (Ullasa & Dhaala Jaaru).", "demo": ["P", "D1", "N3", "S5"] }, { "id": "odukkal", "name": "6. ஒடுக்கல் (Odukkal)", "desc": "இரு ஸ்வரங்களுக்கு இடைப்பட்ட மைக்ரோடோனல் சுருதியில் விரலை நிறுத்தி மீட்டுதல்.", "demo": ["R1", "G3", "R1", "S"] }, { "id": "karvai", "name": "7. கார்வை (Karvai - Sustain Hold)", "desc": "ஸ்வரத்தை அடுத்த ஆவர்த்தனம் வரை தூய்மையாக நீடித்து ஒலிக்கும் கம்பீர தவம்.", "demo": ["P", "P", "P", "S5"] }, { "id": "khandippu", "name": "8. கண்டிப்பு (Khandippu - Staccato Accent)", "desc": "மின்னல் போல தொட்டு எடுக்கும் துள்ளலான ஸ்டக்கட்டோ மீட்டல்.", "demo": ["S", "R1", "G3", "M1"] }, { "id": "andolitam", "name": "9. அந்தோளிதம் (Andolitam - Swing)", "desc": "ஊஞ்சல் போல மேலும் கீழுமாக ஆடும் ஸ்வர அலைவு (எ.கா: P M P M P).", "demo": ["P", "M1", "P", "M1", "P"] }, { "id": "tribhinna", "name": "10. திரிபின்னம் (Tribhinna)", "desc": "மூன்று ஸ்தாயிகளில் ஒரே நேரத்தில் ஒலிக்கும் பல குரல் ஹார்மனி (S + P + S').", "demo": ["S", "P", "S5"] }];
         const janyaRagas30 = [{ "name": "மோகனம் (Mohanam)", "janaka": "28. ஹரிகாம்போஜி", "type": "ஔடவ - ஔடவ (Audava-Audava)", "aroh": "S R2 G3 P D2 S'", "avar": "S' D2 P G3 R2 S", "desc": "மங்களகரமான அமைதியான ராகம். 'நின்னுகோரி' வர்ணம், 'வர வீணா' கீதம்." }, { "name": "ஹம்சத்வனி (Hamsadhwani)", "janaka": "29. சங்கராபரணம்", "type": "ஔடவ - ஔடவ (Audava-Audava)", "aroh": "S R2 G3 P N3 S'", "avar": "S' N3 P G3 R2 S", "desc": "மங்களகரமான ஆரம்ப ராகம். 'வாதாபி கணபதிம்', 'ஜலஜாக்ஷா' வர்ணம்." }, { "name": "ஹிந்தோளம் (Hindolam)", "janaka": "20. நடபைரவி", "type": "ஔடவ - ஔடவ (Audava-Audava)", "aroh": "S G2 M1 D1 N2 S'", "avar": "S' N2 D1 M1 G2 S", "desc": "பக்தி & இனிமையான இரவு ராகம். 'சாமஜ வர கமன'." }, { "name": "மத்தியமாவதி (Madhyamavathi)", "janaka": "22. கரகரப்பிரியா", "type": "ஔடவ - ஔடவ (Audava-Audava)", "aroh": "S R2 M1 P N2 S'", "avar": "S' N2 P M1 R2 S", "desc": "மங்கள ராகம் (கச்சேரி முடிவு). 'பாக்யாத லக்ஷ்மி பாரம்மா'." }, { "name": "சுத்த சாவேரி (Suddha Saveri)", "janaka": "29. சங்கராபரணம்", "type": "ஔடவ - ஔடவ (Audava-Audava)", "aroh": "S R2 M1 P D2 S'", "avar": "S' D2 P M1 R2 S", "desc": "வீரமும் பக்தியும் கலந்த ராகம். 'தாரிணி தெலுசுகொண்டி'." }, { "name": "பிலஹரி (Bilahari)", "janaka": "29. சங்கராபரணம்", "type": "ஔடவ - சம்பூர்ணம் (Audava-Sampurna)", "aroh": "S R2 G3 P D2 S'", "avar": "S' N3 D2 P M1 G3 R2 S", "desc": "காலை நேர உற்சாக ராகம். 'துரசுகா க்ருப ஜூசி'." }, { "name": "பௌளி (Bowli)", "janaka": "15. மாயாமாளவகௌளை", "type": "ஔடவ - ஷாடவ (Audava-Shadava)", "aroh": "S R1 G3 P D1 S'", "avar": "S' N3 D1 P G3 R1 S", "desc": "விடியற்காலை சுப்ரபாத ராகம். 'பிரம்மம் ஒக்கடே'." }, { "name": "ரேவதி (Revati)", "janaka": "14. வகுளாபரணம்", "type": "ஔடவ - ஔடவ (Audava-Audava)", "aroh": "S R1 M1 P N2 S'", "avar": "S' N2 P M1 R1 S", "desc": "சிவதாண்டவ பக்தி ராகம். 'போ சம்போ சிவ சம்போ'." }, { "name": "கானடா (Kanada)", "janaka": "22. கரகரப்பிரியா", "type": "வக்ர ராகம் (Vakra Raga)", "aroh": "S R2 G2 M1 D2 N2 S'", "avar": "S' N2 P M1 G2 M1 R2 S", "desc": "காதலும் தவிப்பும் பொங்கும் ராகம். 'அலைபாயுதே கண்ணா'." }, { "name": "காபி (Kapi)", "janaka": "22. கரகரப்பிரியா", "type": "பாஷாங்கம் (Bhashanga Raga)", "aroh": "S R2 M1 P N2 S'", "avar": "S' N2 D2 N2 P M1 G2 R2 S", "desc": "மனதை உருக்கும் ராகம். 'என்ன தவம் செய்தனை'." }, { "name": "மலஹரி (Malahari)", "janaka": "15. மாயாமாளவகௌளை", "type": "ஔடவ - ஷாடவ (Audava-Shadava)", "aroh": "S R1 M1 P D1 S'", "avar": "S' D1 P M1 G3 R1 S", "desc": "ஆரம்பப் பயிற்சிக் கீத ராகம். 'ஸ்ரீ கணநாத', 'குந்த கௌர'." }, { "name": "நளினகாந்தி (Nalinakanthi)", "janaka": "29. சங்கராபரணம்", "type": "வக்ர ராகம் (Vakra Raga)", "aroh": "S G3 R2 M1 P N3 S'", "avar": "S' N3 P M1 G3 R2 S", "desc": "துள்ளலான வேகம். 'மனவ்யால கிஞ்சரா'." }, { "name": "ஜெயந்தஸ்ரீ (Jayanthasri)", "janaka": "20. நடபைரவி", "type": "ஔடவ - ஷாடவ (Audava-Shadava)", "aroh": "S G2 M1 P D1 N2 S'", "avar": "S' N2 D1 M1 P M1 G2 S", "desc": "தியாகராஜரின் உருக்கமான ராகம். 'மருகேலரா ஓ ராகவா'." }, { "name": "ஹம்சநாதம் (Hamsanadam)", "janaka": "65. மேசகல்யாணி", "type": "ஔடவ - ஔடவ (Audava-Audava)", "aroh": "S R2 M2 P N3 S'", "avar": "S' N3 P M2 R2 S", "desc": "கம்பீரமான சரணாகதி ராகம். 'பண்டுரீதி கொலு'." }, { "name": "நாటకుறிஞ்சி (Natakurinji)", "janaka": "28. ஹரிகாம்போஜி", "type": "வக்ர ராகம் (Vakra Raga)", "aroh": "S R2 G3 M1 N2 D2 N2 P D2 N2 S'", "avar": "S' N2 D2 M1 G3 S", "desc": "கம்பீர வர்ண ராகம். 'சலமேல' வர்ணம்." }, { "name": "ஆபோகி (Abhogi)", "janaka": "22. கரகரப்பிரியா", "type": "ஔடவ - ஔடவ (Audava-Audava)", "aroh": "S R2 G2 M1 D2 S'", "avar": "S' D2 M1 G2 R2 S", "desc": "இனிமையான பாஞ்சால ராகம். 'எவரிபோதிசி' வர்ணம், 'சபாபதிக்கு'." }, { "name": "பேகட (Begada)", "janaka": "29. சங்கராபரணம்", "type": "வக்ர பாஷாங்கம் (Vakra Bhashanga)", "aroh": "S G3 R2 G3 M1 P D2 P S'", "avar": "S' N3 D2 P M1 G3 R2 S", "desc": "அரசவை கம்பீர ராகம். 'இந்த சல' வர்ணம்." }, { "name": "சஹானா (Sahana)", "janaka": "28. ஹரிகாம்போஜி", "type": "வக்ர ராகம் (Vakra Raga)", "aroh": "S R2 G3 M1 P M1 D2 N2 S'", "avar": "S' N2 S' D2 P M1 G3 M1 R2 G3 R2 S", "desc": "கருணை பொங்கும் ராகம். 'கருணிம்ப' வர்ணம்." }, { "name": "யமுனாகல்யாணி (Yamunakalyani)", "janaka": "65. மேசகல்யாணி", "type": "வக்ர பாஷாங்கம் (Vakra Bhashanga)", "aroh": "S R2 G3 P M2 P D2 S'", "avar": "S' D2 P M2 P G3 R2 S", "desc": "கிருஷ்ண பக்தி ராகம். 'கிருஷ்ணா நீ பேகனே பாரோ'." }, { "name": "கமாஸ் (Khamas)", "janaka": "28. ஹரிகாம்போஜி", "type": "ஷாடவ - சம்பூர்ணம் (Shadava-Sampurna)", "aroh": "S M1 G3 M1 P D2 N2 S'", "avar": "S' N2 D2 P M1 G3 R2 S", "desc": "ஜாவளி மற்றும் பக்தி ராகம். 'ப்ரோசேவாரெவருரா'." }, { "name": "சிந்துபைரவி (Sindhubhairavi)", "janaka": "8. ஹனுமத்தோடி", "type": "பாஷாங்கம் (Bhashanga Raga)", "aroh": "S R2 G2 M1 P D1 N2 S'", "avar": "S' N2 D1 P M1 G2 R1 S N2(.) S", "desc": "கச்சேரி இறுதி துக்கடா ராகம். 'பூமி மெச்சும் மெச்சும்'." }, { "name": "கதனகுதூஹலம் (Kathanakuthuhalam)", "janaka": "29. சங்கராபரணம்", "type": "வக்ர ராகம் (Vakra Raga)", "aroh": "S R2 M1 D2 N3 G3 P S'", "avar": "S' N3 D2 P M1 G3 R2 S", "desc": "பாட்டன் மனோகரன் இயற்றிய அதிவேக ராகம். 'ரகுவம்ச சுதா'." }, { "name": "ஸ்ரீ ராகம் (Sri Ragam)", "janaka": "22. கரகரப்பிரியா", "type": "ஔடவ - சம்பூர்ணம் (Audava-Sampurna)", "aroh": "S R2 M1 P N2 S'", "avar": "S' N2 P D2 N2 P M1 R2 G2 R2 S", "desc": "மங்களகரமான பஞ்சரத்ன ராகம். 'எந்தரோ மஹானுபாவுலு'." }, { "name": "நாட்டை (Nattai)", "janaka": "36. சலநாட்டை", "type": "ஔடவ - ஷாடவ (Audava-Shadava)", "aroh": "S R3 G3 M1 P D3 N3 S'", "avar": "S' N3 P M1 R3 S", "desc": "மங்கள ஆரம்ப பஞ்சரத்ன ராகம். 'ஜகதானந்த காரக', 'மகா கணபதிம்'." }, { "name": "ஆபேரி (Abheri)", "janaka": "22. கரகரப்பிரியா", "type": "ஔடவ - சம்பூர்ணம் (Audava-Sampurna)", "aroh": "S G2 M1 P N2 S'", "avar": "S' N2 D2 P M1 G2 R2 S", "desc": "உருக்கமான ராகம். 'நகுமோமு கனலேனி'." }, { "name": "சுபபந்துவராளி (Shubhapantuvarali)", "janaka": "45. சுபபந்துவராளி", "type": "சம்பூர்ண ராகம் (Sampurna)", "aroh": "S R1 G2 M2 P D1 N3 S'", "avar": "S' N3 D1 P M2 G2 R1 S", "desc": "பிரார்த்தனை & தவம் புரியும் ராகம். 'ஸ்ரீ சத்யநாராயணம்'." }, { "name": "ஆனந்தபைரவி (Anandabhairavi)", "janaka": "20. நடபைரவி", "type": "வக்ர பாஷாங்கம் (Vakra Bhashanga)", "aroh": "S G2 R2 G2 M1 P D2 P S'", "avar": "S' N2 D2 P M1 G2 R2 S", "desc": "மகிழ்ச்சி தரும் ராகம். 'மாரிவேரே கதி'." }, { "name": "ரீதிகௌளை (Reethigowla)", "janaka": "22. கரகரப்பிரியா", "type": "வக்ர ராகம் (Vakra Raga)", "aroh": "S G2 R2 G2 M1 N2 D2 M1 N2 N2 S'", "avar": "S' N2 D2 M1 G2 M1 P M1 G2 R2 S", "desc": "தேனினும் இனிய ராகம். 'ஜனனி நினுவினா'." }, { "name": "வசந்தா (Vasantha)", "janaka": "17. சூர்யகாந்தம்", "type": "ஔடவ - ஷாடவ (Audava-Shadava)", "aroh": "S M1 G3 M1 D2 N3 S'", "avar": "S' N3 D2 M1 G3 R1 S", "desc": "வசந்த கால மாலை நேர ராகம். 'சீதாம்ம மாயம்ம'." }, { "name": "சாருகேசி (Charukesi)", "janaka": "26. சாருகேசி", "type": "சம்பூர்ண ராகம் (Sampurna)", "aroh": "S R2 G3 M1 P D1 N2 S'", "avar": "S' N2 D1 P M1 G3 R2 S", "desc": "மேற்கத்திய மற்றும் கர்நாடக பால ராகம். 'ஆடமோடி கலதா'." }];
 
+        // 5 Core Sampurna Practice Ragas (Melakarta scales compatible with Sarali, Janta, Sthayi, Dhatu & Alankaram)
+        const PRACTICE_RAGAS = [
+            {
+                id: 'mayamalavagowla',
+                melaNum: 15,
+                name: 'மாயாமாளவகௌளை (Mayamalavagowla)',
+                swaras: { R: 'R1', G: 'G3', M: 'M1', D: 'D1', N: 'N3' },
+                scaleLabel: 'S R1 G3 M1 P D1 N3 Ṡ'
+            },
+            {
+                id: 'sankarabharanam',
+                melaNum: 29,
+                name: 'தீரசங்கராபரணம் (Sankarabharanam)',
+                swaras: { R: 'R2', G: 'G3', M: 'M1', D: 'D2', N: 'N3' },
+                scaleLabel: 'S R2 G3 M1 P D2 N3 Ṡ'
+            },
+            {
+                id: 'kalyani',
+                melaNum: 65,
+                name: 'மேசகல்யாணி / கல்யாணி (Kalyani)',
+                swaras: { R: 'R2', G: 'G3', M: 'M2', D: 'D2', N: 'N3' },
+                scaleLabel: 'S R2 G3 M2 P D2 N3 Ṡ'
+            },
+            {
+                id: 'natabhairavi',
+                melaNum: 20,
+                name: 'நடபைரவி (Natabhairavi)',
+                swaras: { R: 'R2', G: 'G2', M: 'M1', D: 'D1', N: 'N2' },
+                scaleLabel: 'S R2 G2 M1 P D1 N2 Ṡ'
+            },
+            {
+                id: 'kharaharapriya',
+                melaNum: 22,
+                name: 'கரகரப்பிரியா (Kharaharapriya)',
+                swaras: { R: 'R2', G: 'G2', M: 'M1', D: 'D2', N: 'N2' },
+                scaleLabel: 'S R2 G2 M1 P D2 N2 Ṡ'
+            }
+        ];
+        const PRACTICE_RAGA_CATS = new Set(['sarali', 'janta', 'sthayi', 'dhatu', 'alankaram']);
+
         // App State
         let currentView = 'studio';
         let currentLessonKey = 's1';
+        let currentPracticeRagaId = 'mayamalavagowla';
         let ribbonAlignment = 'split';
         let currentStepIndex = 0;
         let isPlaying = false;
@@ -3959,6 +4309,15 @@
         let currentVoice = 'harmonium';
         let masterVolume = 0.75;
         let isZoomMode = false;
+        let isRagaHighlightOn = true;
+        let isGuidedPracticeOn = false;
+        let practiceCorrectCount = 0;
+        let practiceWrongCount = 0;
+        let practiceStreakCount = 0;
+        const SWARA_SEMI_MAP = {
+            'S': 0, 'R1': 1, 'R2': 2, 'G1': 2, 'G2': 3, 'R3': 3, 'G3': 4,
+            'M1': 5, 'M2': 6, 'P': 7, 'D1': 8, 'D2': 9, 'N1': 9, 'N2': 10, 'D3': 10, 'N3': 11
+        };
         let lastManualJantaiMidi = null;
         let manualJantaiTapCount = 0;
 
@@ -4316,6 +4675,7 @@
                 }
             }
             renderJantaiKeyFingerings();
+            updateRagaKeyHighlights();
         }
 
         function renderJantaiKeyFingerings() {
@@ -4388,6 +4748,7 @@
             const swaraInfo = swarasthanas16.find(s => s.semi === relSemi) || swarasthanas16[0];
             playMidiNote(midi, 0.5, swaraInfo.code);
             highlightKeyVisual(midi, true);
+            handleGuidedPracticeInput(midi);
             if (event.type === 'pointerdown' && currentLessonKey.startsWith('j')) {
                 const key = document.getElementById(`key_midi_${midi}`);
                 if (key?.dataset.jantaiPairs) {
@@ -5179,6 +5540,76 @@
             }
         }
 
+        function isPracticeRagaLesson(lesson) {
+            return !!(lesson && PRACTICE_RAGA_CATS.has(lesson.cat));
+        }
+
+        function getActivePracticeRaga() {
+            return PRACTICE_RAGAS.find(r => r.id === currentPracticeRagaId) || PRACTICE_RAGAS[0];
+        }
+
+        function getEffectiveLessonRaga(lesson) {
+            if (!lesson) return getActivePracticeRaga().name;
+            return isPracticeRagaLesson(lesson) ? getActivePracticeRaga().name : lesson.raga;
+        }
+
+        function getEffectiveLessonDesc(lesson) {
+            if (!lesson || !lesson.desc) return '';
+            if (!isPracticeRagaLesson(lesson) || currentPracticeRagaId === 'mayamalavagowla') {
+                return lesson.desc;
+            }
+            const raga = getActivePracticeRaga();
+            return lesson.desc.replace(/மாயாமாளவகௌளை|மாயாமாளவகௌள/g, raga.name) + ` • [${raga.scaleLabel}]`;
+        }
+
+        function remapPracticeSwaraToken(token, lesson) {
+            if (!token || !isPracticeRagaLesson(lesson) || currentPracticeRagaId === 'mayamalavagowla') {
+                return token;
+            }
+            const swaras = getActivePracticeRaga().swaras;
+            return token.replace(/^(\(?)(R1|G3|M1|D1|N3)/, (_, pre, sw) => pre + swaras[sw[0]]);
+        }
+
+        function syncPracticeRagaSelectorUI(lesson) {
+            const sel = document.getElementById('practiceRagaSelector');
+            if (!sel) return;
+
+            const existingFixed = sel.querySelector('option[value="__fixed__"]');
+            if (isPracticeRagaLesson(lesson)) {
+                if (existingFixed) existingFixed.remove();
+                sel.disabled = false;
+                sel.value = currentPracticeRagaId;
+                const raga = getActivePracticeRaga();
+                sel.title = `தேர்ந்தெடுக்கப்பட்ட ராகம்: ${raga.name} (${raga.scaleLabel})`;
+            } else {
+                const fixedLabel = `🎵 பாடல் ராகம்: ${lesson ? lesson.raga : 'Fixed'}`;
+                if (!existingFixed) {
+                    const opt = document.createElement('option');
+                    opt.value = '__fixed__';
+                    opt.textContent = fixedLabel;
+                    sel.appendChild(opt);
+                } else {
+                    existingFixed.textContent = fixedLabel;
+                }
+                sel.value = '__fixed__';
+                sel.disabled = true;
+                sel.title = 'கீதம் / வர்ணம் / கிருதி / கமகப் பாடல்கள் அவற்றின் சொந்த ராகத்திலேயே இருக்கும்.';
+            }
+        }
+
+        function onPracticeRagaChange(ragaId) {
+            if (!PRACTICE_RAGAS.some(r => r.id === ragaId)) return;
+            currentPracticeRagaId = ragaId;
+            const lesson = allLessons[currentLessonKey];
+            syncPracticeRagaSelectorUI(lesson);
+            buildFlatSequence();
+            renderTimelineRibbon();
+            updateStepDisplay(false);
+            updateRagaKeyHighlights();
+            const repSel = document.getElementById('sthayiRepertoireSelector');
+            onSthayiRepertoireSelect(repSel ? repSel.value : 's1');
+        }
+
         function onLessonSelect(lessonKey) {
             const lesson = allLessons[lessonKey];
             if (!lesson) return;
@@ -5195,10 +5626,16 @@
             currentStepIndex = 0;
             lastManualJantaiMidi = null;
             manualJantaiTapCount = 0;
+            practiceCorrectCount = 0;
+            practiceWrongCount = 0;
+            practiceStreakCount = 0;
+            document.querySelectorAll('.swara-node.step-correct').forEach(n => n.classList.remove('step-correct'));
+            syncPracticeRagaSelectorUI(lesson);
             updateKaalamButtonLabels();
             buildFlatSequence();
             renderTimelineRibbon();
-            updateStepDisplay(false); // selecting a lesson only shows it; sound starts with Play
+            updateStepDisplay(false);
+            updateRagaKeyHighlights(); // selecting a lesson only shows it; sound starts with Play
             setTimeout(() => centerMiddleC(true), 120);
         }
 
@@ -5240,7 +5677,8 @@
                 const sahityas = line.sahityam ? line.sahityam.flat() : [];
 
                 line.measures.forEach((meas, measIdx) => {
-                    meas.forEach((token) => {
+                    meas.forEach((rawToken) => {
+                        const token = remapPracticeSwaraToken(rawToken, lesson);
                         const parsed = parseCarnaticSwaraToken(token, baseSaMidi);
                         const item = {
                             token: token,
@@ -5286,6 +5724,144 @@
                 }
             });
             renderJantaiKeyFingerings();
+            updateRagaKeyHighlights();
+        }
+
+        function getActiveLessonScaleSemis() {
+            const lesson = allLessons[currentLessonKey];
+            if (isPracticeRagaLesson(lesson)) {
+                const s = getActivePracticeRaga().swaras;
+                return new Set([0, SWARA_SEMI_MAP[s.R], SWARA_SEMI_MAP[s.G], SWARA_SEMI_MAP[s.M], 7, SWARA_SEMI_MAP[s.D], SWARA_SEMI_MAP[s.N]]);
+            }
+            const rootMidi = 60 + currentKattai;
+            const semis = new Set();
+            flatSequence.forEach(item => {
+                if (!item.isRest && item.midi !== null) {
+                    semis.add(((item.midi - rootMidi) % 12 + 12) % 12);
+                }
+            });
+            return semis.size > 0 ? semis : new Set([0, 1, 4, 5, 7, 8, 11]);
+        }
+
+        function updateRagaKeyHighlights() {
+            const keys = document.querySelectorAll('#pianoBed .key-white, #pianoBed .key-black');
+            if (!keys.length) return;
+            const scaleSemis = isRagaHighlightOn ? getActiveLessonScaleSemis() : null;
+            const rootMidi = 60 + currentKattai;
+            const octClasses = ['raga-oct-2', 'raga-oct-3', 'raga-oct-4', 'raga-oct-5', 'raga-oct-6'];
+            keys.forEach(key => {
+                key.classList.remove('in-raga-scale', 'out-raga-scale', ...octClasses);
+                if (!isRagaHighlightOn || !scaleSemis) return;
+                const semi = Number(key.dataset.semi);
+                if (scaleSemis.has(semi)) {
+                    const midi = Number(key.dataset.midi);
+                    const sthayiOct = Math.max(2, Math.min(6, Math.floor((midi - rootMidi) / 12) + 4));
+                    key.classList.add('in-raga-scale', `raga-oct-${sthayiOct}`);
+                } else {
+                    key.classList.add('out-raga-scale');
+                }
+            });
+        }
+
+        function toggleRagaKeyHighlight() {
+            isRagaHighlightOn = !isRagaHighlightOn;
+            const btn = document.getElementById('btnRagaKeys');
+            if (btn) btn.classList.toggle('active', isRagaHighlightOn);
+            updateRagaKeyHighlights();
+        }
+
+        function toggleGuidedPractice() {
+            isGuidedPracticeOn = !isGuidedPracticeOn;
+            const btn = document.getElementById('btnGuidedPractice');
+            const hud = document.getElementById('practiceHud');
+            if (btn) btn.classList.toggle('guided-active', isGuidedPracticeOn);
+            if (hud) hud.style.display = isGuidedPracticeOn ? 'flex' : 'none';
+
+            if (isGuidedPracticeOn) {
+                pausePlayback();
+                practiceCorrectCount = 0;
+                practiceWrongCount = 0;
+                practiceStreakCount = 0;
+                document.querySelectorAll('.swara-node.step-correct').forEach(n => n.classList.remove('step-correct'));
+                if (flatSequence[currentStepIndex]?.isRest) {
+                    const nextPlayable = flatSequence.findIndex((it, idx) => idx > currentStepIndex && !it.isRest);
+                    currentStepIndex = nextPlayable >= 0 ? nextPlayable : 0;
+                }
+                updateStepDisplay(false);
+            } else {
+                document.querySelectorAll('.key-white.practice-target, .key-black.practice-target').forEach(k => k.classList.remove('practice-target'));
+                document.querySelectorAll('.swara-node.step-correct').forEach(n => n.classList.remove('step-correct'));
+            }
+        }
+
+        function refreshGuidedPracticeUI(statusMessage = '') {
+            document.querySelectorAll('.key-white.practice-target, .key-black.practice-target').forEach(k => k.classList.remove('practice-target'));
+            if (!isGuidedPracticeOn || !flatSequence.length) return;
+
+            const cur = flatSequence[currentStepIndex];
+            if (!cur || cur.midi === null) return;
+
+            const targetKey = document.getElementById(`key_midi_${cur.midi}`);
+            if (targetKey) {
+                targetKey.classList.add('practice-target');
+                scrollKeyIntoViewIfNeeded(cur.midi);
+            }
+
+            const swaraEl = document.getElementById('practiceTargetSwara');
+            const hintEl = document.getElementById('practiceTargetHint');
+            const cEl = document.getElementById('practiceScoreCorrect');
+            const sEl = document.getElementById('practiceScoreStreak');
+            const wEl = document.getElementById('practiceScoreWrong');
+
+            if (swaraEl) swaraEl.textContent = `${cur.swaraTa} (${cur.westNote})`;
+            if (hintEl) {
+                if (statusMessage) {
+                    hintEl.textContent = statusMessage;
+                } else {
+                    const pcKey = getComputerKeyHint(cur.midi);
+                    const fingerShort = cur.finger.split(' ')[0];
+                    hintEl.textContent = pcKey
+                        ? `கணினி விசை: [ ${pcKey} ] • விரல் ${fingerShort}`
+                        : `மஞ்சள் கட்டையை அழுத்துங்கள் • விரல் ${fingerShort}`;
+                }
+            }
+            if (cEl) cEl.textContent = practiceCorrectCount;
+            if (sEl) sEl.textContent = practiceStreakCount;
+            if (wEl) wEl.textContent = practiceWrongCount;
+        }
+
+        function handleGuidedPracticeInput(pressedMidi) {
+            if (!isGuidedPracticeOn || !flatSequence.length) return;
+            const cur = flatSequence[currentStepIndex];
+            if (!cur || cur.midi === null) return;
+
+            if (pressedMidi === cur.midi) {
+                practiceCorrectCount++;
+                practiceStreakCount++;
+                const curNode = document.getElementById(`ribbon_node_${currentStepIndex}`);
+                if (curNode) curNode.classList.add('step-correct');
+
+                let nextIdx = currentStepIndex + 1;
+                while (nextIdx < flatSequence.length && flatSequence[nextIdx].isRest) {
+                    const restNode = document.getElementById(`ribbon_node_${nextIdx}`);
+                    if (restNode) restNode.classList.add('step-correct');
+                    nextIdx++;
+                }
+
+                let msg = '';
+                if (nextIdx >= flatSequence.length) {
+                    nextIdx = 0;
+                    document.querySelectorAll('.swara-node.step-correct').forEach(n => n.classList.remove('step-correct'));
+                    msg = isLooping ? '🎉 ஒரு சுற்று முடிந்தது! மீண்டும் தொடங்குங்கள்' : '🏆 பாடம் நிறைவு! மீண்டும் தொடங்குங்கள்';
+                }
+                currentStepIndex = nextIdx;
+                updateStepDisplay(false);
+                if (msg) refreshGuidedPracticeUI(msg);
+            } else {
+                practiceWrongCount++;
+                practiceStreakCount = 0;
+                refreshGuidedPracticeUI(`❌ தவறான கட்டை — மஞ்சள் ${cur.westNote} கட்டையை அழுத்துங்கள்`);
+            }
         }
 
         // Universal Swara Token Parser with Fingering
@@ -5658,7 +6234,7 @@
                 'ati_tara': 'அதி தார ஸ்தாயி (C6 • இரட்டை மேல் புள்ளி)'
             };
             document.getElementById('curSthayi').textContent = sthayiNames[(held || cur).sthayi] || 'மத்யம ஸ்தாயி';
-            document.getElementById('curRagaName').textContent = lesson.raga;
+            document.getElementById('curRagaName').textContent = getEffectiveLessonRaga(lesson);
             document.getElementById('curFingerGuide').textContent = held ? `${held.finger} • விடாமல் பிடி` : cur.finger;
 
             document.getElementById('talaDisplay').textContent = lesson.tala;
@@ -5686,6 +6262,7 @@
                 const holdKey = document.getElementById(`key_midi_${soundMidi}`);
                 if (holdKey && cur.holdTotal) holdKey.dataset.hold = `${cur.holdPos}/${cur.holdTotal}`;
             }
+            refreshGuidedPracticeUI();
 
             if (playSound) {
                 initAudio();
@@ -5745,6 +6322,7 @@
         }
 
         function startPlayback() {
+            if (isGuidedPracticeOn) toggleGuidedPractice();
             isPlaying = true;
             document.getElementById('btnPlayPause').classList.add('playing');
             document.getElementById('playIcon').textContent = '⏸️';
@@ -6202,7 +6780,8 @@
         // Audition Sthayi Scale Live on Web Audio & 61-Key Synth
         function auditionSthayiScale(octaveNum) {
             initAudio();
-            const tokens = ['S', 'R1', 'G3', 'M1', 'P', 'D1', 'N3', 'S5'];
+            const r = getActivePracticeRaga().swaras;
+            const tokens = ['S', r.R, r.G, r.M, 'P', r.D, r.N, 'S5'];
             const octaveOffset = (octaveNum - 4);
             const baseMidi = 60 + currentKattai + (octaveOffset * 12);
 
@@ -6239,12 +6818,17 @@
             const card = document.getElementById('sthayiSongAnalysisCard');
             if (!lesson || !card) return;
 
+            const baseMidi = 60 + currentKattai;
+            const noteLabel = (tok) => parseCarnaticSwaraToken(remapPracticeSwaraToken(tok, lesson), baseMidi).westNote;
+            const effectiveRaga = getEffectiveLessonRaga(lesson);
+            const effectiveDesc = getEffectiveLessonDesc(lesson);
+
             let sthayiSummary = 'மத்யம ஸ்தாயி மட்டுமே';
-            if (lessonKey === 'd6') sthayiSummary = 'மத்யம ஸ்தாயியிலிருந்து தார ஸ்தாயி ரிஷபம் (Ṙ - C#5) வரை ஏறும் சஞ்சாரம்.';
-            else if (lessonKey === 'd7') sthayiSummary = 'தார ஸ்தாயி காந்தாரம் (Ġ - E5) வரை விரல்களை நீட்டும் உயர்ந்த சஞ்சாரம்.';
-            else if (lessonKey === 'd8') sthayiSummary = 'தார ஸ்தாயி சுத்த மத்யமம் (Ṁ - F5) தொடும் தீவிர சஞ்சாரம்.';
-            else if (lessonKey === 'd9') sthayiSummary = 'உச்ச தார பஞ்சமம் (Ṗ - G5) வரை எட்டும் விசைப்பலகை உச்ச சாதனைப் பயிற்சி.';
-            else if (lessonKey === 'd10') sthayiSummary = 'கீழ் மந்திர ஸ்தாயி பஞ்சமம் (.P - G3) வரை இறங்கி ஏறும் ஆழ்ந்த மார்புக் குரல் பயிற்சி.';
+            if (lessonKey === 'd6') sthayiSummary = `மத்யம ஸ்தாயியிலிருந்து தார ஸ்தாயி ரிஷபம் (Ṙ - ${noteLabel('R1_tara')}) வரை ஏறும் சஞ்சாரம்.`;
+            else if (lessonKey === 'd7') sthayiSummary = `தார ஸ்தாயி காந்தாரம் (Ġ - ${noteLabel('G3_tara')}) வரை விரல்களை நீட்டும் உயர்ந்த சஞ்சாரம்.`;
+            else if (lessonKey === 'd8') sthayiSummary = `தார ஸ்தாயி மத்யமம் (Ṁ - ${noteLabel('M1_tara')}) தொடும் தீவிர சஞ்சாரம்.`;
+            else if (lessonKey === 'd9') sthayiSummary = `உச்ச தார பஞ்சமம் (Ṗ - ${noteLabel('P_tara')}) வரை எட்டும் விசைப்பலகை உச்ச சாதனைப் பயிற்சி.`;
+            else if (lessonKey === 'd10') sthayiSummary = `கீழ் மந்திர ஸ்தாயி பஞ்சமம் (.P - ${noteLabel('P_low')}) வரை இறங்கி ஏறும் ஆழ்ந்த மார்புக் குரல் பயிற்சி.`;
             else if (lessonKey === 'v1') sthayiSummary = 'மந்திர தைவதம் (.D - A3) முதல் தார காந்தாரம் (Ġ - E5) வரையிலான 1.5 ஸ்தாயி கச்சேரி சஞ்சாரம்!';
             else if (lessonKey === 'g1') sthayiSummary = 'மலஹரி ராகத்தில் மத்யம ஸ்தாயிக்குள் அடங்கும் இனிமையான தொடக்க கால கீதம்.';
 
@@ -6256,7 +6840,7 @@
                         <h3 style="color: var(--gold-bright); font-family: var(--font-ta); font-size: 1.25rem; margin-top: 2px;">
                             ${lesson.title}
                         </h3>
-                        <p style="color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-ta);">${lesson.desc}</p>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; font-family: var(--font-ta);">${effectiveDesc}</p>
                     </div>
                     <button class="btn-ctrl btn-primary" onclick="loadLessonIntoStudio('${lessonKey}')" style="padding: 7px 16px; font-size: 0.82rem;">
                         🚀 இந்தப் பாடத்தை ஸ்டுடியோவில் வாசிக்க (Open in Studio)
@@ -6268,7 +6852,7 @@
                         🎯 ஸ்தாயி சஞ்சார வரம்பு: <span style="font-weight: normal; color: #f8fafc;">${sthayiSummary}</span>
                     </div>
                     <div style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-ta);">
-                        ராகம்: <strong style="color: #fff;">${lesson.raga}</strong> &nbsp;•&nbsp; தாளம்: <strong style="color: #fff;">${lesson.tala}</strong> &nbsp;•&nbsp; மொத்த வரிகள்: <strong style="color: #fff;">${lesson.lines.length}</strong>
+                        ராகம்: <strong style="color: #fff;">${effectiveRaga}</strong> &nbsp;•&nbsp; தாளம்: <strong style="color: #fff;">${lesson.tala}</strong> &nbsp;•&nbsp; மொத்த வரிகள்: <strong style="color: #fff;">${lesson.lines.length}</strong>
                     </div>
                 </div>
             `;
@@ -6297,6 +6881,7 @@
             buildFlatSequence();
             renderTimelineRibbon();
             updateStepDisplay(false);
+            updateRagaKeyHighlights();
         }
 
         function shiftSthayi(delta) {
@@ -6323,6 +6908,7 @@
             buildFlatSequence();
             renderTimelineRibbon();
             updateStepDisplay(false);
+            updateRagaKeyHighlights();
             if (isTanpuraOn) {
                 startTanpuraDrone();
             }
@@ -6762,7 +7348,7 @@
             if (!lesson) return;
 
             document.getElementById('modalSongTitle').textContent = lesson.title;
-            document.getElementById('modalRagaTala').textContent = `${lesson.raga} • ${lesson.tala}`;
+            document.getElementById('modalRagaTala').textContent = `${getEffectiveLessonRaga(lesson)} • ${lesson.tala}`;
 
             let lyricsText = `📜 [பாடலின் முழு சாகித்தியப் பாடல் வரிகள்]
 
@@ -6773,14 +7359,16 @@
                 if (l.sahityam) {
                     l.measures.forEach((m, mi) => {
                         const sWords = l.sahityam[mi] || [];
-                        lyricsText += `  ஸ்வரம்:    ${m.join('  ')}
+                        const remapped = m.map(t => remapPracticeSwaraToken(t, lesson));
+                        lyricsText += `  ஸ்வரம்:    ${remapped.join('  ')}
 `;
                         lyricsText += `  ஸாஹித்யம்: ${sWords.join('  ')}
 `;
                     });
                 } else {
                     l.measures.forEach(m => {
-                        lyricsText += `[ ${m.join('  ')} ]   `;
+                        const remapped = m.map(t => remapPracticeSwaraToken(t, lesson));
+                        lyricsText += `[ ${remapped.join('  ')} ]   `;
                     });
                     lyricsText += `
 `;
@@ -6791,7 +7379,7 @@
 
             lyricsText += `
 ✨ ஆன்மீக & கலை விளக்கம்:
-${lesson.desc || 'கர்நாடக இசை பாரம்பரியத்தின் உன்னதமான பயிற்சிப் பாடல்.'}`;
+${getEffectiveLessonDesc(lesson) || 'கர்நாடக இசை பாரம்பரியத்தின் உன்னதமான பயிற்சிப் பாடல்.'}`;
 
             document.getElementById('modalLyricsContent').textContent = lyricsText;
             document.getElementById('lyricsModal').classList.add('active');
@@ -6903,6 +7491,7 @@ ${lesson.desc || 'கர்நாடக இசை பாரம்பரியத
             if (command === 9 && velocity > 0) {
                 playMidiNote(note);
                 highlightKeyVisual(note, true);
+                handleGuidedPracticeInput(note);
 
             } else if (command === 8 || (command === 9 && velocity === 0)) {
                 highlightKeyVisual(note, false);
@@ -7034,6 +7623,7 @@ ${lesson.desc || 'கர்நாடக இசை பாரம்பரியத
                 const midi = keyMap[key] + currentKattai + (currentBaseSthayi * 12);
                 playMidiNote(midi);
                 highlightKeyVisual(midi, true);
+                handleGuidedPracticeInput(midi);
             }
         });
 
@@ -7070,10 +7660,12 @@ ${lesson.desc || 'கர்நாடக இசை பாரம்பரியத
         // App Initialization
         window.addEventListener('DOMContentLoaded', () => {
             populateLessonDropdown(document.getElementById('catSelector').value);
+            syncPracticeRagaSelectorUI(allLessons[currentLessonKey]);
             render61KeyPiano();
             buildFlatSequence();
             renderTimelineRibbon();
             updateStepDisplay(false);
+            updateRagaKeyHighlights();
             renderMelakartaExplorer();
             renderJanyaRagas();
             renderSwarasTable();
