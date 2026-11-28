@@ -6395,16 +6395,6 @@
             }
 
             resetRibbonScroll();
-
-            // Audition preview note so user immediately hears that lesson was switched
-            try {
-                if (flatSequence.length > 0 && !flatSequence[0].isRest) {
-                    initAudio();
-                    if (audioCtx && audioCtx.state === 'running') {
-                        playMidiNote(flatSequence[0].midi, 0.35, flatSequence[0].token);
-                    }
-                }
-            } catch (e) { }
         }
 
         // Build Flat Sequence for Playback
