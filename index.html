@@ -376,6 +376,8 @@
         .view-panel {
             display: none;
             animation: fadeIn 0.3s ease;
+            min-width: 0;
+            max-width: 100%;
         }
 
         .view-panel.active {
@@ -402,19 +404,22 @@
             border-radius: 16px;
             padding: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+            min-width: 0;
+            max-width: 100%;
         }
 
         /* Practice Studio Deck Layout */
         .studio-top-grid {
             display: grid;
-            grid-template-columns: 2.2fr 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 16px;
             margin-bottom: 16px;
+            min-width: 0;
         }
 
         @media (max-width: 1024px) {
             .studio-top-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
             }
         }
 
@@ -423,6 +428,7 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
+            min-width: 0;
         }
 
         .controls-row {
@@ -830,14 +836,175 @@
             margin: 0 2px;
         }
 
-        /* Notation & Sahityam Ribbon */
+        /* Notation & Sahityam Ribbon — Lightbox-Style Focus Card */
         .notation-ribbon-card {
             margin-bottom: 16px;
             min-width: 0;
-            background: linear-gradient(180deg, rgba(16, 22, 45, 0.95), rgba(10, 14, 30, 0.95));
-            border: 1px solid rgba(212, 175, 55, 0.25);
+            background: linear-gradient(180deg, rgba(16, 22, 45, 0.96), rgba(9, 13, 28, 0.98));
+            border: 1px solid rgba(212, 175, 55, 0.3);
             border-radius: 16px;
-            padding: 16px 20px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .notation-ribbon-card .ribbon-header {
+            margin-bottom: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .ribbon-header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ribbon-toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .btn-lesson-picker-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(217, 119, 6, 0.12));
+            border: 1px solid rgba(245, 158, 11, 0.48);
+            color: #fde68a;
+            padding: 5px 11px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-family: var(--font-ta);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            max-width: 300px;
+        }
+
+        .btn-lesson-picker-pill:hover {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(217, 119, 6, 0.22));
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+        }
+
+        .btn-lesson-picker-pill .pill-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .ribbon-config-drawer {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 8px 10px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .ribbon-config-drawer.active {
+            display: flex;
+        }
+
+        #ribbonContentSlot {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            width: 100%;
+        }
+
+        .notation-card-footer {
+            padding-top: 8px;
+            border-top: 1px solid rgba(212, 175, 55, 0.16);
+        }
+
+        .notation-card-footer .playback-strip {
+            margin: 0;
+            padding: 6px 8px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+        }
+
+        /* Lesson & Raga Picker Lightbox Modal */
+        .modal-overlay.lesson-picker-overlay {
+            z-index: 2300;
+        }
+
+        .modal-window.lesson-picker-window {
+            max-width: 780px;
+            width: 100%;
+            max-height: 88vh;
+            max-height: 88dvh;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .lesson-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 8px;
+            overflow-y: auto;
+            max-height: 48vh;
+            padding: 2px;
+        }
+
+        .lesson-picker-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+            text-align: left;
+            padding: 10px 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            color: #e2e8f0;
+            cursor: pointer;
+            font-family: var(--font-ta);
+            transition: all 0.16s ease;
+        }
+
+        .lesson-picker-card:hover {
+            background: rgba(56, 189, 248, 0.12);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .lesson-picker-card.active {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.24), rgba(2, 132, 199, 0.18));
+            border-color: #22d3ee;
+            color: #ffffff;
+            box-shadow: 0 0 12px rgba(34, 211, 238, 0.22);
+        }
+
+        .lesson-picker-card-title {
+            font-size: 0.84rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .lesson-picker-card-meta {
+            font-size: 0.71rem;
+            color: #94a3b8;
+        }
+
+        .lesson-picker-card.active .lesson-picker-card-meta {
+            color: #a5f3fc;
         }
 
         .ribbon-header {
@@ -2942,44 +3109,71 @@
         }
 
         @media (max-width: 768px) {
-            body {
+            html, body {
                 padding: 0;
+                max-width: 100%;
+                overflow-x: hidden;
             }
 
             main.main-viewport {
-                padding: 10px;
-                gap: 12px;
+                padding: 6px;
+                gap: 8px;
+                max-width: 100%;
+                overflow-x: hidden;
             }
 
             .glass-card {
-                padding: 14px;
-                border-radius: 14px;
+                padding: 10px;
+                border-radius: 12px;
             }
 
             header.app-header {
                 position: static;
                 flex-direction: column;
                 align-items: stretch;
-                padding: 12px;
-                gap: 10px;
+                padding: 8px 10px;
+                gap: 6px;
+                max-width: 100%;
+                overflow: hidden;
+            }
+
+            .brand-section {
+                min-width: 0;
+                gap: 8px;
             }
 
             .brand-icon {
-                width: 38px;
-                height: 38px;
-                font-size: 20px;
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+                border-radius: 8px;
+                flex-shrink: 0;
+            }
+
+            .brand-title-wrap {
+                min-width: 0;
+                flex: 1;
             }
 
             .brand-title-wrap h1 {
-                font-size: 1.05rem;
+                font-size: 0.94rem;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .brand-title-wrap p {
+                display: none;
             }
 
             .header-tabs {
+                max-width: 100%;
+                min-width: 0;
                 overflow-x: auto;
                 flex-wrap: nowrap;
                 -webkit-overflow-scrolling: touch;
                 scrollbar-width: none;
-                padding: 4px;
+                padding: 3px;
                 gap: 4px;
             }
 
@@ -2990,18 +3184,32 @@
             .nav-tab-btn {
                 white-space: nowrap;
                 flex-shrink: 0;
-                padding: 7px 11px;
-                font-size: 0.78rem;
-                min-height: 36px;
+                padding: 5px 9px;
+                font-size: 0.74rem;
+                min-height: 32px;
             }
 
             .header-actions {
-                gap: 6px;
+                display: flex;
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                gap: 5px;
+                max-width: 100%;
+                min-width: 0;
+                padding-bottom: 2px;
+            }
+
+            .header-actions::-webkit-scrollbar {
+                display: none;
             }
 
             .action-toggle-badge {
-                padding: 6px 10px;
-                font-size: 0.74rem;
+                padding: 4px 8px;
+                font-size: 0.7rem;
+                white-space: nowrap;
+                flex-shrink: 0;
             }
 
             .controls-row {
@@ -3012,80 +3220,197 @@
 
             .select-group {
                 min-width: 0 !important;
-                max-width: none !important;
+                max-width: 100% !important;
                 width: 100%;
                 flex: 1 1 100% !important;
             }
 
             .custom-select {
                 width: 100%;
-                min-height: 40px;
-                font-size: 0.84rem;
+                max-width: 100%;
+                min-width: 0;
+                min-height: 38px;
+                font-size: 0.82rem;
+                text-overflow: ellipsis;
             }
 
             .playback-strip {
                 flex-direction: column;
                 align-items: stretch;
-                gap: 10px;
-                padding: 10px 12px;
+                gap: 8px;
+                padding: 8px !important;
+                min-width: 0;
+                max-width: 100%;
             }
 
             .transport-group {
                 width: 100%;
-                justify-content: center;
-                gap: 6px;
+                display: grid !important;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 5px;
             }
 
             .transport-group .btn-ctrl {
-                flex: 1 1 auto;
-                min-width: 78px;
+                flex: initial;
+                min-width: 0 !important;
+                width: 100%;
                 justify-content: center;
-                min-height: 38px;
-                padding: 7px 10px;
-                font-size: 0.78rem;
+                min-height: 36px;
+                padding: 5px 3px !important;
+                font-size: 0.66rem !important;
+                white-space: nowrap !important;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            .transport-group .btn-play-main {
+                grid-column: span 2;
+                font-size: 0.82rem !important;
+                padding: 6px 8px !important;
+                border-radius: 9px !important;
             }
 
             .kaalam-group {
                 width: 100%;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 6px;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 5px;
             }
 
             .kaalam-group .btn-kaalam {
-                flex: 1 1 30%;
-                min-height: 36px;
+                min-width: 0;
+                min-height: 34px;
+                padding: 4px 4px;
+                font-size: 0.68rem;
                 text-align: center;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
             .tempo-box {
                 width: 100%;
                 justify-content: space-between;
                 flex-wrap: nowrap;
+                gap: 6px;
             }
 
             .tempo-slider {
                 flex: 1;
-                min-width: 80px;
+                min-width: 60px;
             }
 
             .tala-box {
-                padding: 12px;
+                padding: 10px;
             }
 
             .active-swara-bar {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-                padding: 10px 12px;
+                gap: 6px;
+                padding: 8px;
+            }
+
+            .stat-node {
+                padding: 5px 7px;
+            }
+
+            .stat-lbl {
+                font-size: 0.65rem;
+            }
+
+            .stat-val {
+                font-size: 0.82rem;
             }
 
             .notation-ribbon-card {
-                padding: 12px;
+                padding: 8px;
+                gap: 8px;
+                border-radius: 12px;
             }
 
-            .ribbon-header {
-                flex-wrap: wrap;
-                gap: 8px;
+            .notation-ribbon-card .ribbon-header {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+                padding-bottom: 8px;
+            }
+
+            .ribbon-header-top {
+                gap: 6px;
+            }
+
+            .ribbon-title {
+                font-size: 0.84rem;
+            }
+
+            #ribbonLineTitle {
+                display: none;
+            }
+
+            .ribbon-toolbar-actions {
+                width: 100%;
+                flex-wrap: nowrap;
+                gap: 5px;
+            }
+
+            .btn-lesson-picker-pill {
+                flex: 1 1 0;
+                min-width: 0;
+                max-width: none;
+                padding: 6px 10px;
+                font-size: 0.76rem;
+                justify-content: space-between;
+            }
+
+            .ribbon-header-top .btn-ctrl,
+            .ribbon-toolbar-actions .btn-mini-step {
+                padding: 5px 8px;
+                font-size: 0.72rem;
+                min-height: 34px;
+                flex-shrink: 0;
+            }
+
+            /* Cell Phone Hero Notation: Wrap beats cleanly so all 8 swaras show at a glance without sideways scrolling */
+            .swara-ribbon-scroll.two-rows-layout {
+                gap: 6px !important;
+                padding: 2px 0 !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-line-group {
+                padding: 6px !important;
+                gap: 4px !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-line-scroll {
+                overflow-x: hidden !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-line-measures {
+                flex-wrap: wrap !important;
+                justify-content: flex-start !important;
+                gap: 4px !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-measure-block {
+                flex: 1 1 auto !important;
+                padding: 3px !important;
+                gap: 3px !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .tala-divider {
+                padding: 0 2px !important;
+                font-size: 0.85rem !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-node {
+                flex: 1 1 0 !important;
+                min-width: 44px !important;
+                max-width: none !important;
+                padding: 6px 2px !important;
+            }
+
+            .lesson-picker-grid {
+                grid-template-columns: 1fr;
+                max-height: 46dvh;
             }
 
             .keyboard-dock-card {
@@ -3183,67 +3508,132 @@
             }
 
             .modal-overlay {
-                padding: 10px;
+                padding: 8px;
             }
 
             .modal-window {
-                padding: 16px;
-                max-height: 90vh;
-                max-height: 90dvh;
+                padding: 14px;
+                max-height: 92vh;
+                max-height: 92dvh;
             }
 
             .modal-window .playback-strip {
                 flex-direction: row !important;
                 flex-wrap: nowrap !important;
                 align-items: center !important;
-                padding: 5px 6px;
+                padding: 5px 6px !important;
             }
 
-            .modal-window .playback-strip .transport-group,
+            .modal-window .playback-strip .transport-group {
+                display: flex !important;
+                width: auto;
+                flex-wrap: nowrap;
+            }
+
             .modal-window .playback-strip .kaalam-group,
             .modal-window .playback-strip .tempo-box {
+                display: flex !important;
                 width: auto;
                 flex-wrap: nowrap;
             }
 
             .modal-window .playback-strip .btn-ctrl {
                 flex: 0 0 auto;
+                width: auto;
                 min-width: 0;
                 min-height: 30px;
+            }
+
+            .ribbon-scroll-hint {
+                display: none;
+            }
+
+            .segmented-ctrl {
+                max-width: 100%;
+                flex-wrap: wrap;
+            }
+
+            .btn-seg {
+                padding: 4px 7px;
+                font-size: 0.7rem;
+            }
+
+            .modal-window.notation-lightbox-window {
+                padding: 8px 6px;
+            }
+
+            .lightbox-toolbar-header {
+                padding-bottom: 6px;
+                margin-bottom: 6px;
+                gap: 6px;
+            }
+
+            .lightbox-toolbar-config {
+                gap: 6px;
+            }
+
+            .lightbox-lesson-badge {
+                max-width: 100%;
+            }
+
+            .modal-window.notation-lightbox-window .swara-ribbon-scroll.two-rows-layout {
+                overflow-y: auto !important;
+                justify-content: flex-start !important;
+                gap: 8px !important;
+                padding: 4px 2px !important;
             }
         }
 
         @media (max-width: 480px) {
             main.main-viewport {
-                padding: 6px;
-                gap: 10px;
+                padding: 4px;
+                gap: 8px;
             }
 
             .glass-card {
-                padding: 10px;
+                padding: 8px;
             }
 
-            .keyboard-dock-card {
-                padding: 10px 6px;
-            }
-
-            .pitch-bend-wrap {
-                width: 36px;
-                padding: 6px 3px;
-            }
-
-            .bend-wheel {
-                width: 24px;
+            .notation-ribbon-card {
+                padding: 8px 6px;
             }
 
             .swara-node {
-                min-width: 48px;
-                flex: 0 0 48px;
-                padding: 6px 4px;
+                min-width: 40px;
+                flex: 0 0 40px;
+                padding: 6px 2px;
             }
 
+            .swara-ribbon-scroll.two-rows-layout .swara-line-group {
+                padding: 5px !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-line-measures {
+                gap: 3px !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-measure-block {
+                padding: 2px !important;
+                gap: 2px !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-node {
+                min-width: 38px !important;
+                padding: 5px 2px !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-badge-ta,
             .swara-badge-ta {
-                font-size: 1.02rem;
+                font-size: 0.98rem !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-west-note {
+                font-size: 0.58rem !important;
+            }
+
+            .swara-ribbon-scroll.two-rows-layout .swara-finger-num {
+                font-size: 0.58rem !important;
+                padding: 0 3px;
             }
 
             .raga-item,
@@ -3689,66 +4079,168 @@
         <!-- ================= VIEW 1: LESSON PRACTICE STUDIO ================= -->
         <div id="viewStudio" class="view-panel active">
 
-            <!-- Studio Top Grid (Controls + Tala Visualizer) -->
+            <!-- MAIN FOCUS: Lightbox-Style Notation & Sahityam Player -->
+            <div id="notationRibbonHome">
+                <div class="notation-ribbon-card">
+                    <div class="ribbon-header">
+                        <div class="ribbon-header-top">
+                            <div class="ribbon-title">
+                                <span>📜 ஸ்வர வரிசை</span>
+                                <span id="ribbonLineTitle"
+                                    style="color: var(--text-muted); font-size: 0.78rem; font-weight: normal;">-</span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 5px; flex-shrink: 0;">
+                                <div class="ribbon-badge" id="lessonStepCounter">ஸ்வரம் 1 / 16</div>
+                                <button type="button" class="btn-ctrl" id="btnToggleRibbonConfig" onclick="toggleRibbonConfigDrawer()" title="வரிசை அமைப்பு & சீரமைப்பு">⚙️ அமைப்பு</button>
+                                <button class="btn-ctrl" id="btnOpenNotationLightbox" type="button"
+                                    onclick="openNotationLightbox()" aria-label="Notation-ஐ முழுத்திரையில் திற"
+                                    title="Notation-ஐ முழுத்திரையில் பார்க்க">⛶ முழுத்திரை</button>
+                            </div>
+                        </div>
+                        <div class="ribbon-toolbar-actions">
+                            <button type="button" class="btn-mini-step" onclick="goToPrevLesson()" title="முந்தைய பாடம் (Shift + ←)">⏮️</button>
+                            <button type="button" id="btnOpenLessonPicker" class="btn-lesson-picker-pill" onclick="openLessonPickerModal()" title="வகை, ராகம் & பாடம் மாற்ற சொடுக்கவும்">
+                                <span>📂</span>
+                                <span id="mainQuickLessonTitle" class="pill-text">பாடம் / ராகம் தேர்வு</span>
+                                <span>▾</span>
+                            </button>
+                            <button type="button" class="btn-mini-step btn-primary-step" onclick="goToNextLesson()" title="அடுத்த பாடம் (Shift + →)">⏭️</button>
+                        </div>
+                    </div>
+
+                    <!-- Collapsible Layout & Alignment Drawer (Keeps header slim on phone) -->
+                    <div class="ribbon-config-drawer" id="mainRibbonConfigDrawer">
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+                            <label for="ribbonAlignment" style="color: var(--text-muted); font-size: 0.74rem;">அமைப்பு:</label>
+                            <div class="segmented-ctrl" id="mainRibbonLayoutGroup" role="radiogroup" aria-label="Notation Layout">
+                                <button type="button" class="btn-seg active" data-layout-btn="two_rows" onclick="setRibbonAlignment('two_rows')" title="அதிகபட்சம் 2 வரிகள்: ஏறுவரிசை & இறங்குவரிசை (2 Rows Max)">☲ 2 வரிகள்</button>
+                                <button type="button" class="btn-seg" data-layout-btn="split" onclick="setRibbonAlignment('split')" title="தனித்தனி (Stacked)">☰ தனித்தனி</button>
+                                <button type="button" class="btn-seg" data-layout-btn="continuous" onclick="setRibbonAlignment('continuous')" title="தொடர் (Continuous)">➡️ தொடர்</button>
+                            </div>
+                            <select class="btn-ctrl" id="ribbonAlignment" aria-label="Notation வரிசை அமைப்பு"
+                                onchange="setRibbonAlignment(this.value)" style="display:none;">
+                                <option value="two_rows">2 வரிகள் (2 Rows Max)</option>
+                                <option value="split">தனித்தனி வரிசை (Stacked)</option>
+                                <option value="continuous">தொடர் வரிசை (Continuous)</option>
+                            </select>
+                        </div>
+                        <div class="segmented-ctrl" id="mainRibbonAlignGroup" role="radiogroup" aria-label="Notation Alignment">
+                            <button type="button" class="btn-seg" data-align-btn="left" onclick="setRibbonJustify('left')" title="இடது சீரமைப்பு (Left)">◀ இடது</button>
+                            <button type="button" class="btn-seg" data-align-btn="center" onclick="setRibbonJustify('center')" title="மையம் (Center)">⏺ மையம்</button>
+                            <button type="button" class="btn-seg active" data-align-btn="spread" onclick="setRibbonJustify('spread')" title="முழு அகலம் / சம இடைவெளி (Full Spread)">↔ சம இடைவெளி</button>
+                        </div>
+                    </div>
+
+                    <!-- Guided Practice Mode HUD (Hidden unless Guided Mode is active) -->
+                    <div class="practice-hud" id="practiceHud" style="display: none;">
+                        <div class="practice-hud-left">
+                            <span class="practice-mode-badge">🎯 Guided Mode</span>
+                            <span class="practice-target-label">அடுத்து அழுத்த வேண்டிய கட்டை:</span>
+                            <span class="practice-target-swara" id="practiceTargetSwara">ஸ (C4)</span>
+                            <span class="practice-target-hint" id="practiceTargetHint">விசைப்பலகை / MIDI-ல் அழுத்துங்கள்</span>
+                        </div>
+                        <div class="practice-hud-right">
+                            <div class="practice-score-box">
+                                <span>✅ சரி: <strong id="practiceScoreCorrect">0</strong></span>
+                                <span>🔥 தொடர்: <strong id="practiceScoreStreak">0</strong></span>
+                                <span>❌ தவறு: <strong id="practiceScoreWrong">0</strong></span>
+                            </div>
+                            <button class="btn-ctrl" type="button" onclick="toggleGuidedPractice()" style="padding: 5px 11px; font-size: 0.75rem;">✕ நிறுத்து</button>
+                        </div>
+                    </div>
+
+                    <div class="ribbon-scroll-hint">▶ Playback-இல் active ஸ்வரம் தானாக மையத்தில் வரும் • Swipe /
+                        Shift+scroll / keyboard arrow-களால் கைமுறையாக நகர்த்தலாம்</div>
+                    <div class="ribbon-scroll-hint karvai-hint" id="karvaiHint" style="display: none;"><b>,</b> =
+                        கார்வை: முந்தைய ஸ்வரக் கட்டையை விடாமல் அழுத்திப் பிடிக்கவும் • <b>1/4, 2/4, 3/4, 4/4</b> =
+                        பிடிக்க வேண்டிய எண்ணிக்கை (கட்டையிலும் இதே எண் தெரியும்)</div>
+
+                    <!-- Hero Notation Slot (Middle Focus — just like Lightbox Content) -->
+                    <div id="ribbonContentSlot">
+                        <!-- Horizontal Scrollable Swara Ribbon -->
+                        <div class="swara-ribbon-scroll" id="swaraRibbon" tabindex="0" role="group"
+                            aria-label="Swara sequence. Swipe horizontally or use arrow keys; playback follows the active swara.">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Compact Bottom Playback Footer (Matches Lightbox Footer) -->
+                    <div class="notation-card-footer">
+                        <span id="playbackStripAnchor" hidden></span>
+                        <div class="playback-strip">
+
+                            <!-- Main Transport Buttons -->
+                            <div class="transport-group">
+                                <button class="btn-ctrl" onclick="goToPrevLesson()" title="முந்தைய பாடம் (Previous Lesson)">⏮️ பாடம்</button>
+                                <button class="btn-ctrl" onclick="stepBackward()" title="முந்தைய ஸ்வரம் (Previous Swara)">◀ ஸ்வரம்</button>
+                                <button id="btnPlayPause" class="btn-ctrl btn-play-main" onclick="togglePlayPause()"
+                                    title="Play / Pause">
+                                    <span id="playIcon">▶️</span> <span id="playText">Play</span>
+                                </button>
+                                <button class="btn-ctrl" onclick="stepForward()" title="அடுத்த ஸ்வரம் (Next Swara)">ஸ்வரம் ▶</button>
+                                <button class="btn-ctrl btn-primary" onclick="goToNextLesson()" title="அடுத்த பாடம் (Next Lesson)">பாடம் ⏭️</button>
+                                <button class="btn-ctrl" onclick="stopPlayback()" title="Reset">⏹️ Reset</button>
+                                <button id="btnLoop" class="btn-ctrl" onclick="toggleLoop()" title="Loop">🔁 Loop</button>
+                                <button id="btnGuidedPractice" class="btn-ctrl" onclick="toggleGuidedPractice()" title="சரியான கட்டையை அழுத்தினால் மட்டுமே அடுத்த ஸ்வரம் நகரும் (Beginner Guided Mode)">🎯 Guided Mode</button>
+                                <button class="btn-ctrl" onclick="openLyricsModal()" title="Lyrics">📜 Lyrics</button>
+                            </div>
+
+                            <!-- Kaalam Multipliers -->
+                            <div class="kaalam-group">
+                                <button id="kaalam1" class="btn-kaalam active" onclick="setKaalam(1)">1-ஆம் காலம்
+                                    (1x)</button>
+                                <button id="kaalam2" class="btn-kaalam" onclick="setKaalam(2)">2-ஆம் காலம் (2x)</button>
+                                <button id="kaalam3" class="btn-kaalam" onclick="setKaalam(3)">3-ஆம் காலம் (4x)</button>
+                            </div>
+
+                            <!-- Tempo BPM -->
+                            <div class="tempo-box">
+                                <span style="font-size: 0.72rem; color: var(--text-muted);">Tempo:</span>
+                                <button class="btn-mini" onclick="adjustBPM(-5)">-</button>
+                                <span class="tempo-val" id="tempoDisplay">75 BPM</span>
+                                <button class="btn-mini" onclick="adjustBPM(5)">+</button>
+                                <input type="range" min="40" max="220" value="75" class="tempo-slider" id="bpmSlider"
+                                    oninput="onBPMInput(this.value)">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Swara Summary Bar with Fingering Guide -->
+            <div class="active-swara-bar">
+                <div class="stat-node">
+                    <span class="stat-lbl">தற்போதைய ஸ்வரம்:</span>
+                    <span class="stat-val gold" id="curSwaraTamil">ஸ (Sa)</span>
+                </div>
+                <div class="stat-node">
+                    <span class="stat-lbl">🖐️ விரல் எண் (Fingering):</span>
+                    <span class="stat-val finger" id="curFingerGuide">1 (பெருவிரல் / Thumb)</span>
+                </div>
+                <div class="stat-node">
+                    <span class="stat-lbl">மேற்கத்திய குறிப்பு:</span>
+                    <span class="stat-val" id="curWestNote">C4 (Middle C)</span>
+                </div>
+                <div class="stat-node">
+                    <span class="stat-lbl">அதிர்வெண் (Frequency):</span>
+                    <span class="stat-val" id="curFrequency">261.63 Hz</span>
+                </div>
+                <div class="stat-node">
+                    <span class="stat-lbl">ஸ்தாயி (Octave):</span>
+                    <span class="stat-val" id="curSthayi">மத்யம ஸ்தாயி</span>
+                </div>
+                <div class="stat-node">
+                    <span class="stat-lbl">ராகம் (Raga):</span>
+                    <span class="stat-val" id="curRagaName">மாயாமாளவகௌளை</span>
+                </div>
+            </div>
+
+            <!-- Studio Audio & Instrument Settings Deck -->
             <div class="studio-top-grid">
 
                 <!-- Controls Deck -->
                 <div class="glass-card controls-deck">
-
-                    <!-- Row 1: Category & Lesson Pickers -->
-                    <span id="lessonPickerAnchor" hidden></span>
-                    <div class="controls-row" id="lessonPickerRow" style="align-items: flex-end;">
-                        <div class="select-group" style="flex: 1 1 260px;">
-                            <label class="select-label">📂 பயிற்சி வகை (Category):</label>
-                            <select id="catSelector" class="custom-select" aria-label="பயிற்சி வகை (Category)"
-                                onchange="onCategoryChange()">
-                                <option value="all">முழு தொடக்கப் பாடத் தொகுப்பு (Practical Beginner Set • 76 Tracks)
-                                </option>
-                                <option value="sarali" selected>1. சரளி வரிசை & ஸ்வர ஸாஹித்யம் (Sarali Varisai 1-14 +
-                                    பாடல்கள் 15-17)</option>
-                                <option value="janta">2. ஜண்டை வரிசை (Jantai Varisai 1-9 & காலப் பயிற்சி • பால பாடம்)
-                                </option>
-                                <option value="sthayi">3. மேல் ஸ்தாயி வரிசை (Mel Sthayi / தார ஸ்தாயி 1-5 • பாடம் 3 • பால
-                                    பாடம்)</option>
-                                <option value="dhatu">4. தாட்டு வரிசை (Dhatu Varisai 1-3 • ஸ்வர சாஹித்யம் • பாடம் 4 •
-                                    பால பாடம்)</option>
-                                <option value="alankaram">5. சப்த தாள அலங்காரம் (Sapta Tala 1-7)</option>
-                                <option value="janya_practice">6. மோகனம் &amp; ஜன்ய பயிற்சிகள் (5-Swara Beginner Drills)</option>
-                                <option value="nottu">7. வெள்ளைக் கட்டை நோட்டு ஸ்வரம் (Nottu Swarams • Easy White Keys)</option>
-                                <option value="geetham">8. கீதங்கள் (Geethams with Sahityam)</option>
-                                <option value="varnam">9. வர்ணங்கள் (Varnams &amp; Pallavi Study)</option>
-                                <option value="krithi">10. கச்சேரி கிருதிகள் (Kutcheri Krithis)</option>
-                                <option value="gamaka">11. கமகப் பயிற்சி (Gamaka Keyboard Drills)</option>
-                            </select>
-                        </div>
-
-                        <div class="select-group" style="flex: 1 1 260px;">
-                            <label class="select-label">🎶 பயிற்சி ராகம் (Practice Raga):</label>
-                            <select id="practiceRagaSelector" class="custom-select"
-                                aria-label="பயிற்சி ராகம் (Practice Raga)"
-                                onchange="onPracticeRagaChange(this.value)">
-                                <option value="mayamalavagowla" selected>15. மாயாமாளவகௌளை (Mayamalavagowla • இயல்பு)</option>
-                                <option value="sankarabharanam">29. தீரசங்கராபரணம் (Sankarabharanam)</option>
-                                <option value="kalyani">65. மேசகல்யாணி / கல்யாணி (Kalyani)</option>
-                                <option value="natabhairavi">20. நடபைரவி (Natabhairavi)</option>
-                                <option value="kharaharapriya">22. கரகரப்பிரியா (Kharaharapriya)</option>
-                            </select>
-                        </div>
-
-                        <div class="select-group" style="flex: 1 1 100%;">
-                            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 2px;">
-                                <label class="select-label" style="margin: 0; white-space: nowrap;">🎵 பாடம் / கீர்த்தனை (Lesson):</label>
-                                <div style="display: flex; gap: 6px; flex-shrink: 0;">
-                                    <button type="button" class="btn-mini-step" onclick="goToPrevLesson()" title="முந்தைய பாடம் (Shift + ←)">⏮️ முந்தையது</button>
-                                    <button type="button" class="btn-mini-step btn-primary-step" onclick="goToNextLesson()" title="அடுத்த பாடம் (Shift + →)">அடுத்த பாடம் ⏭️</button>
-                                </div>
-                            </div>
-                            <select id="lessonSelector" class="custom-select" aria-label="பாடம் (Lesson)"
-                                onchange="onLessonSelect(this.value)">
-                                <!-- Dynamically populated -->
-                            </select>
-                        </div>
-                    </div>
 
                     <!-- Instant Lesson Status Feedback Banner with Next / Prev Stepper -->
                     <div id="lessonLoadedBanner" class="lesson-load-banner">
@@ -3774,7 +4266,6 @@
                             </button>
                         </div>
                     </div>
-
 
                     <!-- Row 2: Shruti & Sound Engine & Mridangam -->
                     <div class="controls-row">
@@ -3823,248 +4314,6 @@
                                 <option value="0" selected>👑 மத்யம ஸ்தாயி (Madhya - C4 Base இயல்பு)</option>
                                 <option value="1">🔺 மேல் / தார ஸ்தாயி (Tara - C5 Base)</option>
                             </select>
-                        </div>
-                    </div>
-
-                    <!-- Row 3: Playback Controls & Speed -->
-                    <span id="playbackStripAnchor" hidden></span>
-                    <div class="playback-strip">
-
-                        <!-- Main Transport Buttons -->
-                        <div class="transport-group">
-                            <button class="btn-ctrl" onclick="goToPrevLesson()" title="முந்தைய பாடம் (Previous Lesson)">⏮️ பாடம்</button>
-                            <button class="btn-ctrl" onclick="stepBackward()" title="முந்தைய ஸ்வரம் (Previous Swara)">◀ ஸ்வரம்</button>
-                            <button id="btnPlayPause" class="btn-ctrl btn-play-main" onclick="togglePlayPause()"
-                                title="Play / Pause">
-                                <span id="playIcon">▶️</span> <span id="playText">Play</span>
-                            </button>
-                            <button class="btn-ctrl" onclick="stepForward()" title="அடுத்த ஸ்வரம் (Next Swara)">ஸ்வரம் ▶</button>
-                            <button class="btn-ctrl btn-primary" onclick="goToNextLesson()" title="அடுத்த பாடம் (Next Lesson)">பாடம் ⏭️</button>
-                            <button class="btn-ctrl" onclick="stopPlayback()" title="Reset">⏹️ Reset</button>
-                            <button id="btnLoop" class="btn-ctrl" onclick="toggleLoop()" title="Loop">🔁 Loop</button>
-                            <button id="btnGuidedPractice" class="btn-ctrl" onclick="toggleGuidedPractice()" title="சரியான கட்டையை அழுத்தினால் மட்டுமே அடுத்த ஸ்வரம் நகரும் (Beginner Guided Mode)">🎯 Guided Mode</button>
-                            <button class="btn-ctrl" onclick="openLyricsModal()" title="Lyrics">📜 Lyrics</button>
-                        </div>
-
-                        <!-- Kaalam Multipliers -->
-                        <div class="kaalam-group">
-                            <button id="kaalam1" class="btn-kaalam active" onclick="setKaalam(1)">1-ஆம் காலம்
-                                (1x)</button>
-                            <button id="kaalam2" class="btn-kaalam" onclick="setKaalam(2)">2-ஆம் காலம் (2x)</button>
-                            <button id="kaalam3" class="btn-kaalam" onclick="setKaalam(3)">3-ஆம் காலம் (4x)</button>
-                        </div>
-
-                        <!-- Tempo BPM -->
-                        <div class="tempo-box">
-                            <span style="font-size: 0.72rem; color: var(--text-muted);">Tempo:</span>
-                            <button class="btn-mini" onclick="adjustBPM(-5)">-</button>
-                            <span class="tempo-val" id="tempoDisplay">75 BPM</span>
-                            <button class="btn-mini" onclick="adjustBPM(5)">+</button>
-                            <input type="range" min="40" max="220" value="75" class="tempo-slider" id="bpmSlider"
-                                oninput="onBPMInput(this.value)">
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- Tala Kriya Visualizer Box -->
-                <div class="tala-box">
-                    <div class="tala-header">
-                        <div class="tala-name" id="talaDisplay">ஆதி தாளம் (Adi Tala)</div>
-                        <div class="tala-anga" id="talaAngaDisplay">லகு 4 + த்ருதம் 2 + த்ருதம் 2 = 8 அக்ஷரம்</div>
-                    </div>
-
-                    <!-- Animated Real-time Hand Gesture -->
-                    <div class="tala-gesture-display">
-                        <div class="gesture-icon" id="gestureIcon">👏</div>
-                        <div class="gesture-info">
-                            <h4 id="gestureText">தட்டு (Clap)</h4>
-                            <p id="gestureSub">1-வது அக்ஷரம் (ஆரம்ப தட்டு)</p>
-                        </div>
-                    </div>
-
-                    <!-- Beat Akshara Dots Row -->
-                    <div class="tala-dots-row" id="talaDotsContainer">
-                        <!-- Populated dynamically based on current tala -->
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Active Swara Summary Bar with Fingering Guide -->
-            <div class="active-swara-bar">
-                <div class="stat-node">
-                    <span class="stat-lbl">தற்போதைய ஸ்வரம்:</span>
-                    <span class="stat-val gold" id="curSwaraTamil">ஸ (Sa)</span>
-                </div>
-                <div class="stat-node">
-                    <span class="stat-lbl">🖐️ விரல் எண் (Fingering):</span>
-                    <span class="stat-val finger" id="curFingerGuide">1 (பெருவிரல் / Thumb)</span>
-                </div>
-                <div class="stat-node">
-                    <span class="stat-lbl">மேற்கத்திய குறிப்பு:</span>
-                    <span class="stat-val" id="curWestNote">C4 (Middle C)</span>
-                </div>
-                <div class="stat-node">
-                    <span class="stat-lbl">அதிர்வெண் (Frequency):</span>
-                    <span class="stat-val" id="curFrequency">261.63 Hz</span>
-                </div>
-                <div class="stat-node">
-                    <span class="stat-lbl">ஸ்தாயி (Octave):</span>
-                    <span class="stat-val" id="curSthayi">மத்யம ஸ்தாயி</span>
-                </div>
-                <div class="stat-node">
-                    <span class="stat-lbl">ராகம் (Raga):</span>
-                    <span class="stat-val" id="curRagaName">மாயாமாளவகௌளை</span>
-                </div>
-            </div>
-
-            <!-- Notation & Sahityam Ribbon -->
-            <div id="notationRibbonHome">
-                <div class="notation-ribbon-card">
-                    <div class="ribbon-header">
-                        <div class="ribbon-title">
-                            <span>📜 ஸ்வர வரிசை & விரல் எண்கள் (Notation & Fingering)</span>
-                            <span id="ribbonLineTitle"
-                                style="color: var(--text-muted); font-size: 0.8rem; font-weight: normal;">-</span>
-                        </div>
-                        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                            <div class="ribbon-badge" id="lessonStepCounter">ஸ்வரம் 1 / 16</div>
-                            <label for="ribbonAlignment"
-                                style="color: var(--text-muted); font-size: 0.74rem;">அமைப்பு:</label>
-                            <div class="segmented-ctrl" id="mainRibbonLayoutGroup" role="radiogroup" aria-label="Notation Layout">
-                                <button type="button" class="btn-seg active" data-layout-btn="two_rows" onclick="setRibbonAlignment('two_rows')" title="அதிகபட்சம் 2 வரிகள்: ஏறுவரிசை & இறங்குவரிசை (2 Rows Max)">☲ 2 வரிகள் (2 Rows)</button>
-                                <button type="button" class="btn-seg" data-layout-btn="split" onclick="setRibbonAlignment('split')" title="தனித்தனி (Stacked)">☰ தனித்தனி</button>
-                                <button type="button" class="btn-seg" data-layout-btn="continuous" onclick="setRibbonAlignment('continuous')" title="தொடர் (Continuous)">➡️ தொடர்</button>
-                            </div>
-                            <select class="btn-ctrl" id="ribbonAlignment" aria-label="Notation வரிசை அமைப்பு"
-                                onchange="setRibbonAlignment(this.value)" style="display:none;">
-                                <option value="two_rows">2 வரிகள் (2 Rows Max)</option>
-                                <option value="split">தனித்தனி வரிசை (Stacked)</option>
-                                <option value="continuous">தொடர் வரிசை (Continuous)</option>
-                            </select>
-                            <div class="segmented-ctrl" id="mainRibbonAlignGroup" role="radiogroup" aria-label="Notation Alignment">
-                                <button type="button" class="btn-seg" data-align-btn="left" onclick="setRibbonJustify('left')" title="இடது சீரமைப்பு (Left)">◀ இடது</button>
-                                <button type="button" class="btn-seg" data-align-btn="center" onclick="setRibbonJustify('center')" title="மையம் (Center)">⏺ மையம்</button>
-                                <button type="button" class="btn-seg active" data-align-btn="spread" onclick="setRibbonJustify('spread')" title="முழு அகலம் / சம இடைவெளி (Full Spread)">↔ சம இடைவெளி</button>
-                            </div>
-                            <button class="btn-ctrl" id="btnOpenNotationLightbox" type="button"
-                                onclick="openNotationLightbox()" aria-label="Notation-ஐ பெரிதாகத் திற"
-                                title="Notation-ஐ பெரிதாகப் பார்க்க">⛶ பெரிதாக்கு</button>
-                        </div>
-                    </div>
-                    <div class="ribbon-scroll-hint">▶ Playback-இல் active ஸ்வரம் தானாக மையத்தில் வரும் • Swipe /
-                        Shift+scroll / keyboard arrow-களால் கைமுறையாக நகர்த்தலாம்</div>
-                    <div class="ribbon-scroll-hint karvai-hint" id="karvaiHint" style="display: none;"><b>,</b> =
-                        கார்வை: முந்தைய ஸ்வரக் கட்டையை விடாமல் அழுத்திப் பிடிக்கவும் • <b>1/4, 2/4, 3/4, 4/4</b> =
-                        பிடிக்க வேண்டிய எண்ணிக்கை (கட்டையிலும் இதே எண் தெரியும்)</div>
-
-                    <!-- Horizontal Scrollable Swara Ribbon -->
-                    <div class="swara-ribbon-scroll" id="swaraRibbon" tabindex="0" role="group"
-                        aria-label="Swara sequence. Swipe horizontally or use arrow keys; playback follows the active swara.">
-                        <!-- Populated dynamically -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- 61-Key Interactive Virtual Keyboard Dock -->
-            <span id="keyboardDockAnchor" hidden></span>
-            <div class="keyboard-dock-card">
-                <div class="keyboard-top-info">
-                    <div class="kbd-title">
-                        <span>🎹 61-கட்டை விசைப்பலகை (61-Key Virtual Synthesizer)</span>
-                        <span style="font-size: 0.72rem; color: var(--gold-bright); font-weight: normal;">[சுருதிக்கேற்ப
-                            ஸ்வரங்கள் தானாக மாறும் • 1-7 கட்டை ஆதரவு]</span>
-                        <span class="janta-key-hint" id="jantaKeyHint">ஜண்டை: ஒரே விசை <strong>1</strong> →
-                            <strong>2</strong></span>
-                    </div>
-
-                    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                        <!-- Quick Sthayi Shift Buttons -->
-                        <div style="display: flex; align-items: center; gap: 4px;">
-                            <button class="btn-ctrl btn-sthayi-quick" id="btnSthayiMandra"
-                                style="padding: 4px 9px; font-size: 0.74rem;" onclick="changeBaseSthayi(-1)"
-                                title="மந்திர ஸ்தாயிக்கு மாற்று (Mandra Sthayi: C3 Base • கீழ் ஸ்தாயி)">🔻 மந்திரம்
-                                (C3)</button>
-                            <button class="btn-ctrl btn-sthayi-quick active" id="btnSthayiMadhya"
-                                style="padding: 4px 9px; font-size: 0.74rem;" onclick="resetSthayi()"
-                                title="மத்யம ஸ்தாயிக்கு மீட்டமை (Madhya Sthayi: C4 Base • இயல்பு நடு ஸ்தாயி)">👑 மத்யமம்
-                                (C4)</button>
-                            <button class="btn-ctrl btn-sthayi-quick" id="btnSthayiTara"
-                                style="padding: 4px 9px; font-size: 0.74rem;" onclick="changeBaseSthayi(1)"
-                                title="தார ஸ்தாயிக்கு மாற்று (Tara Sthayi: C5 Base • மேல் ஸ்தாயி)">🔺 தாரம்
-                                (C5)</button>
-                        </div>
-
-                        <!-- Keyboard Zoom & Raga Keys Highlight -->
-                        <button class="btn-ctrl active" id="btnRagaKeys" style="padding: 5px 12px; font-size: 0.76rem;"
-                            onclick="toggleRagaKeyHighlight()" title="இந்த ராகத்திற்கு உரிய கட்டைகளை மட்டும் பச்சை நிறத்தில் காட்டு">🎨 ராகக் கட்டைகள்</button>
-                        <button class="btn-ctrl" id="btnZoomKbd" style="padding: 5px 12px; font-size: 0.76rem;"
-                            onclick="toggleKeyboardZoom()">🔍 பெரிதாக்கு (2-Octave Zoom)</button>
-                        <button class="btn-ctrl" id="btnOpenKeyboardLightbox" type="button"
-                            style="padding: 5px 12px; font-size: 0.76rem;" onclick="openKeyboardLightbox()"
-                            aria-label="விசைப்பலகையை முழுத்திரையில் திற" title="விசைப்பலகையை முழுத்திரையில் பார்க்க">⛶
-                            முழுத்திரை</button>
-                        <button class="btn-ctrl" id="btnShortcutsHelp" type="button"
-                            style="padding: 5px 12px; font-size: 0.76rem;" onclick="openShortcutsModal()"
-                            aria-label="விசைப்பலகை குறுக்குவழிகள் உதவி"
-                            title="கணினி விசைப்பலகை குறுக்குவழிகள் (Press ?)">⌨️ குறுக்குவழிகள் (?)</button>
-
-                        <div class="kbd-legend">
-                            <span><span class="legend-dot" style="background: #a855f7;"></span> அதி மந்திரம்</span>
-                            <span><span class="legend-dot" style="background: #3b82f6;"></span> மந்திரம் (Low)</span>
-                            <span><span class="legend-dot" style="background: #10b981;"></span> மத்யமம் (Mid)</span>
-                            <span><span class="legend-dot" style="background: #f43f5e;"></span> தாரம் (High)</span>
-                            <span><span class="legend-dot" style="background: #06b6d4;"></span> அதி தாரம்</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Guided Practice Mode HUD (Hidden unless Guided Mode is active) -->
-                <div class="practice-hud" id="practiceHud" style="display: none;">
-                    <div class="practice-hud-left">
-                        <span class="practice-mode-badge">🎯 Guided Mode</span>
-                        <span class="practice-target-label">அடுத்து அழுத்த வேண்டிய கட்டை:</span>
-                        <span class="practice-target-swara" id="practiceTargetSwara">ஸ (C4)</span>
-                        <span class="practice-target-hint" id="practiceTargetHint">மஞ்சள் கட்டையை அழுத்துங்கள்</span>
-                    </div>
-                    <div class="practice-hud-right">
-                        <div class="practice-score-box">
-                            <span>✅ சரி: <strong id="practiceScoreCorrect">0</strong></span>
-                            <span>🔥 தொடர்: <strong id="practiceScoreStreak">0</strong></span>
-                            <span>❌ தவறு: <strong id="practiceScoreWrong">0</strong></span>
-                        </div>
-                        <button class="btn-ctrl" type="button" onclick="toggleGuidedPractice()" style="padding: 5px 11px; font-size: 0.75rem;">✕ நிறுத்து</button>
-                    </div>
-                </div>
-
-                <!-- Keyboard Hardware Assembly -->
-                <div class="keyboard-chassis" id="keyboardChassis">
-
-                    <!-- Pitch Bend Wheel -->
-                    <div class="pitch-bend-wrap">
-                        <span class="wheel-label">கமகம்<br>Bend</span>
-                        <div class="bend-wheel" id="pitchBendWheel" onpointerdown="onPitchBendStart(event)"></div>
-                        <span class="bend-cents" id="bendCentsDisplay">0¢</span>
-                    </div>
-
-                    <!-- 61-Key Piano Bed with Locked Sthayi Markers -->
-                    <div class="piano-bed-scroll" id="pianoScrollArea">
-                        <div class="piano-bed-assembly" id="pianoAssembly">
-                            <!-- Sthayi Octave Labels Header (aligned directly above each octave) -->
-                            <div class="octave-markers-row" id="octaveMarkersRow">
-                                <div class="octave-zone-badge oct-c2">அதி மந்திர ஸ்தாயி (C2 - B2)</div>
-                                <div class="octave-zone-badge oct-c3">மந்திர ஸ்தாயி (C3 - B3 • கீழ் புள்ளி)</div>
-                                <div class="octave-zone-badge oct-c4 middle-c-zone">👑 மத்யம ஸ்தாயி (C4 - B4 • நடு
-                                    ஸ்தாயி)</div>
-                                <div class="octave-zone-badge oct-c5">தார ஸ்தாயி (C5 - B5 • மேல் புள்ளி)</div>
-                                <div class="octave-zone-badge oct-c6">அதி தார ஸ்தாயி (C6 - C7 • இரட்டைப் புள்ளி)</div>
-                            </div>
-
-                            <div class="piano-bed" id="pianoBed">
-                                <!-- 61 keys dynamically generated -->
-                            </div>
                         </div>
                     </div>
 
@@ -4722,20 +4971,6 @@
         </div>
     </div>
 
-    <!-- Full-screen Keyboard Lightbox -->
-    <div class="modal-overlay keyboard-lightbox-overlay" id="keyboardLightbox" onclick="closeKeyboardLightbox(event)"
-        aria-hidden="true">
-        <div class="modal-window keyboard-lightbox-window" role="dialog" aria-modal="true"
-            aria-labelledby="keyboardLightboxTitle" onclick="event.stopPropagation()">
-            <button class="modal-close-btn keyboard-lightbox-close" type="button" onclick="closeKeyboardLightbox()"
-                aria-label="மூடு">✕</button>
-            <h2 id="keyboardLightboxTitle"
-                style="color: var(--gold-bright); font-family: var(--font-ta); margin: 0 42px 12px 0;">🎹 விசைப்பலகை —
-                முழுத்திரை</h2>
-            <div id="keyboardLightboxContent" class="keyboard-lightbox-content"></div>
-        </div>
-    </div>
-
     <div class="modal-overlay notation-lightbox-overlay" id="notationLightbox" onclick="closeNotationLightbox(event)"
         aria-hidden="true">
         <div class="modal-window notation-lightbox-window" role="dialog" aria-modal="true"
@@ -4747,9 +4982,16 @@
                     <span class="lightbox-lesson-badge" id="notationLightboxLessonBadge">பாடம் 1</span>
                 </div>
 
-                <!-- Stepper & Play buttons in Lightbox -->
-                <div class="lightbox-toolbar-stepper" style="display: flex; align-items: center; gap: 8px;">
+                <!-- Stepper, Quick Lesson Picker & Play buttons in Lightbox -->
+                <div class="lightbox-toolbar-stepper" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
                     <button class="btn-ctrl btn-mini-step" type="button" onclick="goToPrevLesson()" title="முந்தைய பாடம் (PageUp / Shift+Left)">⏮️ முந்தையது</button>
+                    <button class="btn-lesson-picker-pill" type="button" onclick="openLessonPickerModal()" title="வகை & ராகம் மாற்ற சொடுக்கவும்">
+                        <span>📂</span>
+                        <span id="lightboxQuickCategoryBadge" class="pill-text">வகை / ராகம்</span>
+                        <span>▾</span>
+                    </button>
+                    <select id="lightboxQuickLesson" class="custom-select config-select" aria-label="பாடம் தேர்வு (Quick Lesson)" onchange="onLessonSelect(this.value)" style="max-width: 240px;">
+                    </select>
                     <button class="btn-ctrl btn-play-main" type="button" id="lightboxBtnPlay" onclick="togglePlayPause()" title="இயக்கு / நிறுத்து (Spacebar)" style="padding: 6px 18px !important; font-size: 0.88rem !important; font-weight: 800 !important; background: linear-gradient(135deg, #10b981, #059669) !important; color: #fff !important; border: 1px solid rgba(255,255,255,0.3) !important; box-shadow: 0 0 15px rgba(16, 185, 129, 0.45) !important;">
                         <span id="lightboxPlayIcon">▶️</span> <span id="lightboxPlayText">Play</span>
                     </button>
@@ -4800,6 +5042,72 @@
 
             <div id="notationLightboxContent" class="notation-lightbox-content"></div>
             <div id="notationLightboxFooter" class="notation-lightbox-footer" style="flex-shrink: 0; margin-top: 10px; width: 100%;"></div>
+        </div>
+    </div>
+
+    <!-- Lesson, Category & Practice Raga Lightbox Modal -->
+    <div class="modal-overlay lesson-picker-overlay" id="lessonPickerModal" onclick="closeLessonPickerModal(event)"
+        aria-hidden="true">
+        <div class="modal-window lesson-picker-window" role="dialog" aria-modal="true"
+            aria-labelledby="lessonPickerModalTitle" onclick="event.stopPropagation()">
+            <button class="modal-close-btn" type="button" onclick="closeLessonPickerModal()" aria-label="மூடு">✕</button>
+            <h2 id="lessonPickerModalTitle"
+                style="color: var(--gold-bright); font-family: var(--font-ta); margin: 0 40px 4px 0; font-size: 1.08rem;">
+                📚 பாடம் &amp; ராகம் தேர்வு (Lesson &amp; Raga Picker)
+            </h2>
+
+            <span id="lessonPickerAnchor" hidden></span>
+            <div class="controls-row" id="lessonPickerRow" style="align-items: flex-end; gap: 10px;">
+                <div class="select-group" style="flex: 1 1 240px;">
+                    <label class="select-label">📂 பயிற்சி வகை (Category):</label>
+                    <select id="catSelector" class="custom-select" aria-label="பயிற்சி வகை (Category)"
+                        onchange="onCategoryChange()">
+                        <option value="all">முழு தொடக்கப் பாடத் தொகுப்பு (Practical Beginner Set • 76 Tracks)
+                        </option>
+                        <option value="sarali" selected>1. சரளி வரிசை &amp; ஸ்வர ஸாஹித்யம் (Sarali Varisai 1-14 +
+                            பாடல்கள் 15-17)</option>
+                        <option value="janta">2. ஜண்டை வரிசை (Jantai Varisai 1-9 &amp; காலப் பயிற்சி • பால பாடம்)
+                        </option>
+                        <option value="sthayi">3. மேல் ஸ்தாயி வரிசை (Mel Sthayi / தார ஸ்தாயி 1-5 • பாடம் 3 • பால
+                            பாடம்)</option>
+                        <option value="dhatu">4. தாட்டு வரிசை (Dhatu Varisai 1-3 • ஸ்வர சாஹித்யம் • பாடம் 4 •
+                            பால பாடம்)</option>
+                        <option value="alankaram">5. சப்த தாள அலங்காரம் (Sapta Tala 1-7)</option>
+                        <option value="janya_practice">6. மோகனம் &amp; ஜன்ய பயிற்சிகள் (5-Swara Beginner Drills)</option>
+                        <option value="nottu">7. வெள்ளைக் கட்டை நோட்டு ஸ்வரம் (Nottu Swarams • Easy White Keys)</option>
+                        <option value="geetham">8. கீதங்கள் (Geethams with Sahityam)</option>
+                        <option value="varnam">9. வர்ணங்கள் (Varnams &amp; Pallavi Study)</option>
+                        <option value="krithi">10. கச்சேரி கிருதிகள் (Kutcheri Krithis)</option>
+                        <option value="gamaka">11. கமகப் பயிற்சி (Gamaka Keyboard Drills)</option>
+                    </select>
+                </div>
+
+                <div class="select-group" style="flex: 1 1 240px;">
+                    <label class="select-label">🎶 பயிற்சி ராகம் (Practice Raga):</label>
+                    <select id="practiceRagaSelector" class="custom-select"
+                        aria-label="பயிற்சி ராகம் (Practice Raga)"
+                        onchange="onPracticeRagaChange(this.value)">
+                        <option value="mayamalavagowla" selected>15. மாயாமாளவகௌளை (Mayamalavagowla • இயல்பு)</option>
+                        <option value="sankarabharanam">29. தீரசங்கராபரணம் (Sankarabharanam)</option>
+                        <option value="kalyani">65. மேசகல்யாணி / கல்யாணி (Kalyani)</option>
+                        <option value="natabhairavi">20. நடபைரவி (Natabhairavi)</option>
+                        <option value="kharaharapriya">22. கரகரப்பிரியா (Kharaharapriya)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="select-group" style="display: none;">
+                <select id="lessonSelector" class="custom-select" aria-label="பாடம் (Lesson)"
+                    onchange="onLessonSelect(this.value)">
+                </select>
+            </div>
+
+            <div style="font-size: 0.76rem; color: var(--text-muted); font-family: var(--font-ta);">
+                👇 கீழே உள்ள பாடத்தில் ஒன்றைத் தட்டினால் உடனே load ஆகும்:
+            </div>
+            <div class="lesson-picker-grid" id="lessonPickerGrid">
+                <!-- Populated dynamically with 1-tap cards -->
+            </div>
         </div>
     </div>
 
@@ -6251,6 +6559,40 @@
             }
             selector.innerHTML = '';
             selector.appendChild(fragment);
+            const lbQuick = document.getElementById('lightboxQuickLesson');
+            if (lbQuick) {
+                lbQuick.innerHTML = selector.innerHTML;
+                lbQuick.value = currentLessonKey;
+            }
+            const grid = document.getElementById('lessonPickerGrid');
+            if (grid) {
+                grid.innerHTML = '';
+                const gFrag = document.createDocumentFragment();
+                for (let key in allLessons) {
+                    const item = allLessons[key];
+                    if (filterCat === 'all' || item.cat === filterCat) {
+                        const card = document.createElement('button');
+                        card.type = 'button';
+                        card.className = 'lesson-picker-card' + (key === currentLessonKey ? ' active' : '');
+                        card.dataset.lessonKey = key;
+                        card.onclick = () => {
+                            onLessonSelect(key);
+                            closeLessonPickerModal();
+                        };
+                        const tEl = document.createElement('div');
+                        tEl.className = 'lesson-picker-card-title';
+                        tEl.textContent = item.title;
+                        const mEl = document.createElement('div');
+                        mEl.className = 'lesson-picker-card-meta';
+                        const talaFirst = item.tala ? item.tala.split(' ')[0] : '';
+                        mEl.textContent = `${getEffectiveLessonRaga(item)} • ${talaFirst}`;
+                        card.appendChild(tEl);
+                        card.appendChild(mEl);
+                        gFrag.appendChild(card);
+                    }
+                }
+                grid.appendChild(gFrag);
+            }
         }
 
         function onCategoryChange() {
@@ -6319,11 +6661,27 @@
             }
         }
 
+        function syncQuickPickerBadges(lesson) {
+            if (!lesson) return;
+            const ragaShort = getEffectiveLessonRaga(lesson).split(' ')[0];
+            const quickTitleEl = document.getElementById('mainQuickLessonTitle');
+            if (quickTitleEl) {
+                quickTitleEl.textContent = `${lesson.title} • ${ragaShort}`;
+            }
+            const lbCatBadge = document.getElementById('lightboxQuickCategoryBadge');
+            if (lbCatBadge) {
+                lbCatBadge.textContent = `${ragaShort} ▾ வகை/ராகம்`;
+            }
+        }
+
         function onPracticeRagaChange(ragaId) {
             if (!PRACTICE_RAGAS.some(r => r.id === ragaId)) return;
             currentPracticeRagaId = ragaId;
             const lesson = allLessons[currentLessonKey];
             syncPracticeRagaSelectorUI(lesson);
+            syncQuickPickerBadges(lesson);
+            const cat = document.getElementById('catSelector')?.value || 'sarali';
+            populateLessonDropdown(cat);
             buildFlatSequence();
             renderTimelineRibbon();
             updateStepDisplay(false);
@@ -6354,6 +6712,14 @@
                 if (lessonSelector.value !== lessonKey) {
                     lessonSelector.value = lessonKey;
                 }
+                const lbQuick = document.getElementById('lightboxQuickLesson');
+                if (lbQuick && lbQuick.value !== lessonKey) {
+                    lbQuick.value = lessonKey;
+                }
+                document.querySelectorAll('#lessonPickerGrid .lesson-picker-card').forEach(c => {
+                    c.classList.toggle('active', c.dataset.lessonKey === lessonKey);
+                });
+                syncQuickPickerBadges(lesson);
                 lessonSelector.classList.remove('select-highlight');
                 void lessonSelector.offsetWidth;
                 lessonSelector.classList.add('select-highlight');
@@ -7030,6 +7396,7 @@
 
         function updateTalaVisuals(talaName, beatIndex) {
             const dotsContainer = document.getElementById('talaDotsContainer');
+            if (!dotsContainer) return;
             const spec = getTalaSpec(talaName);
             const totalBeats = spec.totalBeats;
             const dividers = [];
@@ -7101,9 +7468,9 @@
                 text = info.pos === 0 ? 'தட்டு (Clap)' : 'எண்ணிக்கை (Count)';
                 sub = `மிஸ்ர சாபு 3+2+2 • ${currentBeat}-வது அக்ஷரம்`;
             }
-            gestureIcon.textContent = icon;
-            gestureText.textContent = text;
-            gestureSub.textContent = sub;
+            if (gestureIcon) gestureIcon.textContent = icon;
+            if (gestureText) gestureText.textContent = text;
+            if (gestureSub) gestureSub.textContent = sub;
         }
 
         let lastActiveRibbonNode = null;
@@ -7147,7 +7514,8 @@
             document.getElementById('curRagaName').textContent = getEffectiveLessonRaga(lesson);
             document.getElementById('curFingerGuide').textContent = held ? `${held.finger} • விடாமல் பிடி` : cur.finger;
 
-            document.getElementById('talaDisplay').textContent = lesson.tala;
+            const talaDisplayEl = document.getElementById('talaDisplay');
+            if (talaDisplayEl) talaDisplayEl.textContent = lesson.tala;
             document.getElementById('lessonStepCounter').textContent = `ஸ்வரம் ${currentStepIndex + 1} / ${flatSequence.length}`;
             document.getElementById('ribbonLineTitle').textContent = `${lesson.title} · ${getCarnaticLineLabel(cur.lineTitle, cur.lineIdx)}`;
             updateJantaiPlaybackFingering(currentStepIndex);
@@ -7779,8 +8147,8 @@
             changeBaseSthayi(shiftVal);
             switchView('studio');
             setTimeout(() => {
-                const kbd = document.querySelector('.keyboard-dock-card');
-                if (kbd) kbd.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                const ribbon = document.querySelector('.notation-ribbon-card');
+                if (ribbon) ribbon.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, 300);
         }
 
@@ -8596,16 +8964,43 @@ ${getEffectiveLessonDesc(lesson) || 'கர்நாடக இசை பார�
             if (closeBtn) closeBtn.focus();
         }
 
+        function toggleRibbonConfigDrawer() {
+            const drawer = document.getElementById('mainRibbonConfigDrawer');
+            const btn = document.getElementById('btnToggleRibbonConfig');
+            if (!drawer) return;
+            const active = drawer.classList.toggle('active');
+            if (btn) btn.classList.toggle('active', active);
+        }
+
+        function openLessonPickerModal() {
+            const modal = document.getElementById('lessonPickerModal');
+            if (!modal) return;
+            const cat = document.getElementById('catSelector')?.value || 'sarali';
+            populateLessonDropdown(cat);
+            syncPracticeRagaSelectorUI(allLessons[currentLessonKey]);
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeLessonPickerModal(e) {
+            if (e && e.target && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn')) return;
+            const modal = document.getElementById('lessonPickerModal');
+            if (modal) {
+                modal.classList.remove('active');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+        }
+
         function closeNotationLightbox(e) {
             if (e && e.target && e.target !== e.currentTarget && !e.target.classList.contains('modal-close-btn') && !e.target.classList.contains('notation-lightbox-close')) return;
             const modal = document.getElementById('notationLightbox');
-            const ribbonCard = document.querySelector('#notationRibbonHome .notation-ribbon-card');
+            const ribbonSlot = document.getElementById('ribbonContentSlot') || document.querySelector('#notationRibbonHome .notation-ribbon-card');
             const ribbon = document.getElementById('swaraRibbon');
             const anchor = document.getElementById('playbackStripAnchor');
             const playbackStrip = document.querySelector('.playback-strip');
 
-            if (ribbonCard && ribbon) {
-                ribbonCard.appendChild(ribbon);
+            if (ribbonSlot && ribbon) {
+                ribbonSlot.appendChild(ribbon);
             }
             if (anchor && playbackStrip) {
                 anchor.after(playbackStrip);
@@ -8660,6 +9055,10 @@ ${getEffectiveLessonDesc(lesson) || 'கர்நாடக இசை பார�
 
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                if (document.getElementById('lessonPickerModal') && document.getElementById('lessonPickerModal').classList.contains('active')) {
+                    closeLessonPickerModal();
+                    return;
+                }
                 if (document.getElementById('imageLightbox') && document.getElementById('imageLightbox').classList.contains('active')) {
                     closeImageLightbox();
                     return;
@@ -8833,6 +9232,7 @@ ${getEffectiveLessonDesc(lesson) || 'கர்நாடக இசை பார�
             updateAlignmentButtonsUI();
             populateLessonDropdown(document.getElementById('catSelector').value);
             syncPracticeRagaSelectorUI(allLessons[currentLessonKey]);
+            syncQuickPickerBadges(allLessons[currentLessonKey]);
             render61KeyPiano();
             buildFlatSequence();
             renderTimelineRibbon();
