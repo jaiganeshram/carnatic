@@ -53,7 +53,7 @@
             color: var(--text-main);
             font-family: var(--font-main);
             min-height: 100vh;
-            overflow-x: hidden;
+            overflow-x: clip;
             overflow-y: auto;
             scroll-behavior: smooth;
         }
@@ -1051,7 +1051,7 @@
             max-width: 100%;
             overflow-x: scroll;
             overscroll-behavior-x: contain;
-            touch-action: pan-x;
+            touch-action: pan-x pan-y;
             padding: 8px 4px 14px 4px;
             scrollbar-width: thin;
             scrollbar-color: var(--gold-bright) rgba(10, 14, 28, 0.9);
@@ -1109,7 +1109,7 @@
             overflow-x: auto;
             overflow-y: hidden;
             overscroll-behavior-x: contain;
-            touch-action: pan-x;
+            touch-action: pan-x pan-y;
             scrollbar-width: thin;
             scrollbar-color: var(--gold-bright) rgba(10, 14, 28, 0.9);
             -webkit-overflow-scrolling: touch;
@@ -1765,8 +1765,10 @@
         .modal-window.notation-lightbox-window .swara-ribbon-scroll.two-rows-layout {
             gap: 16px !important;
             padding: 10px 4px !important;
-            overflow-y: hidden !important;
-            justify-content: center !important;
+            overflow-y: auto !important;
+            touch-action: pan-y !important;
+            -webkit-overflow-scrolling: touch;
+            justify-content: flex-start !important;
         }
 
         .modal-window.notation-lightbox-window .swara-ribbon-scroll.two-rows-layout .swara-line-group {
@@ -3112,14 +3114,14 @@
             html, body {
                 padding: 0;
                 max-width: 100%;
-                overflow-x: hidden;
+                overflow-x: clip;
             }
 
             main.main-viewport {
                 padding: 6px;
                 gap: 8px;
                 max-width: 100%;
-                overflow-x: hidden;
+                overflow-x: clip;
             }
 
             .glass-card {
@@ -3369,10 +3371,31 @@
                 flex-shrink: 0;
             }
 
-            /* Cell Phone Hero Notation: Wrap beats cleanly so all 8 swaras show at a glance without sideways scrolling */
+            /* Cell Phone Hero Notation: Wrap beats cleanly and cap height so Play controls stay visible */
             .swara-ribbon-scroll.two-rows-layout {
                 gap: 6px !important;
-                padding: 2px 0 !important;
+                padding: 2px 2px 6px !important;
+                max-height: clamp(200px, 44dvh, 360px) !important;
+                overflow-y: auto !important;
+                overflow-x: hidden !important;
+                touch-action: pan-y !important;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .swara-ribbon-scroll.split-lines {
+                max-height: clamp(200px, 44dvh, 360px);
+                overflow-y: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .notation-card-footer {
+                position: sticky;
+                bottom: 0;
+                z-index: 20;
+                background: rgba(9, 13, 28, 0.96);
+                backdrop-filter: blur(8px);
+                border-radius: 0 0 12px 12px;
+                padding-bottom: 2px;
             }
 
             .swara-ribbon-scroll.two-rows-layout .swara-line-group {
@@ -3577,7 +3600,12 @@
             }
 
             .modal-window.notation-lightbox-window .swara-ribbon-scroll.two-rows-layout {
+                max-height: none !important;
+                flex: 1 1 auto !important;
+                min-height: 0 !important;
                 overflow-y: auto !important;
+                touch-action: pan-y !important;
+                -webkit-overflow-scrolling: touch;
                 justify-content: flex-start !important;
                 gap: 8px !important;
                 padding: 4px 2px !important;
@@ -7346,17 +7374,29 @@
                 : ribbon;
             if (!scrollArea) return;
 
-            // In two_rows, same_row, or desktop view when content already fits inside without overflow:
+            const ribbonRect = scrollArea.getBoundingClientRect();
+            const nodeRect = activeNode.getBoundingClientRect();
+            const stepDurationMs = ((60 / currentBPM) / currentKaalam) * 1000;
+            const useSmooth = smooth && stepDurationMs >= 350;
+
+            if (ribbon.scrollHeight > ribbon.clientHeight + 4) {
+                const ribbonBox = ribbon.getBoundingClientRect();
+                const targetTop = ribbon.scrollTop + nodeRect.top - ribbonBox.top - (ribbon.clientHeight - nodeRect.height) / 2;
+                if (useSmooth && typeof ribbon.scrollTo === 'function') {
+                    ribbon.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+                } else {
+                    ribbon.scrollTop = Math.max(0, targetTop);
+                }
+            }
+
+            // In two_rows, same_row, or desktop view when content already fits inside without horizontal overflow:
             if (scrollArea.scrollWidth <= scrollArea.clientWidth + 4) {
                 if (scrollArea.scrollLeft !== 0) scrollArea.scrollLeft = 0;
                 return;
             }
 
-            const ribbonRect = scrollArea.getBoundingClientRect();
-            const nodeRect = activeNode.getBoundingClientRect();
             const targetLeft = scrollArea.scrollLeft + nodeRect.left - ribbonRect.left - (scrollArea.clientWidth - nodeRect.width) / 2;
-            const stepDurationMs = ((60 / currentBPM) / currentKaalam) * 1000;
-            if (smooth && stepDurationMs >= 350) {
+            if (useSmooth) {
                 scrollArea.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
             } else {
                 scrollArea.scrollLeft = Math.max(0, targetLeft);
